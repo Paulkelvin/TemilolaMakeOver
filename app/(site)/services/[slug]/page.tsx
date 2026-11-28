@@ -21,13 +21,17 @@ import { Check, Clock, Home } from "lucide-react";
 // `service.name` field — that field also drives nav menus, the pricing
 // table, and the booking dropdown, where "Bridal Makeup Artist in Lagos"
 // would be out of place.
-const SEO_OVERRIDES: Record<string, { title: string; h1: string; description: string }> = {
+const SEO_OVERRIDES: Record<string, { title: string; h1?: string; description?: string }> = {
   "bridal-makeup": {
     title: "Bridal Makeup Artist in Lagos | Gleam by Temi",
     h1: "Bridal Makeup Artist in Lagos",
     description:
       "Professional bridal makeup artist in Lagos for white weddings and traditional ceremonies. Home and venue service available, with bridal trials to get your look right before the big day.",
   },
+  "soft-glam": { title: "Soft Glam Makeup in Lagos" },
+  "event-owambe-glam": { title: "Owambe & Event Makeup Artist in Lagos" },
+  "photoshoot-makeup": { title: "Photoshoot Makeup Artist in Lagos" },
+  "luxury-full-glam": { title: "Luxury Full Glam Makeup in Lagos" },
 };
 
 export async function generateStaticParams() {
