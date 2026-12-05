@@ -59,7 +59,7 @@ export const services: Service[] = [
     shortDescription:
       "Rich, radiant glam honouring cultural colour and ceremony.",
     description:
-      "Traditional weddings call for definition, warmth, and longevity. I create looks that complement your outfit, gele, and jewellery — bold enough for ceremony, refined enough for portraits.",
+      "Traditional weddings call for definition, warmth, and longevity. I create looks that complement your outfit and jewellery — bold enough for ceremony, refined enough for portraits.",
     whoFor: "Brides at traditional weddings, engagements, and cultural celebrations.",
     bestFor: "Traditional wedding · Engagement · Cultural ceremony",
     included: [

@@ -23,8 +23,8 @@ export async function Footer() {
                 src="/brand/logo-light.png"
                 alt={siteConfig.brand}
                 width={800}
-                height={65}
-                className="h-5 w-auto"
+                height={95}
+                className="w-[230px] max-w-full h-auto"
               />
             </Link>
             <p className="mt-4 text-sm text-white/60 leading-relaxed max-w-xs">
@@ -119,6 +119,16 @@ export async function Footer() {
                   data-analytics={analyticsEvents.whatsappClick}
                 >
                   WhatsApp Booking
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.googleReview}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-white transition-colors"
+                >
+                  Leave a Google review
                 </a>
               </li>
               <li className="flex items-center gap-1.5">

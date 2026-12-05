@@ -46,7 +46,7 @@ export default async function OgImage() {
             src={`data:image/png;base64,${logo}`}
             alt={siteConfig.brand}
             width={720}
-            height={58}
+            height={85}
           />
           <p
             style={{
