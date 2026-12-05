@@ -79,7 +79,7 @@ export default async function OgImage({
               src={`data:image/png;base64,${logo}`}
               alt="Gleam by Temi"
               width={220}
-              height={18}
+              height={26}
             />
             <span style={{ fontSize: 14, color: "#6F5A50" }}>
               Beauty Tips & Inspiration

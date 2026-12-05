@@ -44,7 +44,7 @@ export default async function OgImage({
           src={`data:image/png;base64,${logo}`}
           alt="Gleam by Temi"
           width={360}
-          height={29}
+          height={43}
           style={{ marginBottom: 40 }}
         />
         <p

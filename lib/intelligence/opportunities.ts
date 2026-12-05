@@ -160,7 +160,7 @@ export async function generateOpportunities(fetchClient: FetchClient = client): 
     opportunities.push(
       opp("booking", "low",
         "Explore upsell opportunities",
-        `Average booking value is ${revenue.averageBookingValue.toLocaleString()}. Consider offering add-ons (gele, touchup kit) or premium tiers to increase per-booking revenue.`,
+        `Average booking value is ${revenue.averageBookingValue.toLocaleString()}. Consider offering add-ons (touchup kit) or premium tiers to increase per-booking revenue.`,
         `Higher average booking value is the fastest way to grow revenue without more bookings.`,
       )
     );

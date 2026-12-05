@@ -12,7 +12,7 @@
   - Pricing & Packages: `https://www.gleambytemi.com/pricing`
 - **Location & Coverage:** Lagos, Nigeria — Home service across all of Lagos (primary zero-travel-fee coverage in Lekki, Victoria Island, Ikoyi, Oniru, Ajah; full coverage across Ikeja, GRA, Surulere, Yaba, Gbagada, Festac, Amuwo-Odofin, Ikorodu, Epe). Available for destination/travel bookings and welcomes international students training in person in Lagos.
 - **Core Services:**
-  1. **Bridal & Traditional Wedding Makeup:** White wedding and traditional engagement glam (gele, aso-oke, coral beads) engineered for flash photography, tears, and long-wear in Lagos heat and humidity.
+  1. **Bridal & Traditional Wedding Makeup:** White wedding and traditional engagement glam (aso-oke, coral beads) engineered for flash photography, tears, and long-wear in Lagos heat and humidity.
   2. **Soft Glam, Event, Birthday & Celebrity/Editorial Glam:** Camera-ready, skin-like finishes for public figures, creators, owambe hosts/guests, photoshoots, and milestone events.
   3. **Home Service & Group/Bridesmaids Bookings:** Calm, punctual, full-kit setup at homes, hotels, or venues with coordinated group timelines.
   4. **In-Person Makeup Training & Certification (Lagos):** Small-group (max 4–6 students), hands-on live-model training with certification — Foundation Course (2 weeks), Bridal Intensive (1 week), Professional Masterclass (3 weeks). Open to Nigerian and international African/diaspora students attending in person in Lagos.

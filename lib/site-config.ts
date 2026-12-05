@@ -30,6 +30,8 @@ export const siteConfig = {
   tiktok: "https://www.tiktok.com/@gleambytemi",
   tiktokHandle: "@gleambytemi",
   facebook: "https://www.facebook.com/gleambytemi",
+  googleProfile: "https://g.page/r/CVGMmYXansszEBM",
+  googleReview: "https://g.page/r/CVGMmYXansszEBM/review",
   hours: "Mon–Sat: 8:00 AM – 8:00 PM",
   currency: "NGN",
   depositNote: "50% deposit required to secure your date",
