@@ -41,7 +41,7 @@ export const faqItems: FAQItem[] = [
     id: "5",
     question: "What is your rescheduling and refund policy?",
     answer:
-      "Message me at least 7 days before your appointment and you can move your date once at no cost, subject to availability. If you cancel 7 or more days ahead, a refund is possible, less a 20% administrative charge and any payment processing fees. Under 7 days, the deposit is forfeited. If I have to cancel, you get a full refund. Full details are in our Terms of Service.",
+      "Message me at least 5 days before your appointment and you can move your date once at no cost, subject to availability. If you cancel 5 or more days ahead, a refund is possible, less a 20% administrative charge and any payment processing fees. Under 5 days, the deposit is forfeited. If I have to cancel, you get a full refund. Full details are in our Terms of Service.",
     category: ["general"],
   },
   {

@@ -52,12 +52,12 @@ export default function TermsPage() {
               </h2>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  <strong className={strong}>7 days or more before your appointment:</strong>{" "}
+                  <strong className={strong}>5 days or more before your appointment:</strong>{" "}
                   you can change your date one time for free, if we are free on
                   the new day. Or you can cancel and ask for a refund.
                 </li>
                 <li>
-                  <strong className={strong}>Less than 7 days before:</strong> you
+                  <strong className={strong}>Less than 5 days before:</strong> you
                   lose your deposit. We can give you a new date only if we are
                   free, and you pay a new deposit for it.
                 </li>
@@ -76,7 +76,7 @@ export default function TermsPage() {
               </h2>
               <ul className="list-disc space-y-2 pl-5">
                 <li>
-                  We only give refunds if you cancel 7 days or more before your
+                  We only give refunds if you cancel 5 days or more before your
                   appointment, or if we cancel or cannot do your makeup.
                 </li>
                 <li>
