@@ -13,7 +13,7 @@ function validate(body: unknown): body is QuestionPayload {
   const b = body as Record<string, unknown>;
   return (
     typeof b.email === "string" &&
-    b.email.includes("@") &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email.trim()) &&
     b.email.trim().length <= 200 &&
     typeof b.question === "string" &&
     b.question.trim().length > 0 &&
@@ -45,11 +45,18 @@ export async function POST(request: Request) {
 
     const ip = getClientIp(request);
 
-    if (isRateLimited(`ask-question:${ip}`, { windowMs: 60_000, max: 5 })) {
+    if (
+      isRateLimited(`ask-question:${ip}`, { windowMs: 60_000, max: 5 }) ||
+      isRateLimited(`ask-question-hour:${ip}`, { windowMs: 3_600_000, max: 15 })
+    ) {
       return NextResponse.json(
         { error: "Too many requests. Please try again in a minute." },
-        { status: 429 }
+        { status: 429, headers: { "Retry-After": "60" } }
       );
+    }
+
+    if (Number(request.headers.get("content-length") ?? 0) > 10_000) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
     }
 
     const body = await request.json();

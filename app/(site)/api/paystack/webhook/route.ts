@@ -3,6 +3,7 @@ import crypto from "crypto";
 import { sendPaymentConfirmation } from "@/lib/email";
 import { createNotification } from "@/lib/intelligence/notifications";
 import { recordPayment } from "@/lib/payments";
+import { alertOwner } from "@/lib/alerts";
 
 export async function POST(request: Request) {
   try {
@@ -45,6 +46,11 @@ export async function POST(request: Request) {
       result = await recordPayment({ reference, amount: amountNaira, paidAt: paid_at, metadata });
     } catch (err) {
       console.error("[Paystack Webhook] Could not record payment, asking Paystack to retry", err);
+      await alertOwner(
+        "webhook-record",
+        "A payment could not be saved to its booking",
+        `Paystack reference ${reference}, ₦${amountNaira.toLocaleString()}. Paystack will retry, but check Sanity and the Paystack dashboard if this keeps happening.\n\n${err instanceof Error ? err.message : String(err)}`
+      );
       return NextResponse.json({ error: "Could not record payment" }, { status: 500 });
     }
 

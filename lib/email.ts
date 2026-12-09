@@ -261,3 +261,19 @@ export async function sendBookingConfirmation(data: BookingEmailData) {
     html,
   });
 }
+
+/** Plain alert to the owner's inbox. Never throws. */
+export async function sendOwnerAlert(subject: string, detail: string) {
+  const gmailUser = process.env.GMAIL_USER;
+  if (!gmailUser || !process.env.GMAIL_APP_PASSWORD) return;
+  try {
+    await transporter.sendMail({
+      from: `"Gleam by Temi site" <${gmailUser}>`,
+      to: gmailUser,
+      subject: `⚠️ ${subject}`,
+      html: `<div style="font-family: sans-serif; max-width: 600px;"><h3 style="color:#b3261e;">${esc(subject)}</h3><pre style="white-space: pre-wrap; font-size: 13px;">${esc(detail)}</pre></div>`,
+    });
+  } catch (err) {
+    console.error("[Owner alert failed]", err);
+  }
+}
