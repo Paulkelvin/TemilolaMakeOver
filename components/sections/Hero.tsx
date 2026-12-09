@@ -9,6 +9,8 @@ import { ImageCollage } from "@/components/sections/ImageCollage";
 import { AvailabilityModal } from "@/components/ui/AvailabilityModal";
 import { analyticsEvents } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
+import { FloatingDecor } from "@/components/ui/FloatingDecor";
+import { HighlightLastWord } from "@/components/ui/Highlight";
 import type { PortfolioItem } from "@/data/portfolio";
 import type { SiteSettings, PageCopy } from "@/sanity/fetch";
 
@@ -52,6 +54,7 @@ export function Hero({ portfolioItems, blockedDates = [], siteSettings, pageCopy
     <section className="relative min-h-[100svh] flex items-center pt-20 md:pt-24 pb-6 md:pb-8 overflow-hidden bg-bg-cream">
       <div className="orb orb-rose w-[500px] h-[500px] -top-40 -right-40" />
       <div className="orb orb-gold w-80 h-80 bottom-0 left-0" />
+      <FloatingDecor preset="hero" />
 
       <Container className="relative z-10 w-full">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[calc(100svh-7rem)] md:min-h-[calc(100svh-8rem)]">
@@ -72,7 +75,7 @@ export function Hero({ portfolioItems, blockedDates = [], siteSettings, pageCopy
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
-                {hero.headline}
+                <HighlightLastWord text={hero.headline} />
               </motion.span>
             </h1>
 

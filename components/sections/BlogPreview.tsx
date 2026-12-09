@@ -33,7 +33,7 @@ export async function BlogPreview() {
           {latest.map((post) => (
             <li key={post.id} className="snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
               <Link href={`/blog/${post.slug}`} className="group block h-full">
-                <article className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1 h-full flex flex-col">
+                <article className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm card-lift h-full flex flex-col">
                   <div className="relative aspect-[16/10] bg-bg-blush overflow-hidden">
                     {post.coverImageUrl ? (
                       <Image

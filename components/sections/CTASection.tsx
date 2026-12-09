@@ -1,4 +1,5 @@
 import { homeCopy } from "@/data/copy";
+import { FloatingDecor } from "@/components/ui/FloatingDecor";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Button, WhatsAppButton } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -40,6 +41,7 @@ export function CTASection({
         <>
           <div className="orb orb-rose w-96 h-96 top-0 right-0 opacity-20" />
           <div className="orb orb-gold w-64 h-64 bottom-0 left-0 opacity-15" />
+          <FloatingDecor preset="band" />
         </>
       )}
 

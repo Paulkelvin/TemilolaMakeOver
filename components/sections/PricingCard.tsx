@@ -31,7 +31,7 @@ export function PricingCard({ pkg }: PricingCardProps) {
       )}
     <article
       className={cn(
-        "group relative flex flex-col items-center text-center rounded-2xl border p-6 md:p-8 transition-all duration-500 overflow-hidden bg-card text-text-primary border-border shadow-sm hover:shadow-lg hover:-translate-y-1",
+        "group relative flex flex-col items-center text-center rounded-2xl border p-6 md:p-8 overflow-hidden bg-card text-text-primary border-border shadow-sm card-lift",
         isPopular && "ring-2 ring-accent-rose md:scale-105"
       )}
     >
