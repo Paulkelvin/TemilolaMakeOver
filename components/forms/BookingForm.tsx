@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useMemo, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -19,6 +19,7 @@ import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
 import { MapPin } from "lucide-react";
 import { toE164 } from "@/lib/validations/phone";
 import { TurnstileWidget, readTurnstileToken } from "./TurnstileWidget";
+import { FestiveConfetti, FestiveGreeting } from "@/components/ui/Festive";
 
 interface BookingService {
   id: string;
@@ -57,7 +58,16 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
   const submittedData = useRef<BookingFormValues | null>(null);
   const sanityBookingId = useRef<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const successRef = useRef<HTMLDivElement>(null);
   const hasStartedRef = useRef(false);
+
+  // The confirmation is shorter than the form, so without this the page can stay
+  // scrolled below it. Bring its top (message, greeting, confetti) into view.
+  useEffect(() => {
+    if (status === "success") {
+      successRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [status]);
 
   function markFormStarted() {
     if (hasStartedRef.current) return;
@@ -246,11 +256,13 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
 
     return (
       <div
+        ref={successRef}
         className={cn(
-          "rounded-2xl border border-border bg-card p-8 md:p-10 text-center shadow-card",
+          "relative scroll-mt-24 rounded-2xl border border-border bg-card p-8 md:p-10 text-center shadow-card",
           className
         )}
       >
+        <FestiveConfetti />
         <div className="w-16 h-16 rounded-full bg-accent-rose/10 flex items-center justify-center mx-auto mb-4">
           <span className="text-2xl text-accent-rose" aria-hidden>✓</span>
         </div>
@@ -258,6 +270,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
         <p className="mt-2 text-sm text-text-muted">
           We&apos;ll confirm your date and send next steps within 24 hours.
         </p>
+        <FestiveGreeting />
 
         {zoneIsQuote ? (
           <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 space-y-2">
