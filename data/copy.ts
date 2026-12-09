@@ -179,7 +179,7 @@ export const pricingPageCopy = {
   },
   travel: {
     title: "Home Service & Travel",
-    body: `I travel across ${siteConfig.serviceArea} with a full professional kit. A travel fee may apply based on distance and timing.`,
+    body: `I travel across ${siteConfig.serviceArea} with a full professional kit. A travel fee applies in every part of Lagos, based on your area (₦25,000 for Lekki, Victoria Island and Ikoyi; ₦20,000 to ₦35,000 elsewhere).`,
   },
   finalCta: {
     headline: "Need a Quote for Your Exact Event?",

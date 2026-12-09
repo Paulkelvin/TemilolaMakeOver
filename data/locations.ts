@@ -17,8 +17,8 @@ export const locations: LocationPage[] = [
   {
     slug: "lekki",
     name: "Lekki",
-    areas: ["Lekki Phase 1", "Lekki Phase 2", "Chevron", "Ikota", "VGC", "Abraham Adesanya", "Ajah", "Sangotedo"],
-    travelFee: 0,
+    areas: ["Lekki Phase 1", "Lekki Phase 2"],
+    travelFee: 25000,
     headline: "Professional Makeup Artist in Lekki, Lagos",
     subtitle:
       "Soft glam, event, and bridal makeup — delivered to your doorstep in Lekki Phase 1, Phase 2, Chevron, Ajah, and Sangotedo.",
@@ -48,7 +48,7 @@ export const locations: LocationPage[] = [
     slug: "victoria-island",
     name: "Victoria Island",
     areas: ["Victoria Island", "Ikoyi", "Oniru", "Banana Island"],
-    travelFee: 0,
+    travelFee: 25000,
     headline: "Makeup Artist in Victoria Island & Ikoyi, Lagos",
     subtitle:
       "Luxury soft glam, event, and bridal makeup for VI, Ikoyi, Oniru, and Banana Island — with punctual home service and a polished, lasting finish.",
