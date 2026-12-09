@@ -1,6 +1,5 @@
 "use client";
 
-import { Sparkles } from "lucide-react";
 
 interface WhyUsItem {
   id: string;
@@ -11,7 +10,6 @@ interface WhyUsItem {
 function Card({ item }: { item: WhyUsItem }) {
   return (
     <div className="shrink-0 w-[280px] rounded-xl border border-border bg-card p-5 shadow-sm">
-      <Sparkles className="w-4 h-4 text-accent-gold mb-3" strokeWidth={1.5} />
       <h3 className="font-medium text-text-primary">{item.title}</h3>
       <p className="mt-1 text-sm text-text-muted">{item.description}</p>
     </div>
