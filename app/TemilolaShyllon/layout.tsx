@@ -1,21 +1,7 @@
 import Link from "next/link";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { cormorant, jakarta } from "@/app/fonts";
 import "../globals.css";
 import { siteConfig } from "@/lib/site-config";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
