@@ -91,7 +91,7 @@ export const services: Service[] = [
     ],
     duration: "1.5–2 hours",
     homeService: true,
-    priceFrom: 40000,
+    priceFrom: 35000,
     icon: Palette,
     highlighted: true,
   },
