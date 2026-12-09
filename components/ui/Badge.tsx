@@ -13,7 +13,7 @@ export function Badge({
 }: BadgeProps) {
   const variants = {
     rose: "bg-accent-rose/10 text-accent-rose border-accent-rose/20",
-    gold: "bg-accent-gold/10 text-accent-gold border-accent-gold/30",
+    gold: "bg-accent-emerald/10 text-accent-emerald border-accent-emerald/30",
     dark: "bg-luxury-dark text-white border-luxury-dark",
     outline: "bg-card/80 text-text-primary border-border backdrop-blur-sm",
   };

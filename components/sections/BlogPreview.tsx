@@ -51,7 +51,7 @@ export async function BlogPreview() {
                   </div>
                   <div className="p-4 md:p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-gold">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-emerald">
                         {post.category}
                       </span>
                       <span className="text-xs text-text-muted">

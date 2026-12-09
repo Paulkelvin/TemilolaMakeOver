@@ -32,7 +32,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-3 text-xs font-semibold uppercase tracking-[0.2em]",
-            dark ? "text-accent-gold" : "text-accent-gold"
+            dark ? "text-accent-gold" : "text-accent-emerald"
           )}
         >
           {label}
