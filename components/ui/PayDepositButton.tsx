@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CreditCard, Loader2 } from "lucide-react";
+import { BadgeCheck, Loader2, Wallet } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
 import { cn } from "@/lib/utils";
 
@@ -82,7 +82,7 @@ export function PayDepositButton({
       {needsEmail && (
         <input
           type="email"
-          placeholder="Enter your email for payment receipt"
+          placeholder="Your email (for the receipt)"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="w-full rounded-full border border-border bg-white px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-rose focus:ring-1 focus:ring-accent-rose/30 transition-colors"
@@ -92,7 +92,7 @@ export function PayDepositButton({
         type="button"
         onClick={() => handlePay("deposit")}
         disabled={status === "loading"}
-        className="w-full flex items-center justify-center gap-2 rounded-full bg-accent-rose hover:bg-accent-rose-dark text-white font-medium text-sm px-6 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent-rose hover:bg-accent-rose-dark text-white font-medium text-sm px-4 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {status === "loading" && activeType === "deposit" ? (
           <>
@@ -101,8 +101,8 @@ export function PayDepositButton({
           </>
         ) : (
           <>
-            <CreditCard className="w-4 h-4" />
-            Pay {formatPrice(depositAmount)} Deposit (50%)
+            <Wallet className="w-4 h-4 shrink-0" />
+            Pay {formatPrice(depositAmount)} deposit
           </>
         )}
       </button>
@@ -111,7 +111,7 @@ export function PayDepositButton({
           type="button"
           onClick={() => handlePay("full")}
           disabled={status === "loading"}
-          className="w-full flex items-center justify-center gap-2 rounded-full border border-accent-rose text-accent-rose hover:bg-accent-rose/5 font-medium text-sm px-6 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-accent-rose text-accent-rose hover:bg-accent-rose/5 font-medium text-sm px-4 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {status === "loading" && activeType === "full" ? (
             <>
@@ -120,8 +120,8 @@ export function PayDepositButton({
             </>
           ) : (
             <>
-              <CreditCard className="w-4 h-4" />
-              Pay {formatPrice(fullAmount)} in Full
+              <BadgeCheck className="w-4 h-4 shrink-0" />
+              Pay {formatPrice(fullAmount)} in full
             </>
           )}
         </button>
