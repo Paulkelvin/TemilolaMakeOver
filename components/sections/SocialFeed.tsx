@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { Play, X, ExternalLink } from "lucide-react";
+import { preconnect, prefetchDNS } from "react-dom";
+import { Play, X, ExternalLink, Loader2 } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/BackgroundDecor";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
@@ -38,6 +39,19 @@ function PlatformIcon({ platform, className }: { platform: SocialPost["platform"
 export function SocialFeed({ posts }: { posts: SocialPost[] }) {
   const [active, setActive] = useState<SocialPost | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [loaded, setLoaded] = useState(false);
+
+  // Open the connections to TikTok / Instagram before anyone taps, so the
+  // heavy player starts downloading sooner once they do.
+  useEffect(() => {
+    if (posts.length === 0) return;
+    if (posts.some((p) => p.platform === "tiktok")) {
+      preconnect("https://www.tiktok.com");
+      prefetchDNS("https://sf16-website-login.neutral.ttwstatic.com");
+      prefetchDNS("https://p16-sign-va.tiktokcdn.com");
+    }
+    if (posts.some((p) => p.platform === "instagram")) preconnect("https://www.instagram.com");
+  }, [posts]);
 
   useEffect(() => {
     if (!active) return;
@@ -69,7 +83,14 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
             <li key={post.id} className="snap-start shrink-0 w-[42%] sm:w-[30%] md:w-52 lg:w-56">
               <button
                 type="button"
-                onClick={() => (embedUrl(post) ? setActive(post) : window.open(post.url, "_blank", "noopener"))}
+                onClick={() => {
+                  if (embedUrl(post)) {
+                    setLoaded(false);
+                    setActive(post);
+                  } else {
+                    window.open(post.url, "_blank", "noopener");
+                  }
+                }}
                 className="group relative block w-full aspect-[9/16] overflow-hidden rounded-2xl bg-bg-cream shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-rose"
                 aria-label={`Watch on ${platformName[post.platform]}: ${post.caption}`}
               >
@@ -140,17 +161,24 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
                 style={{ backgroundImage: `url(${active.coverUrl})` }}
                 className={
                   active.platform === "tiktok"
-                    ? "aspect-[9/16] h-[min(66dvh,640px)] overflow-hidden rounded-2xl bg-black bg-cover bg-center"
-                    : "h-[min(70dvh,720px)] w-[min(92vw,400px)] overflow-hidden rounded-2xl bg-white"
+                    ? "aspect-[9/16] h-[min(66dvh,640px)] relative overflow-hidden rounded-2xl bg-black bg-cover bg-center"
+                    : "h-[min(70dvh,720px)] w-[min(92vw,400px)] relative overflow-hidden rounded-2xl bg-white"
                 }
               >
                 <iframe
+                  onLoad={() => setLoaded(true)}
                   src={activeEmbed}
                   title={`${platformName[active.platform]} video: ${active.caption}`}
                   className="h-full w-full"
                   allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
                   allowFullScreen
                 />
+                {!loaded && (
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-end gap-2 bg-gradient-to-t from-black/70 via-transparent to-transparent pb-5 text-white">
+                    <Loader2 className="h-7 w-7 animate-spin" />
+                    <p className="text-xs">Loading video…</p>
+                  </div>
+                )}
               </div>
               <a
                 href={active.url}
