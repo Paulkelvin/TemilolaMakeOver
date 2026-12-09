@@ -38,9 +38,9 @@ export function SectionHeading({
           )}
         >
           <span className="inline-flex items-center gap-2">
-            {align === "center" && <Sparkle className="text-accent-gold" />}
+            {align === "center" && <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />}
             {label}
-            <Sparkle className="text-accent-gold" />
+            <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />
           </span>
         </p>
       )}

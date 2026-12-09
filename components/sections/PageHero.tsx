@@ -20,9 +20,9 @@ export function PageHero({ label, title, subtitle }: PageHeroProps) {
           {label && (
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-emerald mb-4">
               <span className="inline-flex items-center gap-2">
-                <Sparkle className="text-accent-gold" />
+                <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />
                 {label}
-                <Sparkle className="text-accent-gold" />
+                <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />
               </span>
             </p>
           )}
