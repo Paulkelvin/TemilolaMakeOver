@@ -1,6 +1,5 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "./Reveal";
-import { Sparkle } from "./Sparkle";
 import { HighlightLastWord } from "./Highlight";
 
 interface SectionHeadingProps {
@@ -37,11 +36,7 @@ export function SectionHeading({
             dark ? "text-accent-gold" : "text-accent-emerald"
           )}
         >
-          <span className="inline-flex items-center gap-2">
-            {align === "center" && <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />}
-            {label}
-            <Sparkle className="h-[1.5em] w-[1.5em] text-accent-gold" />
-          </span>
+          {label}
         </p>
       )}
       <h2
