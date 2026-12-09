@@ -22,7 +22,7 @@ export function normalizePhone(raw: string): PhoneResult {
   if (!parsed || !parsed.isValid()) {
     return {
       ok: false,
-      error: "Enter a valid number, e.g. 0801 234 5678 or +44 7700 900123",
+      error: "Enter a valid number, e.g. 0801 234 5678 or +44 7911 123456",
     };
   }
 
