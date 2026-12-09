@@ -10,7 +10,6 @@ import { AvailabilityModal } from "@/components/ui/AvailabilityModal";
 import { analyticsEvents } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { FloatingDecor } from "@/components/ui/FloatingDecor";
-import { HighlightLastWord } from "@/components/ui/Highlight";
 import type { PortfolioItem } from "@/data/portfolio";
 import type { SiteSettings, PageCopy } from "@/sanity/fetch";
 
@@ -75,7 +74,7 @@ export function Hero({ portfolioItems, blockedDates = [], siteSettings, pageCopy
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               >
-                <HighlightLastWord text={hero.headline} />
+                {hero.headline}
               </motion.span>
             </h1>
 
