@@ -17,7 +17,7 @@ export async function ServicesOverview({ sectionCopy }: ServicesOverviewProps) {
   const services = await getServices();
 
   return (
-    <SectionWrapper id="services" variant="blush" className="py-12 md:py-20">
+    <SectionWrapper id="services" variant="blush" className="pt-20 pb-12 md:pt-32 md:pb-20">
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <SectionHeading
           label={sectionCopy?.label ?? defaults.label}

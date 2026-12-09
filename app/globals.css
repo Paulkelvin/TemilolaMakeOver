@@ -340,3 +340,41 @@ textarea {
 .yarl__button:hover {
   background: rgba(0, 0, 0, 0.8) !important;
 }
+
+/* Shared card hover: 8px lift with a soft coral-tinted shadow. */
+.card-lift {
+  transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 48px -16px rgba(201, 85, 60, 0.28), 0 6px 16px -6px rgba(36, 26, 23, 0.1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-lift:hover { transform: none; }
+}
+
+/* Branded scroll bar: peach track, coral-to-gold thumb, deeper coral on hover.
+   Firefox only supports the two standard properties; Chrome, Edge and Safari
+   get the full gradient thumb. Phones keep their own thin overlay bar. */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #d9654a var(--bg-blush);
+  }
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-blush);
+  border-left: 1px solid rgba(201, 85, 60, 0.12);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e8806a 0%, #c9553c 55%, #c8a45d 100%);
+  border-radius: 999px;
+  border: 3px solid var(--bg-blush);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #d9654a 0%, #a8402b 60%, #b8923f 100%);
+}

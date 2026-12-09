@@ -32,7 +32,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
           {posts.map((post) => (
             <StaggerItem key={post.id}>
               <Link href={`/blog/${post.slug}`} className="group block">
-                <article className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm hover:shadow-lg transition-all duration-500 hover:-translate-y-1">
+                <article className="rounded-2xl border border-border bg-card overflow-hidden shadow-sm card-lift">
                   <div className="relative aspect-[16/10] bg-bg-blush overflow-hidden">
                     {post.coverImageUrl ? (
                       <Image
