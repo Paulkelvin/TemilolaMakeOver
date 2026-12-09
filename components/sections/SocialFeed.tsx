@@ -7,6 +7,7 @@ import { SectionWrapper } from "@/components/ui/BackgroundDecor";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
+import { Portal } from "@/components/ui/Portal";
 import type { SocialPost } from "@/sanity/fetch";
 
 function embedUrl(post: SocialPost): string | null {
@@ -116,50 +117,54 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
       </Container>
 
       {active && activeEmbed && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${platformName[active.platform]} video: ${active.caption}`}
-          onClick={(e) => e.target === e.currentTarget && setActive(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 modal-overlay-enter"
-        >
-          <div className="relative flex flex-col items-center gap-3 modal-panel-enter">
+        <Portal>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${platformName[active.platform]} video: ${active.caption}`}
+            onClick={(e) => e.target === e.currentTarget && setActive(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 py-[max(1rem,env(safe-area-inset-top))] modal-overlay-enter"
+          >
+            {/* Pinned to the screen corner so it can never slide under the header */}
             <button
               ref={closeRef}
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close video"
-              className="self-end flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full bg-white/15 text-white hover:bg-white/25 transition-colors"
+              className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
             >
               <X className="h-5 w-5" />
             </button>
-            <div
-              className={
-                active.platform === "tiktok"
-                  ? "aspect-[9/16] h-[min(72vh,640px)] overflow-hidden rounded-2xl bg-black"
-                  : "h-[min(76vh,720px)] w-[min(92vw,400px)] overflow-hidden rounded-2xl bg-white"
-              }
-            >
-              <iframe
-                src={activeEmbed}
-                title={`${platformName[active.platform]} video: ${active.caption}`}
-                className="h-full w-full"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                allowFullScreen
-              />
+            <div className="flex flex-col items-center gap-3 modal-panel-enter">
+              <div
+                style={{ backgroundImage: `url(${active.coverUrl})` }}
+                className={
+                  active.platform === "tiktok"
+                    ? "aspect-[9/16] h-[min(66dvh,640px)] overflow-hidden rounded-2xl bg-black bg-cover bg-center"
+                    : "h-[min(70dvh,720px)] w-[min(92vw,400px)] overflow-hidden rounded-2xl bg-white"
+                }
+              >
+                <iframe
+                  src={activeEmbed}
+                  title={`${platformName[active.platform]} video: ${active.caption}`}
+                  className="h-full w-full"
+                  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-text-primary hover:bg-bg-blush transition-colors"
+              >
+                <PlatformIcon platform={active.platform} className="h-4 w-4" />
+                Watch on {platformName[active.platform]}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </div>
-            <a
-              href={active.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-white px-5 text-sm font-medium text-text-primary hover:bg-bg-blush transition-colors"
-            >
-              <PlatformIcon platform={active.platform} className="h-4 w-4" />
-              Open in {platformName[active.platform]}
-              <ExternalLink className="h-3.5 w-3.5" />
-            </a>
           </div>
-        </div>
+        </Portal>
       )}
     </SectionWrapper>
   );

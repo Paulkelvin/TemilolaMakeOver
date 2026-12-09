@@ -6,6 +6,7 @@ import { X } from "lucide-react";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
+import { Portal } from "./Portal";
 
 interface AvailabilityModalProps {
   blockedDates: string[];
@@ -61,12 +62,13 @@ export function AvailabilityModal({
   if (!open) return null;
 
   return (
+    <Portal>
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm modal-overlay-enter"
+      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm modal-overlay-enter"
     >
-      <div className="relative w-full max-w-md bg-card rounded-t-2xl sm:rounded-2xl border border-border shadow-xl modal-panel-enter flex flex-col max-h-[92vh] sm:max-h-[88vh]">
+      <div className="relative w-full max-w-md bg-card rounded-t-2xl sm:rounded-2xl border border-border shadow-xl modal-panel-enter flex flex-col max-h-[92dvh] sm:max-h-[88dvh]">
         {/* Fixed header */}
         <div className="shrink-0 px-5 pt-5 pb-3">
           <button
@@ -125,5 +127,6 @@ export function AvailabilityModal({
         </div>
       </div>
     </div>
+    </Portal>
   );
 }
