@@ -88,6 +88,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       eventDate: preselectedDate ?? "",
       travelZone: "",
       eventLocation: "",
+      termsAccepted: false,
     },
   });
 
@@ -588,6 +589,38 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
             placeholder="Share your vision, reference links, or inspiration..."
           />
         </FormField>
+
+        <div>
+          <label
+            htmlFor="termsAccepted"
+            className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-bg-blush/60 p-3.5 text-sm leading-relaxed text-text-muted"
+          >
+            <input
+              id="termsAccepted"
+              type="checkbox"
+              {...register("termsAccepted")}
+              aria-invalid={errors.termsAccepted ? "true" : "false"}
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-[#c9553c]"
+            />
+            <span>
+              I have read and agree to the{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-accent-rose underline underline-offset-2"
+              >
+                Terms of Service
+              </a>
+              , including the deposit, cancellation and refund rules.
+            </span>
+          </label>
+          {errors.termsAccepted && (
+            <p className="mt-1.5 text-sm text-red-600" role="alert">
+              {errors.termsAccepted.message}
+            </p>
+          )}
+        </div>
 
         {status === "error" && (
           <p className="text-sm text-red-600" role="alert">

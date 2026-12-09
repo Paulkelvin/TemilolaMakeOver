@@ -16,6 +16,9 @@ export const bookingSchema = z.object({
     .min(1, "At least 1 face is required"),
   preferredTime: z.string().optional(),
   message: z.string().optional(),
+  termsAccepted: z
+    .boolean()
+    .refine((v) => v === true, { message: "Please tick the box to agree to the Terms" }),
 });
 
 export type BookingFormValues = z.infer<typeof bookingSchema>;
