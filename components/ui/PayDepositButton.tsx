@@ -10,6 +10,8 @@ interface PayDepositButtonProps {
   name: string;
   service: string;
   depositAmount: number;
+  /** When set, a second "Pay in full" button is shown next to the deposit option. */
+  fullAmount?: number | null;
   eventDate?: string;
   sanityBookingId?: string | null;
   className?: string;
@@ -20,23 +22,26 @@ export function PayDepositButton({
   name,
   service,
   depositAmount,
+  fullAmount,
   eventDate,
   sanityBookingId,
   className,
 }: PayDepositButtonProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
+  const [activeType, setActiveType] = useState<"deposit" | "full">("deposit");
   const [errorMsg, setErrorMsg] = useState("");
   const [email, setEmail] = useState(initialEmail);
   const needsEmail = !initialEmail;
 
   const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
 
-  async function handlePay() {
+  async function handlePay(paymentType: "deposit" | "full") {
     if (!email || !isValidEmail) {
       setStatus("error");
       setErrorMsg("Please enter a valid email address (e.g. name@example.com)");
       return;
     }
+    setActiveType(paymentType);
     setStatus("loading");
     setErrorMsg("");
 
@@ -46,7 +51,8 @@ export function PayDepositButton({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email,
-          amount: depositAmount,
+          amount: paymentType === "full" && fullAmount ? fullAmount : depositAmount,
+          paymentType,
           name,
           service,
           eventDate,
@@ -84,11 +90,11 @@ export function PayDepositButton({
       )}
       <button
         type="button"
-        onClick={handlePay}
+        onClick={() => handlePay("deposit")}
         disabled={status === "loading"}
         className="w-full flex items-center justify-center gap-2 rounded-full bg-accent-rose hover:bg-accent-rose-dark text-white font-medium text-sm px-6 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {status === "loading" ? (
+        {status === "loading" && activeType === "deposit" ? (
           <>
             <Loader2 className="w-4 h-4 animate-spin" />
             Connecting to Paystack...
@@ -96,10 +102,30 @@ export function PayDepositButton({
         ) : (
           <>
             <CreditCard className="w-4 h-4" />
-            Pay {formatPrice(depositAmount)} Deposit Now
+            Pay {formatPrice(depositAmount)} Deposit (50%)
           </>
         )}
       </button>
+      {fullAmount ? (
+        <button
+          type="button"
+          onClick={() => handlePay("full")}
+          disabled={status === "loading"}
+          className="w-full flex items-center justify-center gap-2 rounded-full border border-accent-rose text-accent-rose hover:bg-accent-rose/5 font-medium text-sm px-6 py-3 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {status === "loading" && activeType === "full" ? (
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Connecting to Paystack...
+            </>
+          ) : (
+            <>
+              <CreditCard className="w-4 h-4" />
+              Pay {formatPrice(fullAmount)} in Full
+            </>
+          )}
+        </button>
+      ) : null}
       {status === "error" && errorMsg && (
         <p className="text-xs text-red-500 text-center">
           {errorMsg}

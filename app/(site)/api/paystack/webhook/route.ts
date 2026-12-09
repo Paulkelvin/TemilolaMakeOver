@@ -33,6 +33,10 @@ export async function POST(request: Request) {
       });
 
       const sanityBookingId = metadata?.sanity_booking_id as string | undefined;
+      const paymentTypeField = (Array.isArray(metadata?.custom_fields) ? metadata.custom_fields : []).find(
+        (f: { variable_name: string; value: string }) => f.variable_name === "payment_type"
+      )?.value as string | undefined;
+      const paymentType = paymentTypeField === "Full payment" ? "full" : "deposit";
 
       if (sanityBookingId) {
         writeClient
@@ -42,6 +46,7 @@ export async function POST(request: Request) {
             paidAt: paid_at ?? new Date().toISOString(),
             amountPaid: amount / 100,
             paystackReference: reference,
+            paymentType,
           })
           .commit()
           .catch((err: unknown) => console.error("[Sanity payment update failed]", err));
@@ -62,6 +67,7 @@ export async function POST(request: Request) {
           amountPaid: amount / 100,
           currency: currency ?? "NGN",
           reference,
+          paymentType,
         }).catch((err: unknown) => console.error("[Payment email failed]", err));
       }
 
@@ -79,7 +85,7 @@ export async function POST(request: Request) {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            type: "deposit_confirmed",
+            type: paymentType === "full" ? "full_payment_confirmed" : "deposit_confirmed",
             reference,
             amount: amount / 100,
             currency,

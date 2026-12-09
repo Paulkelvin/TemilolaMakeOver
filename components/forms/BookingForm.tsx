@@ -302,7 +302,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               </div>
             )}
             <p className="text-xs text-text-muted text-center">
-              Pay your deposit now to lock in your date
+              Pay the 50% deposit, or the full amount, to lock in your date
             </p>
             {deposit && submittedData.current ? (
               <PayDepositButton
@@ -310,6 +310,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                 name={submittedData.current.name}
                 service={svc!.name}
                 depositAmount={deposit}
+                fullAmount={total}
                 eventDate={submittedData.current.eventDate}
                 sanityBookingId={sanityBookingId.current}
                 className="w-full"

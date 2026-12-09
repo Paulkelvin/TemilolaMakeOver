@@ -43,8 +43,15 @@ export async function GET(request: Request) {
       }).catch((err) => console.error("Payment webhook failed:", err));
     }
 
+    const fields = Array.isArray(metadata?.custom_fields) ? metadata.custom_fields : [];
+    const paymentType =
+      fields.find((f: { variable_name: string; value: string }) => f.variable_name === "payment_type")?.value === "Full payment"
+        ? "full"
+        : "deposit";
+
     return NextResponse.json({
       status,
+      paymentType,
       reference,
       amount: amount / 100,
       currency,
