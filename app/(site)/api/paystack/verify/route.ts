@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyTransaction } from "@/lib/paystack";
+import { recordPayment } from "@/lib/payments";
 
 export async function GET(request: Request) {
   try {
@@ -26,6 +27,14 @@ export async function GET(request: Request) {
       paidAt: paid_at,
     });
 
+    // Second safety net next to the webhook: the customer's return to this page
+    // also writes the payment onto the booking (idempotent, so no double count).
+    if (status === "success") {
+      await recordPayment({ reference, amount: amount / 100, paidAt: paid_at, metadata }).catch((err) =>
+        console.error("[Paystack Verify] Could not record payment", err)
+      );
+    }
+
     const webhookUrl = process.env.BOOKING_WEBHOOK_URL;
     if (webhookUrl && status === "success") {
       await fetch(webhookUrl, {
@@ -43,8 +52,15 @@ export async function GET(request: Request) {
       }).catch((err) => console.error("Payment webhook failed:", err));
     }
 
+    const fields = Array.isArray(metadata?.custom_fields) ? metadata.custom_fields : [];
+    const paymentType =
+      fields.find((f: { variable_name: string; value: string }) => f.variable_name === "payment_type")?.value === "Full payment"
+        ? "full"
+        : "deposit";
+
     return NextResponse.json({
       status,
+      paymentType,
       reference,
       amount: amount / 100,
       currency,
