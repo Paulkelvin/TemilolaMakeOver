@@ -4,6 +4,8 @@ import { writeClient } from "@/sanity/write-client";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 import { normalizePhone } from "@/lib/validations/phone";
 import { findExistingBooking } from "@/lib/existing-booking";
+import { alertOwner } from "@/lib/alerts";
+import { verifyTurnstile } from "@/lib/turnstile";
 
 interface BookingPayload {
   name: string;
@@ -104,6 +106,17 @@ export async function POST(request: Request) {
     if (!validate(body)) {
       return NextResponse.json(
         { error: "Please check your details (especially your phone number) and try again." },
+        { status: 400 }
+      );
+    }
+
+    const human = await verifyTurnstile(
+      (body as unknown as Record<string, unknown>).turnstileToken as string | undefined,
+      ip
+    );
+    if (!human) {
+      return NextResponse.json(
+        { error: "We couldn't verify you're human. Please refresh the page and try again." },
         { status: 400 }
       );
     }
@@ -210,6 +223,11 @@ export async function POST(request: Request) {
       sanityBookingId = doc._id;
     } catch (err: unknown) {
       console.error("[Sanity booking save failed]", err);
+      await alertOwner(
+        "booking-save",
+        "A booking was NOT saved to Sanity",
+        `The customer was told their request was received, but it is not in your Bookings list. Their details are in the booking notification email.\n\nClient: ${body.name}\nPhone: ${body.phone}\nService: ${body.service}\nDate: ${body.eventDate}\n\n${err instanceof Error ? err.message : String(err)}`
+      );
     }
 
     return NextResponse.json({

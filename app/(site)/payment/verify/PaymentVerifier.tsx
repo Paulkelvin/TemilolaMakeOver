@@ -18,14 +18,11 @@ interface VerifyResult {
 export function PaymentVerifier() {
   const searchParams = useSearchParams();
   const reference = searchParams.get("reference");
-  const [state, setState] = useState<"loading" | "success" | "failed" | "error">("loading");
+  const [state, setState] = useState<"loading" | "success" | "failed" | "error">(reference ? "loading" : "error");
   const [result, setResult] = useState<VerifyResult | null>(null);
 
   useEffect(() => {
-    if (!reference) {
-      setState("error");
-      return;
-    }
+    if (!reference) return;
 
     fetch(`/api/paystack/verify?reference=${encodeURIComponent(reference)}`)
       .then((res) => res.json())

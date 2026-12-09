@@ -18,6 +18,7 @@ import { PayDepositButton } from "@/components/ui/PayDepositButton";
 import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
 import { MapPin } from "lucide-react";
 import { toE164 } from "@/lib/validations/phone";
+import { TurnstileWidget, readTurnstileToken } from "./TurnstileWidget";
 
 interface BookingService {
   id: string;
@@ -170,6 +171,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       faces: String(data.numberOfFaces),
       preferredTime: data.preferredTime,
       message: data.message,
+      turnstileToken: readTurnstileToken(formRef.current),
     };
 
     try {
@@ -217,6 +219,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       faces: String(data.numberOfFaces),
       preferredTime: data.preferredTime,
       message: data.message,
+      turnstileToken: readTurnstileToken(formRef.current),
     };
     fetch("/api/booking", {
       method: "POST",
@@ -630,6 +633,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
         )}
 
         <div className="flex flex-col gap-3">
+          <TurnstileWidget />
           <Button
             type="submit"
             variant="primary"
