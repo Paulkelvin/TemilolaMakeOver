@@ -102,7 +102,7 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
-                <span className="absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-sm">
+                <span className="absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white">
                   <PlatformIcon platform={post.platform} className="h-4 w-4" />
                 </span>
                 <span className="absolute inset-0 flex items-center justify-center">
@@ -144,7 +144,7 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
             aria-modal="true"
             aria-label={`${platformName[active.platform]} video: ${active.caption}`}
             onClick={(e) => e.target === e.currentTarget && setActive(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm px-4 py-[max(1rem,env(safe-area-inset-top))] modal-overlay-enter"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-4 py-[max(1rem,env(safe-area-inset-top))] modal-overlay-enter"
           >
             {/* Pinned to the screen corner so it can never slide under the header */}
             <button
@@ -152,7 +152,7 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
               type="button"
               onClick={() => setActive(null)}
               aria-label="Close video"
-              className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-sm hover:bg-white/30 transition-colors"
+              className="fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/20 text-white hover:bg-white/30 transition-colors"
             >
               <X className="h-5 w-5" />
             </button>

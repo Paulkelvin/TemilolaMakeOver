@@ -66,7 +66,7 @@ export function AvailabilityModal({
     <div
       ref={overlayRef}
       onClick={handleOverlayClick}
-      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm modal-overlay-enter"
+      className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/40 modal-overlay-enter"
     >
       <div className="relative w-full max-w-md bg-card rounded-t-2xl sm:rounded-2xl border border-border shadow-xl modal-panel-enter flex flex-col max-h-[92dvh] sm:max-h-[88dvh]">
         {/* Fixed header */}

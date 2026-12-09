@@ -129,7 +129,8 @@ textarea {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
+  /* No filter: blur() here. The radial gradient already fades to transparent,
+     and a blur filter on a 500px element is repainted constantly on phones. */
   pointer-events: none;
 }
 
@@ -377,4 +378,21 @@ textarea {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #d9654a 0%, #a8402b 60%, #b8923f 100%);
+}
+
+/* Gentle float/drift done in CSS so the browser can run it on the GPU instead of
+   the JavaScript main thread. Distance and duration come from CSS variables. */
+@keyframes float-y {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, calc(var(--float-d, 12px) * -1), 0); }
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(calc(var(--float-d, 12px) / 2), calc(var(--float-d, 12px) * -1), 0); }
+}
+.float-y { animation: float-y var(--float-t, 6s) ease-in-out infinite; will-change: transform; }
+.float-y-reverse { animation-direction: reverse; }
+.decor-drift { animation: drift var(--float-t, 14s) ease-in-out infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .float-y, .decor-drift { animation: none; }
 }

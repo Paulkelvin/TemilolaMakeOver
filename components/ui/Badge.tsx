@@ -15,7 +15,7 @@ export function Badge({
     rose: "bg-accent-rose/10 text-accent-rose border-accent-rose/20",
     gold: "bg-accent-emerald/10 text-accent-emerald border-accent-emerald/30",
     dark: "bg-luxury-dark text-white border-luxury-dark",
-    outline: "bg-card/80 text-text-primary border-border backdrop-blur-sm",
+    outline: "bg-card/95 text-text-primary border-border",
   };
 
   return (

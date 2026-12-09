@@ -40,7 +40,7 @@ export function ImageCollage({
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="absolute -inset-4 bg-gradient-to-br from-bg-blush via-accent-rose/10 to-accent-gold/10 rounded-[2rem] blur-2xl opacity-60" />
+      <div className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(232,128,106,0.20),rgba(200,164,93,0.08)_55%,transparent_75%)]" />
 
       <div className="relative corner-accent">
         <div className="relative aspect-[5/6] md:aspect-[4/5] rounded-3xl overflow-hidden shadow-image border border-border">
@@ -54,10 +54,9 @@ export function ImageCollage({
           />
         </div>
 
-        <motion.div
-          className="absolute -bottom-4 -left-4 w-28 h-36 md:-bottom-6 md:-left-6 md:w-40 md:h-48 rounded-2xl overflow-hidden shadow-image border-2 border-white hidden sm:block"
-          animate={reduced ? {} : { y: [0, -FLOAT_PX, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        <div
+          className="float-y absolute -bottom-4 -left-4 w-28 h-36 md:-bottom-6 md:-left-6 md:w-40 md:h-48 rounded-2xl overflow-hidden shadow-image border-2 border-white hidden sm:block"
+          style={{ "--float-d": `${FLOAT_PX}px`, "--float-t": "6s" } as React.CSSProperties}
         >
           <Image
             src={secondary.src}
@@ -66,13 +65,12 @@ export function ImageCollage({
             sizes="180px"
             className="object-cover transition-transform duration-700 hover:scale-105"
           />
-        </motion.div>
+        </div>
 
         {tertiary && (
-          <motion.div
-            className="absolute top-8 -right-4 w-24 h-28 md:w-28 md:h-32 rounded-xl overflow-hidden shadow-card border border-border hidden md:block"
-            animate={reduced ? {} : { y: [0, FLOAT_PX, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+          <div
+            className="float-y float-y-reverse absolute top-8 -right-4 w-24 h-28 md:w-28 md:h-32 rounded-xl overflow-hidden shadow-card border border-border hidden md:block"
+            style={{ "--float-d": `${FLOAT_PX}px`, "--float-t": "7s" } as React.CSSProperties}
           >
             <Image
               src={tertiary.src}
@@ -81,25 +79,16 @@ export function ImageCollage({
               sizes="120px"
               className="object-cover"
             />
-          </motion.div>
+          </div>
         )}
 
         {badges.length > 0 && (
           <>
             <div className="absolute top-[34%] -left-3 md:-left-5 flex flex-col items-start gap-2">
               {badges.slice(0, 2).map((b) => (
-                <motion.div
-                  key={b.label}
-                  animate={reduced ? {} : { y: [0, -FLOAT_PX, 0] }}
-                  transition={{
-                    duration: 4,
-                    delay: b.label === badges[1]?.label ? 1.2 : 0,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <Badge variant={b.variant ?? "outline"}>{b.label}</Badge>
-                </motion.div>
+                <Badge key={b.label} variant={b.variant ?? "outline"}>
+                  {b.label}
+                </Badge>
               ))}
             </div>
             {badges.length > 2 && (

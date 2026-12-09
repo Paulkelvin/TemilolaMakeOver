@@ -177,7 +177,7 @@ export function PortfolioPreviewClient({ items, footnote, ctaLabel }: Props) {
           >
             {/* Backdrop */}
             <div
-              className="absolute inset-0 bg-luxury-dark/92 backdrop-blur-sm"
+              className="absolute inset-0 bg-luxury-dark/92"
               onTouchStart={(e) => e.stopPropagation()}
             />
 
@@ -241,14 +241,14 @@ export function PortfolioPreviewClient({ items, footnote, ctaLabel }: Props) {
               {/* Nav buttons */}
               <button
                 onClick={goPrev}
-                className="absolute left-0 md:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
+                className="absolute left-0 md:-left-14 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
                 aria-label="Previous image"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={goNext}
-                className="absolute right-0 md:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
+                className="absolute right-0 md:-right-14 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-white/80 hover:text-white hover:bg-white/20 transition-all"
                 aria-label="Next image"
               >
                 <ChevronRight className="w-5 h-5" />

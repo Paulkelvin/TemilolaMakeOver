@@ -41,7 +41,7 @@ export function MobileMenu({
           transition={{ duration: 0.3 }}
         >
           <div
-            className="absolute inset-0 bg-luxury-dark/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-luxury-dark/40"
             onClick={onClose}
             aria-hidden
           />
