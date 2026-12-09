@@ -4,24 +4,25 @@
   /* Colors */
   --cream: #fff8f2;
   --ivory: #faf3ec;
-  --blush: #f3d8d0;
+  --blush: #f9d9cb;
   --bg-cream: #fff8f2;
-  --bg-blush: #f6ede6;
+  --bg-blush: #fbe8de;
   --bg-ivory: #faf3ec;
-  --rose: #b76e79;
+  --rose: #c9553c; /* coral */
   --champagne: #c8a45d;
   --espresso: #241a17;
   --taupe: #6f5a50;
   --soft-border: #e8d8ce;
-  --dark-luxury: #1e1512;
+  --dark-luxury: #0f2a22; /* deep emerald */
   --white: #ffffff;
 
   /* Semantic aliases */
   --text-primary: var(--espresso);
   --text-muted: var(--taupe);
   --accent-rose: var(--rose);
-  --accent-rose-dark: #9a5560;
+  --accent-rose-dark: #a8402b;
   --accent-gold: var(--champagne);
+  --accent-emerald: #2f6b57;
   --luxury-dark: var(--dark-luxury);
   --card: var(--white);
   --border: var(--soft-border);
@@ -40,8 +41,8 @@
   /* Shadows */
   --shadow-card: 0 4px 24px -4px rgba(36, 26, 23, 0.08);
   --shadow-image: 0 20px 50px -12px rgba(36, 26, 23, 0.15);
-  --shadow-glow: 0 0 40px rgba(183, 110, 121, 0.15);
-  --shadow-cta: 0 8px 24px -4px rgba(183, 110, 121, 0.35);
+  --shadow-glow: 0 0 40px rgba(201, 85, 60, 0.15);
+  --shadow-cta: 0 8px 24px -4px rgba(201, 85, 60, 0.35);
 }
 
 @theme inline {
@@ -54,6 +55,7 @@
   --color-accent-rose: var(--accent-rose);
   --color-accent-rose-dark: var(--accent-rose-dark);
   --color-accent-gold: var(--accent-gold);
+  --color-accent-emerald: var(--accent-emerald);
   --color-luxury-dark: var(--luxury-dark);
   --color-card: var(--card);
   --color-border: var(--border);
@@ -107,7 +109,7 @@ textarea {
 }
 
 ::selection {
-  background: rgba(183, 110, 121, 0.25);
+  background: rgba(201, 85, 60, 0.25);
   color: var(--espresso);
 }
 
@@ -132,7 +134,7 @@ textarea {
 }
 
 .orb-rose {
-  background: radial-gradient(circle, rgba(183, 110, 121, 0.25) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(201, 85, 60, 0.25) 0%, transparent 70%);
 }
 
 .orb-gold {
@@ -190,7 +192,7 @@ textarea {
 
 
 .yarl__root {
-  --yarl__color_backdrop: rgba(30, 21, 18, 0.92);
+  --yarl__color_backdrop: rgba(15, 42, 34, 0.92);
 }
 
 .portfolio-overlay-gallery {

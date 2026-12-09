@@ -50,7 +50,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
                   </div>
                   <div className="p-5">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-gold">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-emerald">
                         {post.category}
                       </span>
                       <span className="text-xs text-text-muted">

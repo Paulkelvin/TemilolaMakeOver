@@ -151,7 +151,7 @@ export function BlogListClient({ posts, postsPerPage = POSTS_PER_PAGE }: BlogLis
                       </div>
                       <div className="p-5 md:p-6">
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-gold">
+                          <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-accent-emerald">
                             {post.category}
                           </span>
                           <span className="text-xs text-text-muted">
