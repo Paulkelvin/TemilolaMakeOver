@@ -83,14 +83,14 @@ export const faqItems: FAQItem[] = [
     id: "11",
     question: "How much does bridal makeup cost in Lagos?",
     answer:
-      "Bridal makeup at Gleam by Temi starts from ₦120,000 for a white wedding look and ₦130,000 for traditional bridal makeup. The final price depends on location, whether you need a trial session, and the number of faces in your bridal party. You'll get a clear quote before committing.",
+      "Bridal makeup at Gleam by Temi starts from ₦180,000 for a white wedding look and ₦130,000 for traditional bridal makeup. The final price depends on location, whether you need a trial session, and the number of faces in your bridal party. You'll get a clear quote before committing.",
     category: ["general", "pricing"],
   },
   {
     id: "12",
     question: "How much does a makeup session cost in Lagos?",
     answer:
-      "Soft glam starts from ₦35,000, event glam from ₦45,000, and birthday glam from ₦40,000. Bridal starts from ₦120,000. Home service is an additional ₦10,000. Every quote is customised to your needs — message me with your event details for exact pricing.",
+      "Soft glam starts from ₦40,000, event glam from ₦45,000, and birthday glam from ₦40,000. Bridal starts from ₦180,000. Home service is an additional ₦10,000. Every quote is customised to your needs — message me with your event details for exact pricing.",
     category: ["general"],
   },
   {

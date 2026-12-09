@@ -49,7 +49,7 @@ export const services: Service[] = [
     ],
     duration: "2–3 hours",
     homeService: true,
-    priceFrom: 120000,
+    priceFrom: 180000,
     icon: Crown,
   },
   {
@@ -91,7 +91,7 @@ export const services: Service[] = [
     ],
     duration: "1.5–2 hours",
     homeService: true,
-    priceFrom: 35000,
+    priceFrom: 40000,
     icon: Palette,
     highlighted: true,
   },
