@@ -1,8 +1,12 @@
 import { z } from "zod";
+import { normalizePhone } from "./phone";
 
 export const bookingSchema = z.object({
   name: z.string().min(2, "Please enter your full name"),
-  phone: z.string().min(7, "Please enter a valid phone number"),
+  phone: z.string().superRefine((val, ctx) => {
+    const r = normalizePhone(val);
+    if (!r.ok) ctx.addIssue({ code: "custom", message: r.error });
+  }),
   service: z.string().min(1, "Please select a service"),
   eventDate: z.string().min(1, "Please select your event date"),
   eventLocation: z.string().min(2, "Please select your event area"),

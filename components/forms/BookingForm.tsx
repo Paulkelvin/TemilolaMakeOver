@@ -17,6 +17,7 @@ import { FormField, inputStyles } from "./FormField";
 import { PayDepositButton } from "@/components/ui/PayDepositButton";
 import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
 import { MapPin } from "lucide-react";
+import { toE164 } from "@/lib/validations/phone";
 
 interface BookingService {
   id: string;
@@ -148,14 +149,17 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     setErrorMsg("");
 
     const honeypotEl = document.getElementById("website_url") as HTMLInputElement | null;
-    if (honeypotEl?.value) return;
+    if (honeypotEl?.value) {
+      setStatus("idle");
+      return;
+    }
 
     const zoneLabel = getZoneLabel(data.travelZone);
     const zoneFee = getZoneFee(data.travelZone);
 
     const payload = {
       name: data.name,
-      phone: data.phone,
+      phone: toE164(data.phone),
       service: data.service,
       eventDate: data.eventDate,
       location: data.eventLocation || zoneLabel,
@@ -202,7 +206,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     const zoneFee = getZoneFee(data.travelZone);
     const payload = {
       name: data.name,
-      phone: data.phone,
+      phone: toE164(data.phone),
       service: data.service,
       eventDate: data.eventDate,
       location: data.eventLocation || zoneLabel,
@@ -389,7 +393,8 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                 <input
                   id="phone"
                   type="tel"
-                  inputMode="numeric"
+                  inputMode="tel"
+                  autoComplete="tel"
                   {...phoneRest}
                   onChange={(e) => {
                     e.target.value = e.target.value.replace(/[^\d+\s]/g, "");

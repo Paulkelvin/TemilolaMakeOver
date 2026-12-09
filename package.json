@@ -22,6 +22,7 @@
     "@types/nodemailer": "^8.0.1",
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
+    "libphonenumber-js": "^1.13.18",
     "lucide-react": "^1.17.0",
     "next": "16.2.6",
     "next-sanity": "^13.1.1",
@@ -36,7 +37,12 @@
     "yet-another-react-lightbox": "^3.32.0",
     "zod": "^4.4.3"
   },
-  "browserslist": ["chrome 111", "edge 111", "firefox 111", "safari 16.4"],
+  "browserslist": [
+    "chrome 111",
+    "edge 111",
+    "firefox 111",
+    "safari 16.4"
+  ],
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

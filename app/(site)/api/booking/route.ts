@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { sendBookingNotification, sendBookingConfirmation } from "@/lib/email";
 import { writeClient } from "@/sanity/write-client";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
+import { normalizePhone } from "@/lib/validations/phone";
 
 interface BookingPayload {
   name: string;
@@ -26,8 +27,8 @@ function validate(body: unknown): body is BookingPayload {
     b.name.trim().length > 0 &&
     b.name.trim().length <= 100 &&
     typeof b.phone === "string" &&
-    b.phone.trim().length >= 7 &&
-    b.phone.trim().length <= 20 &&
+    b.phone.trim().length <= 25 &&
+    normalizePhone(b.phone).ok &&
     typeof b.service === "string" &&
     b.service.trim().length > 0 &&
     typeof b.eventDate === "string" &&
@@ -35,9 +36,18 @@ function validate(body: unknown): body is BookingPayload {
     typeof b.location === "string" &&
     b.location.trim().length > 0 &&
     typeof b.faces === "string" &&
+    Number.isInteger(Number(b.faces)) &&
+    Number(b.faces) >= 1 &&
+    Number(b.faces) <= 20 &&
+    typeof b.location === "string" &&
+    b.location.length <= 200 &&
+    b.service.length <= 100 &&
+    b.eventDate.length <= 40 &&
     (b.email === undefined ||
       b.email === "" ||
-      (typeof b.email === "string" && b.email.includes("@"))) &&
+      (typeof b.email === "string" &&
+        b.email.length <= 254 &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email))) &&
     (b.message === undefined ||
       b.message === "" ||
       (typeof b.message === "string" && b.message.length <= 2000))
@@ -65,19 +75,49 @@ export async function POST(request: Request) {
 
     const ip = getClientIp(request);
 
-    if (isRateLimited(`booking:${ip}`, { windowMs: 60_000, max: 5 })) {
+    // Burst limit per IP, plus a slower hourly cap so a script can't just
+    // pace itself under the per-minute limit.
+    if (
+      isRateLimited(`booking:${ip}`, { windowMs: 60_000, max: 5 }) ||
+      isRateLimited(`booking-hour:${ip}`, { windowMs: 3_600_000, max: 20 })
+    ) {
       return NextResponse.json(
-        { error: "Too many requests. Please try again in a minute." },
-        { status: 429 }
+        { error: "Too many requests. Please try again in a few minutes." },
+        { status: 429, headers: { "Retry-After": "60" } }
       );
+    }
+
+    const contentLength = Number(request.headers.get("content-length") ?? 0);
+    if (contentLength > 20_000) {
+      return NextResponse.json({ error: "Request too large." }, { status: 413 });
     }
 
     const body = await request.json();
 
+    // Honeypot: the form's hidden field is always empty for real users.
+    // Pretend success so bots don't learn they were filtered.
+    if (body && typeof body === "object" && (body as Record<string, unknown>).website_url) {
+      return NextResponse.json({ success: true, sanityBookingId: null });
+    }
+
     if (!validate(body)) {
       return NextResponse.json(
-        { error: "Please fill in all required fields." },
+        { error: "Please check your details (especially your phone number) and try again." },
         { status: 400 }
+      );
+    }
+
+    const phone = normalizePhone(body.phone);
+    if (!phone.ok) {
+      return NextResponse.json({ error: phone.error }, { status: 400 });
+    }
+    body.phone = phone.e164;
+
+    // Same number can't flood the inbox even from rotating IPs.
+    if (isRateLimited(`booking-phone:${phone.e164}`, { windowMs: 3_600_000, max: 3 })) {
+      return NextResponse.json(
+        { error: "We already have your request. We'll be in touch shortly, or message us on WhatsApp." },
+        { status: 429, headers: { "Retry-After": "3600" } }
       );
     }
 
