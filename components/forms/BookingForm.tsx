@@ -79,6 +79,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     watch,
   } = useForm<BookingFormValues>({
     resolver: zodResolver(bookingSchema),
+    mode: "onTouched",
     defaultValues: {
       numberOfFaces: 1,
       preferredTime: preselectedTime ?? "",
