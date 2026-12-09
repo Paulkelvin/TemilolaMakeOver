@@ -20,7 +20,7 @@ export const faqItems: FAQItem[] = [
     id: "2",
     question: "Is a deposit required to confirm my booking?",
     answer:
-      "Yes. A 50% deposit secures your date in my calendar. The balance is due on or before your appointment. You'll receive written confirmation once the deposit is received, along with prep notes for your skin and schedule.",
+      "Yes. A 50% deposit secures your date in my calendar and is non-refundable, except as set out in our Terms of Service. The balance is due on or before your appointment. You'll receive written confirmation once the deposit is received, along with prep notes for your skin and schedule.",
     category: ["general"],
   },
   {
@@ -39,9 +39,9 @@ export const faqItems: FAQItem[] = [
   },
   {
     id: "5",
-    question: "What is your rescheduling policy?",
+    question: "What is your rescheduling and refund policy?",
     answer:
-      "Please notify me at least 7 days before your appointment if your date changes. Rescheduling depends on availability. Late changes may affect deposit terms — I'll always communicate clearly before you commit.",
+      "Message me at least 7 days before your appointment and you can move your date once at no cost, subject to availability. If you cancel 7 or more days ahead, a refund is possible, less a 20% administrative charge and any payment processing fees. Under 7 days, the deposit is forfeited. If I have to cancel, you get a full refund. Full details are in our Terms of Service.",
     category: ["general"],
   },
   {

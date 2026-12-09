@@ -18,15 +18,17 @@ export default function TermsPage() {
       <SectionWrapper>
         <Container size="narrow">
           <div className="space-y-8 text-text-muted leading-relaxed">
-            <p className="text-sm text-text-muted">Last updated: 22 June 2026</p>
+            <p className="text-sm text-text-muted">Last updated: 9 December 2026</p>
 
             <section>
               <h2 className="font-display text-2xl text-text-primary mb-3">
                 Booking &amp; Deposits
               </h2>
               <p>
-                All bookings require a 50% non-refundable deposit to secure your
-                date. The remaining balance is due on or before the day of your
+                All bookings require a 50% deposit to secure your date. Your date
+                is held for you and turned away from other clients, so the
+                deposit is non-refundable except as set out under Refunds below.
+                The remaining balance is due on or before the day of your
                 appointment. You will receive written confirmation once your
                 deposit is received.
               </p>
@@ -36,13 +38,61 @@ export default function TermsPage() {
               <h2 className="font-display text-2xl text-text-primary mb-3">
                 Rescheduling &amp; Cancellations
               </h2>
-              <p>
-                Please notify us at least 7 days before your appointment if your
-                date changes. Rescheduling is subject to availability. Late
-                cancellations (less than 48 hours) may forfeit the deposit. We
-                will always communicate clearly before any changes to your
-                booking.
+              <ul className="list-disc space-y-2 pl-5">
+                <li>
+                  <strong className="text-text-primary">7 or more days before your appointment:</strong>{" "}
+                  you can move your date once at no cost, subject to
+                  availability, or cancel and request a refund as described
+                  under Refunds.
+                </li>
+                <li>
+                  <strong className="text-text-primary">Less than 7 days before:</strong>{" "}
+                  the deposit is forfeited. A new date is possible only if we have
+                  availability, and a new deposit will be needed to hold it.
+                </li>
+                <li>
+                  <strong className="text-text-primary">Less than 48 hours before, or no-show:</strong>{" "}
+                  the deposit is forfeited and the full balance may still be due.
+                </li>
+              </ul>
+              <p className="mt-3">
+                Please message us as early as you can. We will always
+                communicate clearly before any changes to your booking.
               </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-2xl text-text-primary mb-3">
+                Refunds
+              </h2>
+              <p>
+                Refunds are only considered for cancellations made 7 or more days
+                before your appointment, or if we have to cancel or cannot
+                deliver the service. Approved refunds are made to the original
+                payment method.
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-5">
+                <li>
+                  <strong className="text-text-primary">If you cancel:</strong>{" "}
+                  a refund is subject to an administrative charge of 20% of the
+                  amount paid, which covers the time and the held date, plus any
+                  payment processing fees that cannot be recovered from our
+                  payment provider.
+                </li>
+                <li>
+                  <strong className="text-text-primary">If we cancel or cannot deliver:</strong>{" "}
+                  you receive a full refund, with no administrative charge.
+                </li>
+                <li>
+                  <strong className="text-text-primary">How to ask:</strong>{" "}
+                  message us with your name, your booking date and your payment
+                  reference. We will confirm the amount before refunding.
+                </li>
+                <li>
+                  Refunds can take several business days to show in your account,
+                  depending on your bank.
+                </li>
+              </ul>
             </section>
 
             <section>
