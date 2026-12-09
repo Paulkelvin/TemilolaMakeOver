@@ -78,7 +78,7 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
           subtitle="Recent looks from TikTok and Instagram. Tap to watch."
         />
 
-        <ul className="-mx-4 px-4 flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-4 px-4 flex gap-3 md:gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-4 pb-2 md:mx-0 md:px-0 md:scroll-pl-0 md:justify-center [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {posts.map((post) => (
             <li key={post.id} className="snap-start shrink-0 w-[42%] sm:w-[30%] md:w-52 lg:w-56">
               <button

@@ -29,7 +29,7 @@ export async function BlogPreview() {
           title="Beauty Tips & Inspiration"
           subtitle="Expert advice to help you look and feel your best on every occasion."
         />
-        <ul className="-mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 md:mx-0 md:px-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-pl-4 pb-2 md:mx-0 md:px-0 md:scroll-pl-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {latest.map((post) => (
             <li key={post.id} className="snap-start shrink-0 w-[80%] sm:w-[60%] md:w-auto">
               <Link href={`/blog/${post.slug}`} className="group block h-full">
