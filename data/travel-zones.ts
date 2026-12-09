@@ -11,7 +11,7 @@ export const travelZones: TravelZone[] = [
     id: "island-central",
     label: "Lekki / VI / Ikoyi",
     areas: ["Lekki Phase 1", "Lekki Phase 2", "Victoria Island", "Ikoyi", "Oniru", "Banana Island", "Parkview Estate"],
-    fee: 0,
+    fee: 25000,
   },
   {
     id: "island-extended",

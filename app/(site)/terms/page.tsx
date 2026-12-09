@@ -75,8 +75,8 @@ export default function TermsPage() {
                 Travel &amp; Home Service
               </h2>
               <p>
-                We travel across Lagos and nearby areas. A travel fee may apply
-                depending on distance and timing. For locations outside Lagos,
+                We travel across Lagos and nearby areas. A travel fee applies in
+                every part of Lagos, depending on your area. For locations outside Lagos,
                 travel costs and logistics will be discussed and confirmed before
                 booking.
               </p>
