@@ -405,3 +405,13 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .float-y, .decor-drift { animation: none; }
 }
+
+/* Christmas logo lights: opacity-only twinkle, staggered per bulb via animation-delay. */
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.xmas-bulb { animation: xmas-twinkle 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .xmas-bulb { animation: none; opacity: 1; }
+}

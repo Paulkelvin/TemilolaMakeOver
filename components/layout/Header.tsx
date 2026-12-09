@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { LogoLights } from "@/components/ui/Festive";
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -61,6 +62,7 @@ export function Header({ blockedDates = [], services = [] }: HeaderProps) {
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 md:px-6 lg:px-8">
           <Link href="/" className="flex items-center min-h-[44px]">
+            <span className="relative block">
             <Image
               src="/brand/logo-dark.png"
               alt={siteConfig.brand}
@@ -69,6 +71,8 @@ export function Header({ blockedDates = [], services = [] }: HeaderProps) {
               priority
               className="w-[177px] lg:w-[180px] xl:w-[227px] h-auto shrink-0"
             />
+            <LogoLights />
+            </span>
           </Link>
 
           <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">

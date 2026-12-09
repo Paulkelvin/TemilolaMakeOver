@@ -10,7 +10,6 @@ import { AvailabilityModal } from "@/components/ui/AvailabilityModal";
 import { analyticsEvents } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { FloatingDecor } from "@/components/ui/FloatingDecor";
-import { FestiveBadge } from "@/components/ui/Festive";
 import type { PortfolioItem } from "@/data/portfolio";
 import type { SiteSettings, PageCopy } from "@/sanity/fetch";
 
@@ -67,10 +66,7 @@ export function Hero({ portfolioItems, blockedDates = [], siteSettings, pageCopy
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               >
-                <span className="inline-flex flex-wrap items-center gap-2">
-                  <Badge variant="gold">{hero.eyebrow}</Badge>
-                  <FestiveBadge />
-                </span>
+                <Badge variant="gold">{hero.eyebrow}</Badge>
               </motion.span>
               <motion.span
                 className="block font-display text-3xl sm:text-4xl lg:text-5xl font-medium leading-[1.08] text-text-primary"
