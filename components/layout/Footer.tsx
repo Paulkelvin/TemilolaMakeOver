@@ -5,7 +5,6 @@ import { siteConfig, navLinks } from "@/lib/site-config";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { analyticsEvents } from "@/lib/analytics";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { FestiveFooterNote } from "@/components/ui/Festive";
 import { getServices, getLocations } from "@/sanity/fetch";
 
 export async function Footer() {
@@ -223,7 +222,6 @@ export async function Footer() {
           </div>
         </div>
 
-        <FestiveFooterNote />
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
           <p>
             © {year} {siteConfig.brand}. All rights reserved.
