@@ -342,13 +342,22 @@ textarea {
   background: rgba(0, 0, 0, 0.8) !important;
 }
 
-/* Shared card hover: 8px lift with a soft coral-tinted shadow. */
+/* Shared card look. Resting and hover shadows are three soft layers with big
+   blur radii and negative spread, so they fade out gradually instead of
+   showing an edge. Lift is 4px; scrolling rows give cards headroom for it. */
 .card-lift {
-  transition: transform 0.4s var(--ease-luxury), box-shadow 0.4s var(--ease-luxury);
+  box-shadow:
+    0 1px 2px rgba(36, 26, 23, 0.04),
+    0 10px 24px -14px rgba(36, 26, 23, 0.12),
+    0 28px 56px -32px rgba(36, 26, 23, 0.12);
+  transition: transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury);
 }
 .card-lift:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 24px 48px -16px rgba(201, 85, 60, 0.28), 0 6px 16px -6px rgba(36, 26, 23, 0.1);
+  transform: translateY(-4px);
+  box-shadow:
+    0 2px 4px rgba(36, 26, 23, 0.05),
+    0 16px 36px -16px rgba(36, 26, 23, 0.16),
+    0 36px 72px -36px rgba(201, 85, 60, 0.2);
 }
 @media (prefers-reduced-motion: reduce) {
   .card-lift:hover { transform: none; }
