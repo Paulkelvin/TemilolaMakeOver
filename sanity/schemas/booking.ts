@@ -71,6 +71,14 @@ export const bookingSchema = defineType({
       description: "Set automatically from the Paystack webhook when a deposit is confirmed. This is the number the Command Center's Revenue reads — never inferred from a service's price list.",
     }),
     defineField({
+      name: "paymentType",
+      title: "Payment Type",
+      type: "string",
+      options: { list: [{ title: "Deposit (50%)", value: "deposit" }, { title: "Paid in full", value: "full" }] },
+      description: "Set automatically from the Paystack webhook: whether the client paid the 50% deposit or the full amount.",
+      readOnly: true,
+    }),
+    defineField({
       name: "paystackReference",
       title: "Paystack Reference",
       type: "string",

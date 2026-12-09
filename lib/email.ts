@@ -77,6 +77,7 @@ interface PaymentConfirmationData {
   amountPaid: number;
   currency: string;
   reference: string;
+  paymentType?: "deposit" | "full";
 }
 
 export async function sendPaymentConfirmation(data: PaymentConfirmationData) {
@@ -89,10 +90,13 @@ export async function sendPaymentConfirmation(data: PaymentConfirmationData) {
     minimumFractionDigits: 0,
   }).format(data.amountPaid);
 
+  const isFull = data.paymentType === "full";
+  const label = isFull ? "Full Payment" : "Deposit";
+
   const clientHtml = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-      <h2 style="color: #c0687b;">Deposit Received — You're Booked!</h2>
-      <p>Hi ${esc(data.name)}, your deposit payment of <strong>${formattedAmount}</strong> for <strong>${esc(data.service)}</strong> on <strong>${esc(data.eventDate)}</strong> has been confirmed.</p>
+      <h2 style="color: #c0687b;">${label} Received — You're Booked!</h2>
+      <p>Hi ${esc(data.name)}, your ${isFull ? "full payment" : "deposit payment"} of <strong>${formattedAmount}</strong> for <strong>${esc(data.service)}</strong> on <strong>${esc(data.eventDate)}</strong> has been confirmed.</p>
       <p>Your date is now secured. I'll be in touch with final preparation details closer to your event.</p>
 
       <div style="margin: 24px 0; padding: 20px; background: #fdf5f6; border-radius: 8px;">
@@ -118,7 +122,7 @@ export async function sendPaymentConfirmation(data: PaymentConfirmationData) {
 
   const ownerHtml = `
     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; color: #1a1a1a;">
-      <h2 style="color: #c0687b; margin-bottom: 4px;">Deposit Payment Confirmed</h2>
+      <h2 style="color: #c0687b; margin-bottom: 4px;">${label} Payment Confirmed</h2>
       <p style="color: #666; font-size: 13px; margin-top: 0;">Paid at ${new Date().toLocaleString("en-NG", { timeZone: "Africa/Lagos" })}</p>
       <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666; width: 140px;">Client</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 600;">${esc(data.name)}</td></tr>
@@ -135,13 +139,13 @@ export async function sendPaymentConfirmation(data: PaymentConfirmationData) {
     transporter.sendMail({
       from: `"Gleam by Temi" <${gmailUser}>`,
       to: data.email,
-      subject: `Deposit Confirmed — ${data.service} on ${data.eventDate}`,
+      subject: `${label} Confirmed — ${data.service} on ${data.eventDate}`,
       html: clientHtml,
     }),
     transporter.sendMail({
       from: `"Gleam by Temi" <${gmailUser}>`,
       to: gmailUser,
-      subject: `💳 Deposit Received — ${data.name} | ${data.service}`,
+      subject: `💳 ${label} Received — ${data.name} | ${data.service}`,
       html: ownerHtml,
     }),
   ]);

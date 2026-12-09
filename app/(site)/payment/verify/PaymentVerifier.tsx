@@ -12,6 +12,7 @@ interface VerifyResult {
   reference: string;
   amount: number;
   currency: string;
+  paymentType?: "deposit" | "full";
 }
 
 export function PaymentVerifier() {
@@ -59,7 +60,7 @@ export function PaymentVerifier() {
           Payment Received!
         </h1>
         <p className="mt-3 text-text-muted leading-relaxed">
-          Your deposit of <strong className="text-text-primary">{formatPrice(result.amount)}</strong> has
+          Your {result.paymentType === "full" ? "full payment" : "deposit"} of <strong className="text-text-primary">{formatPrice(result.amount)}</strong> has
           been confirmed. Your booking date is now secured.
         </p>
         <div className="mt-6 rounded-xl bg-bg-blush border border-border p-5 text-left text-sm">
