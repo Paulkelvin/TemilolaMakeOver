@@ -3,6 +3,7 @@ import { sendBookingNotification, sendBookingConfirmation } from "@/lib/email";
 import { writeClient } from "@/sanity/write-client";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 import { normalizePhone } from "@/lib/validations/phone";
+import { findExistingBooking } from "@/lib/existing-booking";
 
 interface BookingPayload {
   name: string;
@@ -112,6 +113,53 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: phone.error }, { status: 400 });
     }
     body.phone = phone.e164;
+
+    // Same person, service and date: reuse the booking instead of creating a
+    // duplicate. This is what lets a customer whose payment failed come back
+    // and get the pay buttons again, without another alert or email for you.
+    let existing = null;
+    try {
+      existing = await findExistingBooking(phone.e164, body.service, body.eventDate);
+    } catch (err) {
+      console.error("[Booking] duplicate lookup failed, creating a new booking", err);
+    }
+
+    if (existing?.status === "paid") {
+      return NextResponse.json(
+        {
+          error:
+            "You already have a paid booking for this service and date. We'll be in touch to confirm, or message us on WhatsApp.",
+        },
+        { status: 409 }
+      );
+    }
+
+    if (existing) {
+      try {
+        await writeClient
+          .patch(existing._id)
+          .set({
+            clientName: body.name,
+            phone: body.phone,
+            eventTime: body.preferredTime ?? "",
+            eventLocation: body.location,
+            travelZone: body.travelZone ?? "",
+            travelFee: typeof body.travelFee === "number" ? body.travelFee : 0,
+            numberOfFaces: Number(body.faces) || 1,
+            message: body.message ?? "",
+          })
+          .commit();
+        return NextResponse.json({
+          success: true,
+          reused: true,
+          message:
+            "We already have your booking request. You can complete your payment below.",
+          sanityBookingId: existing._id,
+        });
+      } catch (err) {
+        console.error("[Booking] could not update existing booking, creating a new one", err);
+      }
+    }
 
     // Same number can't flood the inbox even from rotating IPs.
     if (isRateLimited(`booking-phone:${phone.e164}`, { windowMs: 3_600_000, max: 3 })) {
