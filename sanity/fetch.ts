@@ -110,9 +110,34 @@ interface RawService {
   image?: any;
 }
 
+// ─── Photo fallbacks ─────────────────────────────────────────────────────────
+// When a service or blog post has no photo of its own in Sanity, borrow one of
+// the studio's portfolio photos instead of showing an empty tile. Picks are
+// deterministic (same slug → same photo) so list, detail and related cards agree.
+const SERVICE_PHOTO_CATEGORIES: Record<string, PortfolioCategory[]> = {
+  "bridal-makeup": ["Bridal", "Traditional"],
+  "soft-glam": ["Soft Glam"],
+  "event-owambe-glam": ["Event Glam", "Traditional"],
+  "photoshoot-makeup": ["Photoshoot"],
+  "luxury-full-glam": ["Event Glam", "Photoshoot", "Bridal"],
+};
+
+function hashString(s: string): number {
+  let h = 0;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+async function fallbackPhoto(key: string, categories?: PortfolioCategory[]): Promise<string> {
+  const items = await getPortfolioItems();
+  const pool = categories?.length ? items.filter((i) => categories.includes(i.category)) : [];
+  const from = pool.length ? pool : items;
+  return from.length ? from[hashString(key) % from.length].src : "";
+}
+
 export const getServices = cache(async (): Promise<Service[]> => {
   const raw: RawService[] = await client.fetch(SERVICES_QUERY, {}, REVALIDATE);
-  return raw.map((s) => ({
+  return Promise.all(raw.map(async (s) => ({
     id: s._id,
     name: s.name,
     slug: s.slug,
@@ -126,11 +151,11 @@ export const getServices = cache(async (): Promise<Service[]> => {
     availableInStudio: s.availableInStudio ?? false,
     priceFrom: s.priceFrom,
     icon: iconMap[s.icon] ?? Sparkles,
-    imageUrl: imgUrl(s.image, 800),
+    imageUrl: imgUrl(s.image, 800) || (await fallbackPhoto(s.slug, SERVICE_PHOTO_CATEGORIES[s.slug])),
     highlighted: s.highlighted ?? false,
     styles: s.styles ?? [],
     occasions: s.occasions ?? [],
-  }));
+  })));
 });
 
 export const getServiceBySlug = cache(async (slug: string): Promise<Service | null> => {
@@ -150,7 +175,7 @@ export const getServiceBySlug = cache(async (slug: string): Promise<Service | nu
     availableInStudio: s.availableInStudio ?? false,
     priceFrom: s.priceFrom,
     icon: iconMap[s.icon] ?? Sparkles,
-    imageUrl: imgUrl(s.image, 800),
+    imageUrl: imgUrl(s.image, 800) || (await fallbackPhoto(s.slug, SERVICE_PHOTO_CATEGORIES[s.slug])),
     highlighted: s.highlighted ?? false,
     styles: s.styles ?? [],
     occasions: s.occasions ?? [],
@@ -443,13 +468,13 @@ interface RawBlogPost {
 
 export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
   const raw: RawBlogPost[] = await client.fetch(BLOG_POSTS_QUERY, {}, REVALIDATE);
-  return raw.map((p) => ({
+  return Promise.all(raw.map(async (p) => ({
     id: p._id,
     title: p.title,
     slug: p.slug,
     excerpt: p.excerpt,
     category: p.category,
-    coverImageUrl: imgUrl(p.coverImage, 1200),
+    coverImageUrl: imgUrl(p.coverImage, 1200) || (await fallbackPhoto(p.slug)),
     author: p.author ?? "Temilola",
     publishedAt: p.publishedAt,
     primaryService: p.primaryService,
@@ -457,7 +482,7 @@ export const getBlogPosts = cache(async (): Promise<BlogPost[]> => {
     relatedOccasion: p.relatedOccasion,
     relatedWeddingType: p.relatedWeddingType,
     relatedLocations: p.relatedLocations,
-  }));
+  })));
 });
 
 export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogPost | null> => {
@@ -470,7 +495,7 @@ export const getBlogPostBySlug = cache(async (slug: string): Promise<BlogPost | 
     excerpt: p.excerpt,
     body: p.body,
     category: p.category,
-    coverImageUrl: imgUrl(p.coverImage, 1200),
+    coverImageUrl: imgUrl(p.coverImage, 1200) || (await fallbackPhoto(p.slug)),
     author: p.author ?? "Temilola",
     publishedAt: p.publishedAt,
     primaryService: p.primaryService,
