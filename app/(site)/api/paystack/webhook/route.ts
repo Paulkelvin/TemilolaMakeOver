@@ -34,8 +34,13 @@ export async function POST(request: Request) {
 
       const sanityBookingId = metadata?.sanity_booking_id as string | undefined;
 
+      // Serverless functions can be frozen once the response is sent, so every
+      // side effect below is awaited. Un-awaited writes were the likely reason
+      // a payment could clear on Paystack but never reach the booking record.
+      const tasks: Promise<unknown>[] = [];
+
       if (sanityBookingId) {
-        writeClient
+        tasks.push(writeClient
           .patch(sanityBookingId)
           .set({
             status: "paid",
@@ -44,7 +49,7 @@ export async function POST(request: Request) {
             paystackReference: reference,
           })
           .commit()
-          .catch((err: unknown) => console.error("[Sanity payment update failed]", err));
+          .catch((err: unknown) => console.error("[Sanity payment update failed]", err)));
       }
 
       const clientEmail = customer?.email as string | undefined;
@@ -54,7 +59,7 @@ export async function POST(request: Request) {
       const eventDate = customFields.find((f: { variable_name: string; value: string }) => f.variable_name === "event_date")?.value ?? "";
 
       if (clientEmail) {
-        sendPaymentConfirmation({
+        tasks.push(sendPaymentConfirmation({
           name: clientName,
           email: clientEmail,
           service,
@@ -62,20 +67,20 @@ export async function POST(request: Request) {
           amountPaid: amount / 100,
           currency: currency ?? "NGN",
           reference,
-        }).catch((err: unknown) => console.error("[Payment email failed]", err));
+        }).catch((err: unknown) => console.error("[Payment email failed]", err)));
       }
 
-      createNotification({
+      tasks.push(createNotification({
         kind: "payment_confirmed",
         severity: "info",
         title: `Payment confirmed: ₦${(amount / 100).toLocaleString()} from ${clientName}`,
         body: `${service} — ref ${reference}`,
         metadata: { reference, amount: amount / 100, email: clientEmail, service },
-      }).catch((err: unknown) => console.error("[Payment notification failed]", err));
+      }).catch((err: unknown) => console.error("[Payment notification failed]", err)));
 
       const webhookUrl = process.env.BOOKING_WEBHOOK_URL;
       if (webhookUrl) {
-        fetch(webhookUrl, {
+        tasks.push(fetch(webhookUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -86,8 +91,10 @@ export async function POST(request: Request) {
             email: clientEmail,
             metadata,
           }),
-        }).catch((err: unknown) => console.error("Booking webhook failed:", err));
+        }).catch((err: unknown) => console.error("Booking webhook failed:", err)));
       }
+
+      await Promise.allSettled(tasks);
     }
 
     return NextResponse.json({ received: true });
