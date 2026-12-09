@@ -119,7 +119,7 @@ export const BOOKING_STEPS_QUERY = `*[_type == "bookingStep"] | order(step asc) 
 }`;
 
 export const WHY_CHOOSE_US_QUERY = `*[_type == "whyChooseUs"] | order(order asc) {
-  _id,
+  "id": _id,
   title,
   description
 }`;

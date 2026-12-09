@@ -28,9 +28,14 @@ const securityHeaders = [
 // CSP's style-src also governs. Everything else stays locked to 'self'
 // plus the exact third-party origins actually in use (GA, Meta Pixel,
 // Sanity's image CDN, Unsplash, YouTube embeds).
+// React's development mode uses eval() to rebuild call stacks, which a policy
+// without 'unsafe-eval' blocks and then flags as an "Issue" in the dev overlay.
+// Production never needs it, so it is only allowed when running `next dev`.
+const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
+
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline'${devEval} https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://www.googletagmanager.com https://www.facebook.com",
   "font-src 'self' data:",
