@@ -17,7 +17,7 @@ export function TrustStrip({ items: customItems }: TrustStripProps) {
   }));
 
   return (
-    <section className="relative border-y border-border bg-card/60 backdrop-blur-sm py-4 overflow-hidden max-w-[100vw]">
+    <section className="relative border-y border-border bg-card/60 py-4 overflow-hidden max-w-[100vw]">
       <div className="inline-flex gap-8 md:gap-12 animate-marquee">
         {[0, 1].map((set) => (
           <div key={set} className="flex shrink-0 items-center gap-8 md:gap-12">

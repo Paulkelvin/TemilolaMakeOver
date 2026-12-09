@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Blob } from "@/components/ui/Blob";
 
@@ -60,36 +59,29 @@ export function FloatingDecor({
   preset?: keyof typeof PRESETS;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-
   return (
     <div
       aria-hidden="true"
       className={cn("pointer-events-none absolute inset-0 z-0 overflow-hidden", className)}
     >
       {PRESETS[preset].map((it, i) => (
-        <motion.span
+        <span
           key={i}
-          className={cn(
-            "absolute block leading-none",
-            TONE[it.tone],
-            it.desk && "hidden md:block",
-            it.wide && "hidden lg:block"
-          )}
-          style={{
-            left: `${it.x}%`,
-            top: `${it.y}%`,
-            width: it.size,
-            height: it.size,
-            rotate: it.rot ?? 0,
-          }}
-          animate={
-            reduced ? undefined : { y: [0, -it.drift, 0], x: [0, it.drift / 2, 0] }
+          className={cn("decor-drift absolute block leading-none", TONE[it.tone])}
+          style={
+            {
+              left: `${it.x}%`,
+              top: `${it.y}%`,
+              width: it.size,
+              height: it.size,
+              "--float-d": `${it.drift}px`,
+              "--float-t": `${it.dur}s`,
+              animationDelay: `-${it.delay}s`,
+            } as React.CSSProperties
           }
-          transition={{ duration: it.dur, delay: it.delay, repeat: Infinity, ease: "easeInOut" }}
         >
           <Blob className="opacity-[0.14]" />
-        </motion.span>
+        </span>
       ))}
     </div>
   );

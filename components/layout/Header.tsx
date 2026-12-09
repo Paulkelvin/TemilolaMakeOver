@@ -55,7 +55,7 @@ export function Header({ blockedDates = [], services = [] }: HeaderProps) {
         className={cn(
           "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
           scrolled
-            ? "bg-bg-cream/90 backdrop-blur-md border-b border-border shadow-sm py-3"
+            ? "bg-bg-cream/95 border-b border-border shadow-sm py-3"
             : "bg-transparent py-4 md:py-5"
         )}
       >
