@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useId, useSyncExternalStore } from "react";
 
 /**
  * Christmas lights wrapped around the header logo, the way they get thrown over a
@@ -17,9 +17,42 @@ function isFestiveSeason(d = new Date()): boolean {
 
 const subscribe = () => () => {};
 
-export function LogoLights() {
-  // false on the server and during hydration, then the real answer: no mismatch.
-  const festive = useSyncExternalStore(subscribe, () => isFestiveSeason(), () => false);
+/** false on the server and during hydration, then the real answer: no mismatch. */
+export function useFestive(): boolean {
+  return useSyncExternalStore(subscribe, () => isFestiveSeason(), () => false);
+}
+
+/** Adds a `festive` class to <html> in season, so CSS (e.g. the scroll bar) can react. */
+export function FestiveHtmlClass() {
+  const festive = useFestive();
+  useEffect(() => {
+    document.documentElement.classList.toggle("festive", festive);
+    return () => document.documentElement.classList.remove("festive");
+  }, [festive]);
+  return null;
+}
+
+/** A small Santa hat, tilted on a corner of whatever it is placed in. */
+export function SantaHat({ className }: { className?: string }) {
+  if (!useFestive()) return null;
+  return (
+    <svg
+      viewBox="0 0 32 30"
+      aria-hidden="true"
+      focusable="false"
+      className={className ?? "pointer-events-none absolute -left-2.5 -top-4 h-[27px] w-auto -rotate-[18deg]"}
+    >
+      <path d="M3.5 22C5 8 14 3 25 3.6c-3.4 4-4 10-2.4 18.4Z" fill="#d62f35" />
+      <path d="M5 11c4-4 9-6 15-6.3" fill="none" stroke="#ef6a6f" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
+      <rect x="0.8" y="20" width="25" height="7" rx="3.5" fill="#fff" />
+      <circle cx="25.5" cy="4.2" r="3.4" fill="#fff" />
+    </svg>
+  );
+}
+
+export function LogoLights({ wire = "#2d4a3a" }: { wire?: string }) {
+  const festive = useFestive();
+  const uid = useId().replace(/:/g, "");
   if (!festive) return null;
 
   // The viewBox is the logo's own box (0 0 200 23.75) plus room all round, so the
@@ -32,134 +65,134 @@ export function LogoLights() {
       className="pointer-events-none absolute left-[-4.5%] top-[-67%] h-auto w-[109%] overflow-visible"
     >
       <defs>
-      <radialGradient id="xmas-glow-red">
+      <radialGradient id={`${uid}-red`}>
         <stop offset="0" stopColor="#ea3a3a" stopOpacity="0.6" />
         <stop offset="1" stopColor="#ea3a3a" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="xmas-glow-gold">
+      <radialGradient id={`${uid}-gold`}>
         <stop offset="0" stopColor="#ffc531" stopOpacity="0.6" />
         <stop offset="1" stopColor="#ffc531" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="xmas-glow-green">
+      <radialGradient id={`${uid}-green`}>
         <stop offset="0" stopColor="#2fa862" stopOpacity="0.6" />
         <stop offset="1" stopColor="#2fa862" stopOpacity="0" />
       </radialGradient>
-      <radialGradient id="xmas-glow-blue">
+      <radialGradient id={`${uid}-blue`}>
         <stop offset="0" stopColor="#3d8bff" stopOpacity="0.6" />
         <stop offset="1" stopColor="#3d8bff" stopOpacity="0" />
       </radialGradient>
       </defs>
-      <path d="M-8.0 15.0 C-7.2 12.8 -5.8 5.8 -3.0 2.0 C-0.2 -1.8 4.0 -6.7 9.0 -8.0 C14.0 -9.3 21.0 -5.3 27.0 -6.0 C33.0 -6.7 39.8 -11.7 45.0 -12.0 C50.2 -12.3 55.8 -8.7 58.0 -8.0 C45.0 -21.0 69.0 -21.0 58.0 -8.0 C61.7 -7.8 73.7 -6.0 80.0 -7.0 C86.3 -8.0 89.7 -14.0 96.0 -14.0 C102.3 -14.0 111.8 -6.8 118.0 -7.0 C124.2 -7.2 127.7 -15.2 133.0 -15.0 C138.3 -14.8 143.8 -6.5 150.0 -6.0 C156.2 -5.5 163.3 -11.8 170.0 -12.0 C176.7 -12.2 184.3 -9.5 190.0 -7.0 C195.7 -4.5 201.3 -1.2 204.0 3.0 C206.7 7.2 207.3 13.8 206.0 18.0 C204.7 22.2 200.3 27.0 196.0 28.0 C191.7 29.0 182.7 24.7 180.0 24.0 C168.0 39.0 192.0 39.0 180.0 24.0 C176.7 25.2 166.2 30.7 160.0 31.0 C153.8 31.3 149.0 25.3 143.0 26.0 C137.0 26.7 130.5 34.7 124.0 35.0 C117.5 35.3 110.3 27.8 104.0 28.0 C97.7 28.2 92.3 35.8 86.0 36.0 C79.7 36.2 72.3 29.2 66.0 29.0 C59.7 28.8 54.0 35.2 48.0 35.0 C42.0 34.8 36.0 28.2 30.0 28.0 C24.0 27.8 17.5 34.0 12.0 34.0 C6.5 34.0 0.5 30.8 -3.0 28.0 C-6.5 25.2 -8.0 18.8 -9.0 17.0" fill="none" stroke="#2d4a3a" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M-8.0 15.0 C-7.2 12.8 -5.8 5.8 -3.0 2.0 C-0.2 -1.8 4.0 -6.7 9.0 -8.0 C14.0 -9.3 21.0 -5.3 27.0 -6.0 C33.0 -6.7 39.8 -11.7 45.0 -12.0 C50.2 -12.3 55.8 -8.7 58.0 -8.0 C45.0 -21.0 69.0 -21.0 58.0 -8.0 C61.7 -7.8 73.7 -6.0 80.0 -7.0 C86.3 -8.0 89.7 -14.0 96.0 -14.0 C102.3 -14.0 111.8 -6.8 118.0 -7.0 C124.2 -7.2 127.7 -15.2 133.0 -15.0 C138.3 -14.8 143.8 -6.5 150.0 -6.0 C156.2 -5.5 163.3 -11.8 170.0 -12.0 C176.7 -12.2 184.3 -9.5 190.0 -7.0 C195.7 -4.5 201.3 -1.2 204.0 3.0 C206.7 7.2 207.3 13.8 206.0 18.0 C204.7 22.2 200.3 27.0 196.0 28.0 C191.7 29.0 182.7 24.7 180.0 24.0 C168.0 39.0 192.0 39.0 180.0 24.0 C176.7 25.2 166.2 30.7 160.0 31.0 C153.8 31.3 149.0 25.3 143.0 26.0 C137.0 26.7 130.5 34.7 124.0 35.0 C117.5 35.3 110.3 27.8 104.0 28.0 C97.7 28.2 92.3 35.8 86.0 36.0 C79.7 36.2 72.3 29.2 66.0 29.0 C59.7 28.8 54.0 35.2 48.0 35.0 C42.0 34.8 36.0 28.2 30.0 28.0 C24.0 27.8 17.5 34.0 12.0 34.0 C6.5 34.0 0.5 30.8 -3.0 28.0 C-6.5 25.2 -8.0 18.8 -9.0 17.0" fill="none" stroke={wire} strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" />
       <g className="xmas-bulb" transform="translate(11.0 -8.3) rotate(27) scale(0.91)" style={{ animationDuration: "1.62s", animationDelay: "-1.33s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(34.0 -8.1) rotate(11) scale(0.74)" style={{ animationDuration: "2.11s", animationDelay: "-1.03s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-red)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-red)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ea3a3a" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(54.3 -9.6) rotate(6) scale(0.91)" style={{ animationDuration: "2.46s", animationDelay: "-1.56s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(74.4 -6.7) rotate(-0) scale(0.86)" style={{ animationDuration: "1.41s", animationDelay: "-0.22s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-blue)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-blue)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#3d8bff" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(96.0 -14.0) rotate(-12) scale(0.78)" style={{ animationDuration: "2.02s", animationDelay: "-0.08s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(118.0 -7.0) rotate(-29) scale(0.80)" style={{ animationDuration: "2.42s", animationDelay: "-0.00s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-red)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-red)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ea3a3a" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(133.7 -14.9) rotate(25) scale(0.88)" style={{ animationDuration: "1.49s", animationDelay: "-1.64s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-blue)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-blue)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#3d8bff" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(156.4 -7.3) rotate(-15) scale(0.70)" style={{ animationDuration: "1.56s", animationDelay: "-1.84s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-red)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-red)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ea3a3a" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(170.8 -12.0) rotate(-0) scale(0.84)" style={{ animationDuration: "2.01s", animationDelay: "-2.56s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-blue)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-blue)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#3d8bff" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(162.5 30.7) rotate(19) scale(0.94)" style={{ animationDuration: "2.60s", animationDelay: "-0.05s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-green)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-green)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#2fa862" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(145.2 26.0) rotate(26) scale(0.85)" style={{ animationDuration: "1.45s", animationDelay: "-0.38s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-red)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-red)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ea3a3a" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(126.4 34.5) rotate(-26) scale(0.85)" style={{ animationDuration: "1.86s", animationDelay: "-0.19s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-green)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-green)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#2fa862" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(109.7 29.4) rotate(7) scale(0.70)" style={{ animationDuration: "1.55s", animationDelay: "-1.53s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-blue)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-blue)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#3d8bff" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(85.2 36.0) rotate(-19) scale(0.80)" style={{ animationDuration: "1.77s", animationDelay: "-0.59s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(62.9 29.4) rotate(12) scale(0.74)" style={{ animationDuration: "2.46s", animationDelay: "-1.57s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-blue)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-blue)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#3d8bff" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(43.5 33.9) rotate(-21) scale(0.71)" style={{ animationDuration: "1.69s", animationDelay: "-1.83s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-green)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-green)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#2fa862" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(26.2 28.6) rotate(17) scale(0.85)" style={{ animationDuration: "2.52s", animationDelay: "-2.54s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(10.6 33.9) rotate(-1) scale(0.86)" style={{ animationDuration: "1.74s", animationDelay: "-2.39s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-red)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-red)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ea3a3a" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />
       </g>
       <g className="xmas-bulb" transform="translate(-4.6 26.3) rotate(-84) scale(0.81)" style={{ animationDuration: "1.74s", animationDelay: "-1.38s" }}>
-        <circle cy="8" r="9" fill="url(#xmas-glow-gold)" />
+        <circle cy="8" r="9" fill={`url(#${uid}-gold)`} />
         <path d="M-1.9 0.4L1.9 0.4C5.3 3.4 5.2 9.2 0 12.6C-5.2 9.2 -5.3 3.4 -1.9 0.4Z" fill="#ffc531" />
         <ellipse cx="-1.7" cy="5" rx="0.9" ry="1.9" fill="#fff" opacity="0.65" />
         <rect x="-1.9" y="-1.4" width="3.8" height="2.4" rx="0.6" fill="#2d4a3a" />

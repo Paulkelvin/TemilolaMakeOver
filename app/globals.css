@@ -415,3 +415,16 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .xmas-bulb { animation: none; opacity: 1; }
 }
+
+/* Christmas scroll bar: candy-cane stripes in season (the festive class is set on
+   <html> by FestiveHtmlClass). Firefox only supports a plain colour. */
+.festive ::-webkit-scrollbar-thumb {
+  background: repeating-linear-gradient(135deg, #d62f35 0 7px, #ffffff 7px 14px);
+  border: 3px solid var(--bg-blush);
+}
+.festive ::-webkit-scrollbar-thumb:hover {
+  background: repeating-linear-gradient(135deg, #b8242a 0 7px, #f4eaea 7px 14px);
+}
+@supports (-moz-appearance: none) {
+  .festive { scrollbar-color: #d62f35 var(--bg-blush); }
+}
