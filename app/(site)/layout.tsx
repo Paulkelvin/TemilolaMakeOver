@@ -5,6 +5,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { BackToTop } from "@/components/ui/BackToTop";
+import { FestiveHtmlClass } from "@/components/ui/Festive";
 import Script from "next/script";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WebSiteJsonLd } from "@/lib/seo/structured-data";
@@ -100,6 +101,7 @@ export default async function RootLayout({
         <main id="main-content">{children}</main>
         <Footer />
         <WhatsAppFab />
+        <FestiveHtmlClass />
         <BackToTop />
         {gaId && (
           <>
