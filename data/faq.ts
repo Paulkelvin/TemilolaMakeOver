@@ -90,7 +90,7 @@ export const faqItems: FAQItem[] = [
     id: "12",
     question: "How much does a makeup session cost in Lagos?",
     answer:
-      "Soft glam starts from ₦40,000, event glam from ₦45,000, and birthday glam from ₦40,000. Bridal starts from ₦180,000. Home service is an additional ₦10,000. Every quote is customised to your needs — message me with your event details for exact pricing.",
+      "Soft glam starts from ₦35,000, event glam from ₦45,000, and birthday glam from ₦40,000. Bridal starts from ₦180,000. Home service is an additional ₦10,000. Every quote is customised to your needs — message me with your event details for exact pricing.",
     category: ["general"],
   },
   {
