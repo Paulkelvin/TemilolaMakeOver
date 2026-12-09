@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { initializeTransaction, generateReference } from "@/lib/paystack";
 import { siteConfig } from "@/lib/site-config";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
+import { getExpectedAmounts } from "@/lib/payment-amount";
 
 export async function POST(request: Request) {
   try {
@@ -42,6 +43,40 @@ export async function POST(request: Request) {
     if (isNaN(numAmount) || numAmount < 5000 || numAmount > 2000000) {
       return NextResponse.json(
         { error: "Invalid payment amount." },
+        { status: 400 }
+      );
+    }
+
+    // Never trust the amount sent from the browser: work out what this booking
+    // owes from Sanity and only accept the deposit or the full total.
+    if (!sanityBookingId || typeof sanityBookingId !== "string") {
+      return NextResponse.json(
+        { error: "We couldn't find your booking. Please pay via WhatsApp or bank transfer." },
+        { status: 400 }
+      );
+    }
+    const expected = await getExpectedAmounts(sanityBookingId);
+    if (!expected.ok) {
+      return NextResponse.json(
+        {
+          error:
+            expected.reason === "quote_only"
+              ? "Your booking needs a custom quote. We'll send payment details."
+              : "We couldn't confirm the price for your booking. Please pay via WhatsApp or bank transfer.",
+        },
+        { status: 400 }
+      );
+    }
+    if (expected.alreadyPaid) {
+      return NextResponse.json(
+        { error: "This booking has already been paid. Thank you!" },
+        { status: 409 }
+      );
+    }
+    const allowed = paymentType === "full" ? expected.amounts.total : expected.amounts.deposit;
+    if (Math.abs(numAmount - allowed) > 1) {
+      return NextResponse.json(
+        { error: "The payment amount doesn't match your booking. Please refresh and try again." },
         { status: 400 }
       );
     }
