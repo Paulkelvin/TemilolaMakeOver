@@ -202,7 +202,8 @@ export const getPortfolioItems = cache(async (): Promise<PortfolioItem[]> => {
     {},
     REVALIDATE
   );
-  return raw.map(mapPortfolioItem);
+  // Drop items with no photo so no consumer (hero collage, grids) renders an empty frame.
+  return raw.map(mapPortfolioItem).filter((item) => item.src);
 });
 
 // Powers location pages: only returns real, editorially-tagged proof for that
