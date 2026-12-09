@@ -32,20 +32,45 @@ export function FestiveHtmlClass() {
   return null;
 }
 
-/** A small Santa hat, tilted on a corner of whatever it is placed in. */
-export function SantaHat({ className }: { className?: string }) {
+/**
+ * A Santa hat that sits on the round top-left edge of the WhatsApp button.
+ * In the drawing, 1 unit = 1px and the origin is the point where the hat touches
+ * the button; the button's rounded end (radius 24, the button is 48px tall) is a
+ * circle centred 24 units straight "below" that point. The white brim is cut from
+ * that same circle, so it hugs the edge instead of floating over it. The whole
+ * drawing is then rotated to the 10:30 position on the button.
+ */
+export function SantaHat() {
   if (!useFestive()) return null;
   return (
     <svg
-      viewBox="0 0 32 30"
+      viewBox="-22 -34 44 44"
       aria-hidden="true"
       focusable="false"
-      className={className ?? "pointer-events-none absolute -left-2.5 -top-4 h-[27px] w-auto -rotate-[18deg]"}
+      className="pointer-events-none absolute h-11 w-11 overflow-visible"
+      style={{
+        left: "calc(7px - 22px)",
+        top: "calc(7px - 34px)",
+        transformOrigin: "22px 34px",
+        transform: "rotate(-42deg)",
+      }}
     >
-      <path d="M3.5 22C5 8 14 3 25 3.6c-3.4 4-4 10-2.4 18.4Z" fill="#d62f35" />
-      <path d="M5 11c4-4 9-6 15-6.3" fill="none" stroke="#ef6a6f" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-      <rect x="0.8" y="20" width="25" height="7" rx="3.5" fill="#fff" />
-      <circle cx="25.5" cy="4.2" r="3.4" fill="#fff" />
+      {/* red body, leaning over to the right with a drooping tip */}
+      <path
+        d="M-14.4 -1.2C-15.4 -15 -8 -24 4 -26.5C11 -28 17 -24.5 19.5 -17.5C17.5 -18.5 14.6 -17.6 13.6 -14.5C12.6 -9 13.4 -4.5 14.4 -1.2Z"
+        fill="#d62f35"
+      />
+      <path d="M-11 -9C-9 -16 -4 -21 3 -23" fill="none" stroke="#ef6a6f" strokeWidth="1.3" strokeLinecap="round" opacity="0.75" />
+      {/* white brim: a band cut from the button's own circle (radius 24 to 30) */}
+      <path
+        d="M-13.1 3.9A24 24 0 0 1 13.1 3.9L16.3 -1.2A30 30 0 0 0 -16.3 -1.2Z"
+        fill="#fff"
+        stroke="#fff"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      {/* pom-pom on the drooping tip */}
+      <circle cx="19.2" cy="-15.6" r="3.6" fill="#fff" />
     </svg>
   );
 }
