@@ -200,3 +200,63 @@ export function LogoLights({ wire = "#2d4a3a" }: { wire?: string }) {
     </svg>
   );
 }
+
+/* ---- Booking confirmation ------------------------------------------------ */
+
+// A fixed list (not random) so the burst is the same every time and never
+// differs between server and client. dx/dy are the landing spot in px relative
+// to where the burst starts, r is the spin in degrees.
+const CONFETTI = [
+  { dx: -120, dy: 70, r: 320, c: "#d62f35", w: 7, h: 11, d: 0 },
+  { dx: -92, dy: 110, r: -260, c: "#ffc531", w: 6, h: 6, d: 0.04 },
+  { dx: -64, dy: 150, r: 410, c: "#2fa862", w: 7, h: 10, d: 0.08 },
+  { dx: -40, dy: 90, r: -300, c: "#fff", w: 6, h: 9, d: 0.02 },
+  { dx: -18, dy: 170, r: 280, c: "#e8806a", w: 6, h: 6, d: 0.1 },
+  { dx: 6, dy: 100, r: -380, c: "#d62f35", w: 7, h: 10, d: 0.06 },
+  { dx: 30, dy: 160, r: 300, c: "#2fa862", w: 6, h: 9, d: 0.12 },
+  { dx: 52, dy: 80, r: -340, c: "#ffc531", w: 7, h: 7, d: 0.03 },
+  { dx: 78, dy: 140, r: 360, c: "#3d8bff", w: 6, h: 10, d: 0.09 },
+  { dx: 104, dy: 100, r: -270, c: "#d62f35", w: 7, h: 9, d: 0.05 },
+  { dx: 130, dy: 60, r: 330, c: "#fff", w: 6, h: 8, d: 0.01 },
+  { dx: -140, dy: 130, r: -420, c: "#2fa862", w: 6, h: 8, d: 0.14 },
+  { dx: 146, dy: 125, r: 390, c: "#e8806a", w: 7, h: 7, d: 0.11 },
+  { dx: -108, dy: 40, r: 250, c: "#3d8bff", w: 6, h: 9, d: 0.07 },
+  { dx: 116, dy: 30, r: -290, c: "#ffc531", w: 6, h: 6, d: 0.13 },
+  { dx: -4, dy: 60, r: 340, c: "#2fa862", w: 5, h: 8, d: 0.15 },
+];
+
+/** One short burst of festive confetti from the top centre of its parent (which must be `relative`). */
+export function FestiveConfetti() {
+  if (!useFestive()) return null;
+  return (
+    <div aria-hidden="true" className="xmas-confetti pointer-events-none absolute inset-x-0 top-6 h-0 flex justify-center">
+      {CONFETTI.map((p, i) => (
+        <span
+          key={i}
+          className="xmas-confetti-piece absolute top-0 block rounded-[1px]"
+          style={
+            {
+              width: p.w,
+              height: p.h,
+              background: p.c,
+              "--dx": `${p.dx}px`,
+              "--dy": `${p.dy}px`,
+              "--r": `${p.r}deg`,
+              animationDelay: `${p.d}s`,
+            } as React.CSSProperties
+          }
+        />
+      ))}
+    </div>
+  );
+}
+
+/** One warm line for the confirmation screen. */
+export function FestiveGreeting({ className }: { className?: string }) {
+  if (!useFestive()) return null;
+  return (
+    <p className={className ?? "mt-3 text-sm font-medium text-accent-rose"}>
+      Merry Christmas! We can&apos;t wait to glam you up.
+    </p>
+  );
+}

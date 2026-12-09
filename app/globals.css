@@ -428,3 +428,17 @@ textarea {
 @supports (-moz-appearance: none) {
   .festive { scrollbar-color: #d62f35 var(--bg-blush); }
 }
+
+/* Booking confirmation confetti: plays once, transform + opacity only. */
+@keyframes xmas-confetti-burst {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate3d(var(--dx), var(--dy), 0) rotate(var(--r)); opacity: 0; }
+}
+.xmas-confetti-piece {
+  opacity: 0;
+  animation: xmas-confetti-burst 1.7s cubic-bezier(0.2, 0.7, 0.3, 1) 1 both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-confetti { display: none; }
+}
