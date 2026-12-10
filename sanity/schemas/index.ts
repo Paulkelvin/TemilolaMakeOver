@@ -9,6 +9,7 @@ import { blogPostSchema } from "./blogPost";
 import { blockedDateSchema } from "./blockedDate";
 import { siteSettingsSchema } from "./siteSettings";
 import { bookingSchema } from "./booking";
+import { subscriberSchema } from "./subscriber";
 import { pageCopySchema } from "./pageCopy";
 import { trainingCourseSchema } from "./trainingCourse";
 import { shopLinkSchema } from "./shopLink";
@@ -55,6 +56,7 @@ export const schemaTypes = [
   blockedDateSchema,
   siteSettingsSchema,
   bookingSchema,
+  subscriberSchema,
   pageCopySchema,
   trainingCourseSchema,
   shopLinkSchema,

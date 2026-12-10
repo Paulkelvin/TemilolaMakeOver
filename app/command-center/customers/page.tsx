@@ -6,8 +6,10 @@ import {
 } from "@/lib/intelligence/sources/sanity";
 import { MetricBadge } from "@/components/command-center/MetricBadge";
 import { formatPrice } from "@/lib/utils";
+import { getContacts } from "@/lib/command-center/contacts";
 
 export default async function CustomersPage() {
+  const contacts = await getContacts();
   const [summary, reviews, popularity] = await Promise.all([
     getCustomerSummary(client),
     getReviewTrend(client),
@@ -45,6 +47,48 @@ export default async function CustomersPage() {
             <span style={{ fontSize: "0.75rem", color: "var(--cc-text-muted)" }}> / {reviews.total} total</span>
           </div>
           <MetricBadge source="sanity" freshness="live" />
+        </div>
+      </div>
+
+      <div className="cc-card">
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+          <h2 style={{ margin: 0, fontSize: "1.0625rem" }}>Contact list ({contacts.length})</h2>
+          <a
+            href="/api/command-center/contacts"
+            download
+            style={{ padding: "8px 14px", borderRadius: 8, background: "var(--cc-accent, #c9553c)", color: "#fff", fontSize: "0.8125rem", fontWeight: 600, textDecoration: "none" }}
+          >
+            Download CSV
+          </a>
+        </div>
+        <p style={{ fontSize: "0.8125rem", color: "var(--cc-text-muted)", margin: "8px 0 12px" }}>
+          Everyone who has booked or joined the newsletter, one row per person (merged by email or phone).
+        </p>
+        {contacts.length === 0 && <div className="cc-empty">No contacts yet.</div>}
+        <div style={{ overflowX: "auto" }}>
+          <table style={{ width: "100%", borderCollapse: "collapse", fontSize: "0.8125rem" }}>
+            <thead>
+              <tr style={{ textAlign: "left", color: "var(--cc-text-muted)" }}>
+                {["Name", "Phone", "WhatsApp", "Email", "Source", "Bookings"].map((h) => (
+                  <th key={h} style={{ padding: "6px 10px 6px 0", fontWeight: 600, whiteSpace: "nowrap" }}>{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {contacts.map((c, i) => (
+                <tr key={`${c.email}-${c.phone}-${i}`} style={{ borderTop: "1px solid var(--cc-border, #e7e0dc)" }}>
+                  <td style={{ padding: "8px 10px 8px 0" }}>{c.name || "—"}</td>
+                  <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>{c.phone || "—"}</td>
+                  <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>
+                    {c.whatsapp ? c.whatsapp : c.sources.includes("Booking") ? "Not on WhatsApp" : "—"}
+                  </td>
+                  <td style={{ padding: "8px 10px 8px 0" }}>{c.email || "—"}{c.unsubscribed ? " (unsubscribed)" : ""}</td>
+                  <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>{c.sources.join(" + ")}</td>
+                  <td style={{ padding: "8px 0" }}>{c.bookings}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
 

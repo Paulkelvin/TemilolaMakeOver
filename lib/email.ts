@@ -20,6 +20,8 @@ interface BookingEmailData {
   name: string;
   phone: string;
   email?: string;
+  phoneIsWhatsApp?: boolean;
+  whatsappNumber?: string;
   service: string;
   eventType?: string;
   eventDate: string;
@@ -29,9 +31,24 @@ interface BookingEmailData {
   message?: string;
 }
 
+/** The number to use for WhatsApp, or null when the client said they are not on it. */
+function clientWhatsAppDigits(data: BookingEmailData): string | null {
+  if (data.whatsappNumber) return data.whatsappNumber.replace(/\D/g, "");
+  if (data.phoneIsWhatsApp === false) return null;
+  return data.phone.replace(/\D/g, "");
+}
+
 export async function sendBookingNotification(data: BookingEmailData) {
   const gmailUser = process.env.GMAIL_USER;
   if (!gmailUser || !process.env.GMAIL_APP_PASSWORD) return;
+
+  const waDigits = clientWhatsAppDigits(data);
+  const waText = encodeURIComponent(
+    `Hello ${data.name}, this is Gleam by Temi. Thank you for your booking request for ${data.service} on ${data.eventDate}. I'm confirming I've received it and will be in touch shortly with availability and next steps.`
+  );
+  const waRow = waDigits
+    ? `<a href="https://wa.me/${waDigits}?text=${waText}" style="display:inline-block;margin-top:10px;padding:10px 16px;background:#128C4E;color:#fff;border-radius:999px;text-decoration:none;font-size:13px;font-weight:600;">Message ${esc(data.name.split(" ")[0] ?? "client")} on WhatsApp</a>`
+    : `<p style="margin:10px 0 0;font-size:13px;color:#b3261e;">This client said their phone number is <strong>not on WhatsApp</strong>. Reply by email or call instead.</p>`;
 
   const subject = `New Booking Request — ${data.name} | ${data.service}`;
 
@@ -44,6 +61,7 @@ export async function sendBookingNotification(data: BookingEmailData) {
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666; width: 140px;">Name</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 600;">${esc(data.name)}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Phone</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.phone)}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${data.email ? esc(data.email) : "—"}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">WhatsApp</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${data.whatsappNumber ? esc(data.whatsappNumber) + " (different number)" : data.phoneIsWhatsApp === false ? "Not on WhatsApp" : "Same as phone"}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Service</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.service)}</td></tr>
         ${data.eventType ? `<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Event Type</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.eventType)}</td></tr>` : ""}
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Event Date</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.eventDate)}</td></tr>
@@ -54,7 +72,8 @@ export async function sendBookingNotification(data: BookingEmailData) {
       </table>
 
       <div style="margin-top: 24px; padding: 16px; background: #fdf5f6; border-radius: 8px;">
-        <p style="margin: 0; font-size: 13px; color: #666;">Reply directly to this client via phone or WhatsApp to confirm availability.</p>
+        <p style="margin: 0; font-size: 13px; color: #666;">Reply directly to this client via phone, email or WhatsApp to confirm availability.</p>
+        ${waRow}
       </div>
     </div>
   `;

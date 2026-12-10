@@ -10,7 +10,9 @@ import { verifyTurnstile } from "@/lib/turnstile";
 interface BookingPayload {
   name: string;
   phone: string;
-  email?: string;
+  email: string;
+  phoneIsWhatsApp?: boolean;
+  whatsappNumber?: string;
   service: string;
   eventType?: string;
   eventDate: string;
@@ -46,11 +48,11 @@ function validate(body: unknown): body is BookingPayload {
     b.location.length <= 200 &&
     b.service.length <= 100 &&
     b.eventDate.length <= 40 &&
-    (b.email === undefined ||
-      b.email === "" ||
-      (typeof b.email === "string" &&
-        b.email.length <= 254 &&
-        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email))) &&
+    typeof b.email === "string" &&
+    b.email.trim().length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()) &&
+    (b.phoneIsWhatsApp === undefined || typeof b.phoneIsWhatsApp === "boolean") &&
+    (b.whatsappNumber === undefined || b.whatsappNumber === "" || typeof b.whatsappNumber === "string") &&
     (b.message === undefined ||
       b.message === "" ||
       (typeof b.message === "string" && b.message.length <= 2000))
@@ -126,6 +128,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: phone.error }, { status: 400 });
     }
     body.phone = phone.e164;
+    body.email = body.email.trim().toLowerCase();
+    body.phoneIsWhatsApp = body.phoneIsWhatsApp !== false;
+    if (body.phoneIsWhatsApp || !body.whatsappNumber?.trim()) {
+      body.whatsappNumber = undefined;
+    } else {
+      const wa = normalizePhone(body.whatsappNumber);
+      if (!wa.ok) return NextResponse.json({ error: wa.error }, { status: 400 });
+      body.whatsappNumber = wa.e164;
+    }
 
     // Same person, service and date: reuse the booking instead of creating a
     // duplicate. This is what lets a customer whose payment failed come back
@@ -154,6 +165,9 @@ export async function POST(request: Request) {
           .set({
             clientName: body.name,
             phone: body.phone,
+            email: body.email,
+            phoneIsWhatsApp: body.phoneIsWhatsApp,
+            whatsappNumber: body.whatsappNumber ?? "",
             eventTime: body.preferredTime ?? "",
             eventLocation: body.location,
             travelZone: body.travelZone ?? "",
@@ -207,7 +221,9 @@ export async function POST(request: Request) {
         _type: "booking",
         clientName: body.name,
         phone: body.phone,
-        email: body.email ?? "",
+        email: body.email,
+        phoneIsWhatsApp: body.phoneIsWhatsApp,
+        whatsappNumber: body.whatsappNumber ?? "",
         service: body.service,
         eventType: body.eventType ?? "",
         eventDate: body.eventDate,

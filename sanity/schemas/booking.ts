@@ -8,6 +8,18 @@ export const bookingSchema = defineType({
     defineField({ name: "clientName", title: "Client Name", type: "string" }),
     defineField({ name: "phone", title: "Phone", type: "string" }),
     defineField({ name: "email", title: "Email", type: "string" }),
+    defineField({
+      name: "phoneIsWhatsApp",
+      title: "Phone is on WhatsApp",
+      type: "boolean",
+      description: "Whether the client said the phone number above is on WhatsApp.",
+    }),
+    defineField({
+      name: "whatsappNumber",
+      title: "WhatsApp Number",
+      type: "string",
+      description: "Only filled when the client's WhatsApp is a different number from the phone above.",
+    }),
     defineField({ name: "service", title: "Service", type: "string" }),
     defineField({ name: "eventType", title: "Event Type", type: "string" }),
     defineField({ name: "eventDate", title: "Event Date", type: "string" }),
