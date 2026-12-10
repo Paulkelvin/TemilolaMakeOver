@@ -80,7 +80,7 @@ export default async function CustomersPage() {
                   <td style={{ padding: "8px 10px 8px 0" }}>{c.name || "—"}</td>
                   <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>{c.phone || "—"}</td>
                   <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>
-                    {c.whatsapp ? c.whatsapp : c.sources.includes("Booking") ? "Not on WhatsApp" : "—"}
+                    {c.whatsapp ? c.whatsapp : c.sources.includes("Booking") ? "Not confirmed" : "—"}
                   </td>
                   <td style={{ padding: "8px 10px 8px 0" }}>{c.email || "—"}{c.unsubscribed ? " (unsubscribed)" : ""}</td>
                   <td style={{ padding: "8px 10px 8px 0", whiteSpace: "nowrap" }}>{c.sources.join(" + ")}</td>

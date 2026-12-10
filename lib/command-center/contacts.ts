@@ -5,7 +5,7 @@ export interface Contact {
   name: string;
   email: string;
   phone: string;
-  /** The number to use on WhatsApp, or "" when the client said they are not on it. */
+  /** The number to use on WhatsApp, or "" when the client did not confirm one. */
   whatsapp: string;
   sources: ("Booking" | "Newsletter")[];
   bookings: number;
@@ -97,9 +97,9 @@ export async function getContacts(): Promise<Contact[]> {
     const whatsapp = latest
       ? latest.whatsappNumber
         ? phoneKey(latest.whatsappNumber)
-        : latest.phoneIsWhatsApp === false
-          ? ""
-          : phone
+        : latest.phoneIsWhatsApp === true
+          ? phone
+          : ""
       : "";
     const dates = [...bs.map((b) => b.submittedAt), ...ss.map((s) => s.subscribedAt)].filter(Boolean).sort() as string[];
     contacts.push({

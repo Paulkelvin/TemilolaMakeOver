@@ -131,7 +131,7 @@ export async function POST(request: Request) {
     }
     body.phone = phone.e164;
     body.email = body.email?.trim().toLowerCase() || undefined;
-    body.phoneIsWhatsApp = body.phoneIsWhatsApp !== false;
+    body.phoneIsWhatsApp = body.phoneIsWhatsApp === true;
     if (body.phoneIsWhatsApp || !body.whatsappNumber?.trim()) {
       body.whatsappNumber = undefined;
     } else {
