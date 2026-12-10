@@ -16,7 +16,7 @@ import { cn, formatPrice } from "@/lib/utils";
 import { FormField, inputStyles } from "./FormField";
 import { PayDepositButton } from "@/components/ui/PayDepositButton";
 import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
-import { MapPin } from "lucide-react";
+import { CalendarDays, CircleCheck, MapPin } from "lucide-react";
 import { toE164 } from "@/lib/validations/phone";
 import { TurnstileWidget, readTurnstileToken } from "./TurnstileWidget";
 import { FestiveConfetti, FestiveGreeting } from "@/components/ui/Festive";
@@ -463,13 +463,16 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
         <FormField label="Pick Your Date" htmlFor="eventDate" error={errors.eventDate?.message} required>
           <input type="hidden" {...register("eventDate")} />
           {!showCalendar && watchedDate ? (
-            <div className="rounded-xl border border-accent-rose/30 bg-accent-rose/5 p-4 flex items-start justify-between gap-3">
+            <div
+              key={watchedDate}
+              className="date-free relative text-accent-emerald rounded-xl border border-accent-emerald/30 bg-accent-emerald/5 p-4 flex items-start justify-between gap-3"
+            >
               <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-rose mb-0.5">
-                  {watchedTime ? "Date & time selected" : "Date selected"}
+                <p className="text-[10px] font-semibold uppercase tracking-wider text-accent-emerald mb-0.5">
+                  {watchedTime ? "Great, date & time are free" : "Great, that date is free"}
                 </p>
                 <p className="text-sm font-medium text-text-primary flex items-center gap-1.5">
-                  <span className="text-accent-rose">✓</span>
+                  <CircleCheck className="date-free-icon h-4 w-4 shrink-0 text-accent-emerald" aria-hidden />
                   {new Date(watchedDate + "T12:00:00").toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
                 </p>
                 {watchedTime && (
@@ -485,6 +488,15 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               </button>
             </div>
           ) : (
+            <>
+              {!watchedDate && (
+                <div className="mb-3 flex justify-center">
+                  <p className="prompt-pulse relative inline-flex items-center gap-2 rounded-full bg-accent-rose/10 px-4 py-2 text-sm font-semibold text-accent-rose">
+                    <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
+                    Pick your date to get started
+                  </p>
+                </div>
+              )}
             <AvailabilityCalendar
               blockedDates={blockedDates}
               selectedDate={watchedDate}
@@ -499,6 +511,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                 setValue("preferredTime", time);
               }}
             />
+            </>
           )}
         </FormField>
 
