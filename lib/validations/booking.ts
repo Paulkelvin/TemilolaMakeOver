@@ -17,8 +17,9 @@ export const bookingSchema = z
     whatsappNumber: z.string().optional(),
     service: z.string().min(1, "Please select a service"),
     eventDate: z.string().min(1, "Please select your event date"),
-    // The old per-area dropdown is gone: one flat travel fee applies to every booking.
-    eventLocation: z.string().optional(),
+    // Where the event is, so we know where we are going. It does not affect the price:
+    // one flat transport fee applies to every booking.
+    eventLocation: z.string().trim().min(2, "Please tell us the area of your event").max(200),
     travelZone: z.string().optional(),
     numberOfFaces: z
       .number({ message: "Please enter number of faces" })
