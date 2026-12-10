@@ -62,7 +62,7 @@ export function LogoIntro() {
     <>
       <script dangerouslySetInnerHTML={{ __html: GUARD }} />
       <div className="logo-intro" aria-hidden="true" onClick={() => setActive(false)}>
-        <svg viewBox="93 209 1829 214" focusable="false">
+        <svg viewBox="93 196 1829 214" focusable="false">
           {LETTERS.map((d, i) => (
             <path
               key={i}
@@ -75,7 +75,7 @@ export function LogoIntro() {
               style={{ "--d": `${(i * 0.045).toFixed(3)}s` } as React.CSSProperties}
             />
           ))}
-          <g transform="translate(22 0)">
+          <g transform="translate(22 -14.3)">
             <g className="li-brush">
               {BRUSH.map((b, i) => (
                 <path
