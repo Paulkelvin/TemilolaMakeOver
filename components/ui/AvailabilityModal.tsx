@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
+import { CalendarDays, CircleCheck, X } from "lucide-react";
 import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
@@ -81,9 +81,27 @@ export function AvailabilityModal({
           <h3 className="font-display text-xl text-text-primary mb-0.5 text-center">
             Check Availability
           </h3>
-          <p className="text-xs text-text-muted text-center">
-            Pick a date, then continue to book.
-          </p>
+          {/* The one instruction people must follow, so it is the loudest thing under the
+              title: a tinted pill with an icon and bold text. It changes to a green
+              confirmation once a date is chosen, and pulses gently until then. */}
+          <div className="mt-3 flex justify-center" aria-live="polite">
+            {selectedDate ? (
+              <p className="inline-flex items-center gap-2 rounded-full bg-accent-emerald/10 px-4 py-2 text-sm font-semibold text-accent-emerald">
+                <CircleCheck className="h-4 w-4 shrink-0" aria-hidden />
+                {new Date(`${selectedDate}T00:00:00`).toLocaleDateString("en-GB", {
+                  weekday: "short",
+                  day: "numeric",
+                  month: "short",
+                })}{" "}
+                is free. Tap Continue to book
+              </p>
+            ) : (
+              <p className="prompt-pulse relative inline-flex items-center gap-2 rounded-full bg-accent-rose/10 px-4 py-2 text-sm font-semibold text-accent-rose">
+                <CalendarDays className="h-4 w-4 shrink-0" aria-hidden />
+                Pick your date to get started
+              </p>
+            )}
+          </div>
         </div>
 
         {/* Scrollable calendar area — no visible scrollbar */}
