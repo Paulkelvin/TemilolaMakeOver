@@ -17,7 +17,7 @@ import { FormField, inputStyles } from "./FormField";
 import { PayDepositButton } from "@/components/ui/PayDepositButton";
 import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
 import { CalendarDays, CircleCheck, MapPin } from "lucide-react";
-import { toE164 } from "@/lib/validations/phone";
+import { formatPhoneInput, normalizePhone, toE164 } from "@/lib/validations/phone";
 import { TurnstileWidget, readTurnstileToken } from "./TurnstileWidget";
 import { FestiveConfetti, FestiveGreeting } from "@/components/ui/Festive";
 
@@ -111,6 +111,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
   const watchedZone = watch("travelZone");
   const watchedFaces = watch("numberOfFaces");
   const watchedPhoneIsWhatsApp = watch("phoneIsWhatsApp");
+  const watchedPhone = watch("phone");
   const [showOtherWhatsApp, setShowOtherWhatsApp] = useState(false);
 
   const selectedService = useMemo(
@@ -424,7 +425,10 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                   autoComplete="tel"
                   {...phoneRest}
                   onChange={(e) => {
-                    e.target.value = e.target.value.replace(/[^\d+\s]/g, "");
+                    const el = e.target;
+                    // Format as they type, but only when typing at the end, so editing the
+                    // middle of a number never throws the cursor to the end.
+                    el.value = el.selectionStart === el.value.length ? formatPhoneInput(el.value) : el.value.replace(/[^\d+\s]/g, "");
                     onChange(e);
                   }}
                   className={cn(inputStyles, errors.phone && "border-red-400")}
@@ -432,6 +436,12 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                   aria-invalid={!!errors.phone}
                 />
               );
+            })()}
+            {watchedPhone && !errors.phone && (() => {
+              const r = normalizePhone(watchedPhone);
+              return r.ok ? (
+                <p className="mt-1.5 text-xs font-medium text-accent-emerald" aria-live="polite">✓ {r.display}</p>
+              ) : null;
             })()}
           </FormField>
         </div>
@@ -453,7 +463,12 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                   id="whatsappNumber"
                   type="tel"
                   inputMode="tel"
-                  {...register("whatsappNumber")}
+                  {...register("whatsappNumber", {
+                    onChange: (e) => {
+                      const el = e.target as HTMLInputElement;
+                      if (el.selectionStart === el.value.length) el.value = formatPhoneInput(el.value);
+                    },
+                  })}
                   className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
                   placeholder="+234 8012345678"
                   aria-invalid={!!errors.whatsappNumber}
