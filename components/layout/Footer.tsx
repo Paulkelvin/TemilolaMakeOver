@@ -25,7 +25,7 @@ export async function Footer() {
                   src="/brand/logo-light.png"
                   alt={siteConfig.brand}
                   width={800}
-                  height={95}
+                  height={94}
                   className="w-full h-auto"
                 />
                 <LogoLights wire="#8fb59d" />

@@ -67,7 +67,7 @@ export function Header({ blockedDates = [], services = [] }: HeaderProps) {
               src="/brand/logo-dark.png"
               alt={siteConfig.brand}
               width={800}
-              height={95}
+              height={94}
               priority
               className="w-[177px] lg:w-[180px] xl:w-[227px] h-auto shrink-0"
             />
