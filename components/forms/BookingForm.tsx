@@ -694,16 +694,15 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-[#c9553c]"
             />
             <span>
-              I have read and agree to the{" "}
+              I agree to the{" "}
               <a
                 href="/terms"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-medium text-accent-rose underline underline-offset-2"
               >
-                Terms of Service
+                terms and conditions
               </a>
-              , including the deposit, cancellation and refund rules.
             </span>
           </label>
           {errors.termsAccepted && (
