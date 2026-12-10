@@ -541,3 +541,25 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .logo-intro { display: none; }
 }
+
+/* ---- Beauty texture accents (components/ui/BeautyAccents.tsx) -------------- */
+.beauty-accent {
+  opacity: var(--o, 0.5);
+  transform: scaleX(var(--sx, 1)) rotate(var(--r, 0deg));
+}
+/* Light parallax: as the image crosses the screen it drifts and turns a few
+   degrees. Scroll-driven, so it runs off the main thread; browsers without
+   support (and reduced-motion visitors) just see it still. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .beauty-accent {
+      animation: beauty-float linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+}
+@keyframes beauty-float {
+  from { transform: translate3d(0, var(--py, 36px), 0) scaleX(var(--sx, 1)) rotate(calc(var(--r, 0deg) - 5deg)); }
+  to { transform: translate3d(0, calc(var(--py, 36px) * -1), 0) scaleX(var(--sx, 1)) rotate(calc(var(--r, 0deg) + 5deg)); }
+}
