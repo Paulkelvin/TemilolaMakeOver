@@ -1,8 +1,6 @@
 import { z } from "zod";
 import { normalizePhone } from "./phone";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
 export const bookingSchema = z
   .object({
     name: z.string().min(2, "Please enter your full name"),
@@ -10,12 +8,9 @@ export const bookingSchema = z
       const r = normalizePhone(val);
       if (!r.ok) ctx.addIssue({ code: "custom", message: r.error });
     }),
-    email: z
-      .string()
-      .trim()
-      .min(1, "Please enter your email address")
-      .regex(EMAIL, "Please enter a valid email address, e.g. name@example.com")
-      .max(254, "That email address is too long"),
+    // Not asked on the booking form any more: it is collected on the payment step,
+    // where Paystack needs it anyway. Kept in the type so older callers still work.
+    email: z.string().trim().max(254).optional(),
     // Most clients use WhatsApp on the same number; some don't. When they don't,
     // they can give a different WhatsApp number (optional).
     phoneIsWhatsApp: z.boolean(),

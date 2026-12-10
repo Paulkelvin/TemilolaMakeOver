@@ -86,8 +86,11 @@ export function AvailabilityModal({
               confirmation once a date is chosen, and pulses gently until then. */}
           <div className="mt-3 flex justify-center" aria-live="polite">
             {selectedDate ? (
-              <p className="inline-flex items-center gap-2 rounded-full bg-accent-emerald/10 px-4 py-2 text-sm font-semibold text-accent-emerald">
-                <CircleCheck className="h-4 w-4 shrink-0" aria-hidden />
+              <p
+                key={selectedDate}
+                className="date-free relative inline-flex items-center gap-2 rounded-full bg-accent-emerald/10 px-4 py-2 text-sm font-semibold text-accent-emerald"
+              >
+                <CircleCheck className="date-free-icon h-4 w-4 shrink-0" aria-hidden />
                 {new Date(`${selectedDate}T00:00:00`).toLocaleDateString("en-GB", {
                   weekday: "short",
                   day: "numeric",

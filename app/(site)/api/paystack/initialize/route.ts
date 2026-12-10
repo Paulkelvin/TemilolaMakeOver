@@ -3,6 +3,7 @@ import { initializeTransaction, generateReference } from "@/lib/paystack";
 import { siteConfig } from "@/lib/site-config";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 import { getExpectedAmounts } from "@/lib/payment-amount";
+import { writeClient } from "@/sanity/write-client";
 
 export async function POST(request: Request) {
   try {
@@ -80,6 +81,15 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+
+    // Paystack needs an email, so this is where we collect it. Keep it on the
+    // booking too, so it shows up in the contact list. A failure here must not
+    // stop the payment.
+    await writeClient
+      .patch(sanityBookingId)
+      .set({ email: String(email).trim().toLowerCase() })
+      .commit()
+      .catch((err: unknown) => console.error("[Paystack init] could not save email on booking", err));
 
     const reference = generateReference();
     const callbackUrl = `${siteConfig.url}/payment/verify?reference=${reference}`;
