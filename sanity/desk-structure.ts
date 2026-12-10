@@ -133,6 +133,7 @@ export const deskStructure = (S: StructureBuilder) =>
             .title("Bookings & Calendar")
             .items([
               S.documentTypeListItem("booking").title("Bookings"),
+              S.documentTypeListItem("subscriber").title("Newsletter Subscribers"),
               S.documentTypeListItem("blockedDate").title("Blocked Dates"),
               S.documentTypeListItem("travelZone").title("Travel Zones & Fees"),
             ])
