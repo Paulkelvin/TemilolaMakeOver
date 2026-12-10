@@ -100,7 +100,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       travelZone: "",
       eventLocation: "",
       termsAccepted: false,
-      phoneIsWhatsApp: true,
+      phoneIsWhatsApp: false,
       whatsappNumber: "",
     },
   });
@@ -111,6 +111,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
   const watchedZone = watch("travelZone");
   const watchedFaces = watch("numberOfFaces");
   const watchedPhoneIsWhatsApp = watch("phoneIsWhatsApp");
+  const [showOtherWhatsApp, setShowOtherWhatsApp] = useState(false);
 
   const selectedService = useMemo(
     () => services.find((s) => s.name === watchedService),
@@ -445,19 +446,28 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
             />
             <span>This phone number is on WhatsApp</span>
           </label>
-          {!watchedPhoneIsWhatsApp && (
-            <FormField label="WhatsApp number (optional)" htmlFor="whatsappNumber" error={errors.whatsappNumber?.message}>
-              <input
-                id="whatsappNumber"
-                type="tel"
-                inputMode="tel"
-                {...register("whatsappNumber")}
-                className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
-                placeholder="+234 8012345678"
-                aria-invalid={!!errors.whatsappNumber}
-              />
-            </FormField>
-          )}
+          {!watchedPhoneIsWhatsApp &&
+            (showOtherWhatsApp ? (
+              <FormField label="WhatsApp number (optional)" htmlFor="whatsappNumber" error={errors.whatsappNumber?.message}>
+                <input
+                  id="whatsappNumber"
+                  type="tel"
+                  inputMode="tel"
+                  {...register("whatsappNumber")}
+                  className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
+                  placeholder="+234 8012345678"
+                  aria-invalid={!!errors.whatsappNumber}
+                />
+              </FormField>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowOtherWhatsApp(true)}
+                className="ml-[26px] text-xs font-medium text-accent-rose hover:underline"
+              >
+                Use a different WhatsApp number
+              </button>
+            ))}
         </div>
 
         <FormField label="Pick Your Date" htmlFor="eventDate" error={errors.eventDate?.message} required>
