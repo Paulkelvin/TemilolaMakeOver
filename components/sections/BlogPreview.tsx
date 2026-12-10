@@ -21,7 +21,9 @@ export async function BlogPreview() {
   if (latest.length === 0) return null;
 
   return (
-    <SectionWrapper variant="blush">
+    <SectionWrapper variant="blush"
+      accents={[{ kind: "foundation", className: "right-[-5%] top-[5%] w-[400px]", rotate: 6, opacity: 0.5, flip: true }]}
+    >
       <Container>
         <SectionHeading
           compact

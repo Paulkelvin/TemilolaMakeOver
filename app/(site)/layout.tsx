@@ -86,7 +86,7 @@ export default async function RootLayout({
   const services = rawServices.map(({ name, slug }) => ({ name, slug }));
 
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${cormorant.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <JsonLd />
         <WebSiteJsonLd />

@@ -17,7 +17,12 @@ export async function ServicesOverview({ sectionCopy }: ServicesOverviewProps) {
   const services = await getServices();
 
   return (
-    <SectionWrapper id="services" variant="blush" className="pt-20 pb-12 md:pt-32 md:pb-20">
+    <SectionWrapper id="services" variant="blush" className="pt-20 pb-12 md:pt-32 md:pb-20"
+      accents={[
+        { kind: "foundation", className: "left-[1.5%] top-[2%] w-[400px]", rotate: -6, opacity: 0.55 },
+        { kind: "powder", className: "right-[-4%] bottom-[4%] w-[400px]", rotate: 10, opacity: 0.55, flip: true },
+      ]}
+    >
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <SectionHeading
           label={sectionCopy?.label ?? defaults.label}

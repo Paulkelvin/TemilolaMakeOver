@@ -24,7 +24,9 @@ export async function WhyChooseUs({ aboutImageUrl, sectionCopy }: WhyChooseUsPro
   const imageSrc = aboutImageUrl ?? fallbackImage?.src;
 
   return (
-    <SectionWrapper id="why-us" className="py-12 md:py-20">
+    <SectionWrapper id="why-us" className="py-12 md:py-20"
+      accents={[{ kind: "gloss", className: "right-[-3%] top-[2%] w-[420px]", rotate: 7, opacity: 0.55 }]}
+    >
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8">
         <SectionHeading
           label={sectionCopy?.label ?? defaults.label}

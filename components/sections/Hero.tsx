@@ -10,6 +10,7 @@ import { AvailabilityModal } from "@/components/ui/AvailabilityModal";
 import { analyticsEvents } from "@/lib/analytics";
 import { Container } from "@/components/ui/Container";
 import { FloatingDecor } from "@/components/ui/FloatingDecor";
+import { BeautyAccents } from "@/components/ui/BeautyAccents";
 import type { PortfolioItem } from "@/data/portfolio";
 import type { SiteSettings, PageCopy } from "@/sanity/fetch";
 
@@ -50,10 +51,11 @@ export function Hero({ portfolioItems, blockedDates = [], siteSettings, pageCopy
     : fallbackDetail;
 
   return (
-    <section className="relative min-h-[100svh] flex items-center pt-20 md:pt-24 pb-6 md:pb-8 overflow-hidden bg-bg-cream">
+    <section className="relative min-h-[100svh] flex items-center pt-20 md:pt-24 pb-6 md:pb-8 overflow-clip bg-bg-cream">
       <div className="orb orb-rose w-[500px] h-[500px] -top-40 -right-40" />
       <div className="orb orb-gold w-80 h-80 bottom-0 left-0" />
       <FloatingDecor preset="hero" />
+      <BeautyAccents accents={[{ kind: "powder", className: "right-[-3%] top-[4%] w-[520px]", rotate: -14, opacity: 0.8, shift: 28 }]} />
 
       <Container className="relative z-10 w-full">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[calc(100svh-7rem)] md:min-h-[calc(100svh-8rem)]">

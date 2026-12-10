@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { BeautyAccents, type AccentSpec } from "./BeautyAccents";
 
 interface BackgroundDecorProps {
   className?: string;
@@ -31,12 +32,15 @@ export function SectionWrapper({
   id,
   variant = "cream",
   decor = true,
+  accents,
 }: {
   children: React.ReactNode;
   className?: string;
   id?: string;
   variant?: "cream" | "blush" | "dark";
   decor?: boolean;
+  /** Soft product-texture accents (foundation, gloss, powder) behind the content. */
+  accents?: AccentSpec[];
 }) {
   const bgClass =
     variant === "dark"
@@ -56,6 +60,7 @@ export function SectionWrapper({
   return (
     <section id={id} className={cn("relative", curve, bgClass, className)}>
       {decor && <BackgroundDecor variant={variant} />}
+      {accents && <BeautyAccents accents={accents} />}
       <div className="relative z-10">{children}</div>
     </section>
   );
