@@ -27,7 +27,7 @@ export const faqItems: FAQItem[] = [
     id: "3",
     question: "Do you offer home service in Lagos?",
     answer:
-      "Yes — I travel across Lagos including Ikeja, Lekki, Victoria Island, and Mainland areas. I bring a full professional kit and set up at your home, hotel, or venue. A travel fee applies in every part of Lagos, based on your area: ₦25,000 for Lekki, Victoria Island and Ikoyi, and ₦20,000 to ₦35,000 elsewhere. I'll confirm the exact amount in your quote.",
+      "Yes — I travel across Lagos including Ikeja, Lekki, Victoria Island, and Mainland areas. I bring a full professional kit and set up at your home, hotel, or venue. A flat ₦30,000 transport fee is added to every booking.",
     category: ["general"],
   },
   {
@@ -118,7 +118,7 @@ export const faqItems: FAQItem[] = [
     id: "17",
     question: "What areas in Lagos do you cover for home service?",
     answer:
-      "I cover Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Yaba, Surulere, Mainland, and surrounding Lagos areas. A travel fee applies in every area: ₦25,000 for Lekki, Victoria Island and Ikoyi; ₦20,000 for Ikeja, Yaba, Surulere and Festac; ₦30,000 for Ikorodu and Epe; ₦35,000 for Ajah and Sangotedo. Share your address when booking and I'll confirm coverage and the exact fee.",
+      "I cover Ikeja, Lekki, Victoria Island, Ikoyi, Ajah, Yaba, Surulere, Mainland, and surrounding Lagos areas. A flat ₦30,000 transport fee is added to every booking. Share your address when booking and I'll confirm coverage.",
     category: ["general"],
   },
 ];
@@ -142,7 +142,7 @@ export const pricingFaqItems: FAQItem[] = [
     id: "p4",
     question: "Do you charge extra for home service?",
     answer:
-      "Yes. A travel fee is required for home service in every part of Lagos. It is ₦25,000 for Lekki, Victoria Island and Ikoyi, and ₦20,000 to ₦35,000 for other areas. The fee covers travel and on-location setup. I bring a full professional kit and set up at your home, hotel, or venue.",
+      "Yes. A flat ₦30,000 transport fee is added to every booking. The fee covers travel and on-location setup. I bring a full professional kit and set up at your home, hotel, or venue.",
     category: ["pricing"],
   },
   {
