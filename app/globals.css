@@ -497,3 +497,47 @@ textarea {
   .date-free, .date-free-icon { animation: none; }
   .date-free::after { animation: none; opacity: 0; }
 }
+
+/* ---- Brand intro (components/ui/LogoIntro.tsx) ---------------------------- */
+.no-intro .logo-intro { display: none; }
+.logo-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-cream);
+  /* Fades itself out with CSS alone, so it can never get stuck on screen. */
+  animation: li-out 0.45s ease 1.55s forwards;
+}
+.logo-intro svg { width: min(78vw, 460px); height: auto; overflow: visible; }
+.li-part {
+  fill-opacity: 0;
+  stroke-width: 6;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation:
+    li-draw 0.65s cubic-bezier(0.55, 0.05, 0.25, 1) var(--d) forwards,
+    li-fill 0.4s ease calc(var(--d) + 0.4s) forwards,
+    li-unstroke 0.25s ease calc(var(--d) + 0.75s) forwards;
+}
+.li-brush {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: li-flick 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) 0.95s both;
+}
+@keyframes li-draw { to { stroke-dashoffset: 0; } }
+@keyframes li-fill { to { fill-opacity: 1; } }
+@keyframes li-unstroke { to { stroke-opacity: 0; } }
+@keyframes li-flick {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(-13deg); }
+  70% { transform: rotate(6deg); }
+  100% { transform: rotate(0deg); }
+}
+@keyframes li-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  .logo-intro { display: none; }
+}

@@ -49,7 +49,7 @@ export default async function LinksPage() {
             src="/brand/logo-dark.png"
             alt={siteConfig.brand}
             width={800}
-            height={95}
+            height={94}
             className="h-[27px] w-auto"
           />
         </h1>

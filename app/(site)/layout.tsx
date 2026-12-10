@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFab } from "@/components/layout/WhatsAppFab";
 import { BackToTop } from "@/components/ui/BackToTop";
 import { FestiveHtmlClass } from "@/components/ui/Festive";
+import { LogoIntro } from "@/components/ui/LogoIntro";
 import Script from "next/script";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { WebSiteJsonLd } from "@/lib/seo/structured-data";
@@ -91,6 +92,7 @@ export default async function RootLayout({
         <WebSiteJsonLd />
       </head>
       <body className="min-h-screen antialiased font-body">
+        <LogoIntro />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:rounded-full focus:bg-accent-rose focus:text-white focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
