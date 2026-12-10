@@ -432,7 +432,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                     onChange(e);
                   }}
                   className={cn(inputStyles, errors.phone && "border-red-400")}
-                  placeholder="+234 8012345678"
+                  placeholder="0801 234 5678"
                   aria-invalid={!!errors.phone}
                 />
               );
@@ -470,7 +470,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                     },
                   })}
                   className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
-                  placeholder="+234 8012345678"
+                  placeholder="0801 234 5678"
                   aria-invalid={!!errors.whatsappNumber}
                 />
               </FormField>
