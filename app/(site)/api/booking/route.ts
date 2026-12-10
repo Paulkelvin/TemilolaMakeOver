@@ -1,3 +1,4 @@
+import { FLAT_TRAVEL_FEE, FLAT_TRAVEL_ZONE } from "@/data/travel-fee";
 import { NextResponse } from "next/server";
 import { sendBookingNotification, sendBookingConfirmation } from "@/lib/email";
 import { writeClient } from "@/sanity/write-client";
@@ -16,7 +17,7 @@ interface BookingPayload {
   service: string;
   eventType?: string;
   eventDate: string;
-  location: string;
+  location?: string;
   travelZone?: string;
   travelFee?: number | null;
   faces: string;
@@ -38,14 +39,11 @@ function validate(body: unknown): body is BookingPayload {
     b.service.trim().length > 0 &&
     typeof b.eventDate === "string" &&
     b.eventDate.trim().length > 0 &&
-    typeof b.location === "string" &&
-    b.location.trim().length > 0 &&
     typeof b.faces === "string" &&
     Number.isInteger(Number(b.faces)) &&
     Number(b.faces) >= 1 &&
     Number(b.faces) <= 20 &&
-    typeof b.location === "string" &&
-    b.location.length <= 200 &&
+    (b.location === undefined || (typeof b.location === "string" && b.location.length <= 200)) &&
     b.service.length <= 100 &&
     b.eventDate.length <= 40 &&
     (b.email === undefined ||
@@ -171,9 +169,9 @@ export async function POST(request: Request) {
             phoneIsWhatsApp: body.phoneIsWhatsApp,
             whatsappNumber: body.whatsappNumber ?? "",
             eventTime: body.preferredTime ?? "",
-            eventLocation: body.location,
-            travelZone: body.travelZone ?? "",
-            travelFee: typeof body.travelFee === "number" ? body.travelFee : 0,
+            eventLocation: body.location?.trim() || "To be confirmed",
+            travelZone: FLAT_TRAVEL_ZONE,
+            travelFee: FLAT_TRAVEL_FEE,
             numberOfFaces: Number(body.faces) || 1,
             message: body.message ?? "",
           })
@@ -212,9 +210,10 @@ export async function POST(request: Request) {
       }).catch((err) => console.error("Webhook failed:", err));
     }
 
+    const emailData = { ...body, location: body.location?.trim() || "To be confirmed" };
     await Promise.allSettled([
-      sendBookingNotification(body),
-      sendBookingConfirmation(body),
+      sendBookingNotification(emailData),
+      sendBookingConfirmation(emailData),
     ]);
 
     let sanityBookingId: string | null = null;
@@ -230,9 +229,9 @@ export async function POST(request: Request) {
         eventType: body.eventType ?? "",
         eventDate: body.eventDate,
         eventTime: body.preferredTime ?? "",
-        eventLocation: body.location,
-        travelZone: body.travelZone ?? "",
-        travelFee: typeof body.travelFee === "number" ? body.travelFee : 0,
+        eventLocation: body.location?.trim() || "To be confirmed",
+        travelZone: FLAT_TRAVEL_ZONE,
+        travelFee: FLAT_TRAVEL_FEE,
         numberOfFaces: Number(body.faces) || 1,
         message: body.message ?? "",
         status: "pending",

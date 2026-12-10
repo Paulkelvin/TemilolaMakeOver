@@ -8,7 +8,7 @@ import {
   type BookingFormValues,
 } from "@/lib/validations/booking";
 import { getBookingWhatsAppUrl } from "@/lib/whatsapp-form";
-import { travelZones as defaultTravelZones, type TravelZone } from "@/data/travel-zones";
+import { FLAT_TRAVEL_FEE, FLAT_TRAVEL_ZONE } from "@/data/travel-fee";
 import { bookPageCopy } from "@/data/copy";
 import { Button } from "@/components/ui/Button";
 import { trackEvent, analyticsEvents } from "@/lib/analytics";
@@ -34,23 +34,11 @@ interface BookingFormProps {
   preselectedDate?: string;
   preselectedTime?: string;
   blockedDates?: string[];
-  travelZones?: TravelZone[];
   extraFaceDiscountPercent?: number;
   services?: BookingService[];
 }
 
-export function BookingForm({ className, preselectedService, preselectedDate, preselectedTime, blockedDates = [], travelZones: zonesProp, extraFaceDiscountPercent = 20, services = [] }: BookingFormProps) {
-  const zones = zonesProp?.length ? zonesProp : defaultTravelZones;
-
-  function getZoneFee(zoneId: string): number | null {
-    const zone = zones.find((z) => z.id === zoneId);
-    if (!zone || zone.fee === -1) return null;
-    return zone.fee;
-  }
-
-  function getZoneLabel(zoneId: string): string {
-    return zones.find((z) => z.id === zoneId)?.label ?? zoneId;
-  }
+export function BookingForm({ className, preselectedService, preselectedDate, preselectedTime, blockedDates = [], extraFaceDiscountPercent = 20, services = [] }: BookingFormProps) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [step, setStep] = useState(1);
@@ -97,7 +85,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       message: "",
       service: matchedService?.name ?? "",
       eventDate: preselectedDate ?? "",
-      travelZone: "",
+      travelZone: FLAT_TRAVEL_ZONE,
       eventLocation: "",
       termsAccepted: false,
       phoneIsWhatsApp: false,
@@ -108,7 +96,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
   const watchedDate = watch("eventDate");
   const watchedTime = watch("preferredTime");
   const watchedService = watch("service");
-  const watchedZone = watch("travelZone");
   const watchedFaces = watch("numberOfFaces");
   const watchedPhoneIsWhatsApp = watch("phoneIsWhatsApp");
   const watchedPhone = watch("phone");
@@ -119,14 +106,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     [watchedService]
   );
 
-  const travelFee = useMemo(() => {
-    if (!watchedZone) return null;
-    return getZoneFee(watchedZone);
-  }, [watchedZone]);
-
-  const isQuoteOnly = watchedZone
-    ? zones.find((z) => z.id === watchedZone)?.fee === -1
-    : false;
+  const travelFee = FLAT_TRAVEL_FEE;
 
   const discountRate = extraFaceDiscountPercent / 100;
   const faces = Math.max(1, watchedFaces || 1);
@@ -138,7 +118,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
 
   const estimatedTotal = useMemo(() => {
     if (!selectedService?.priceFrom) return null;
-    if (travelFee === null) return null;
     const facesTotal = selectedService.priceFrom + Math.max(0, faces - 1) * extraFacePrice;
     return facesTotal + travelFee;
   }, [selectedService, travelFee, faces, extraFacePrice]);
@@ -172,9 +151,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       return;
     }
 
-    const zoneLabel = getZoneLabel(data.travelZone);
-    const zoneFee = getZoneFee(data.travelZone);
-
     const payload = {
       name: data.name,
       phone: toE164(data.phone),
@@ -182,9 +158,9 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
       eventDate: data.eventDate,
-      location: data.eventLocation || zoneLabel,
-      travelZone: data.travelZone,
-      travelFee: zoneFee,
+      location: data.eventLocation?.trim() || "To be confirmed",
+      travelZone: FLAT_TRAVEL_ZONE,
+      travelFee: FLAT_TRAVEL_FEE,
       faces: String(data.numberOfFaces),
       preferredTime: data.preferredTime,
       message: data.message,
@@ -221,10 +197,8 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     const data = getValues();
     trackEvent(analyticsEvents.whatsappClick, { location: "booking_form" });
     trackEvent(analyticsEvents.bookingWhatsappSubmit, { location: "booking_page" });
-    window.open(getBookingWhatsAppUrl(data, zones), "_blank", "noopener,noreferrer");
+    window.open(getBookingWhatsAppUrl(data), "_blank", "noopener,noreferrer");
 
-    const zoneLabel = getZoneLabel(data.travelZone);
-    const zoneFee = getZoneFee(data.travelZone);
     const payload = {
       name: data.name,
       phone: toE164(data.phone),
@@ -232,9 +206,9 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
       eventDate: data.eventDate,
-      location: data.eventLocation || zoneLabel,
-      travelZone: data.travelZone,
-      travelFee: zoneFee,
+      location: data.eventLocation?.trim() || "To be confirmed",
+      travelZone: FLAT_TRAVEL_ZONE,
+      travelFee: FLAT_TRAVEL_FEE,
       faces: String(data.numberOfFaces),
       preferredTime: data.preferredTime,
       message: data.message,
@@ -251,17 +225,13 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     const svc = services.find(
       (s) => s.name === submittedData.current?.service
     );
-    const zone = submittedData.current?.travelZone;
-    const fee = zone ? getZoneFee(zone) : null;
+    const fee = FLAT_TRAVEL_FEE;
     const submittedFaces = Math.max(1, submittedData.current?.numberOfFaces || 1);
     const perExtraFace = svc?.priceFrom ? Math.round(svc.priceFrom * (1 - extraFaceDiscountPercent / 100)) : 0;
-    const total = svc?.priceFrom && fee !== null
+    const total = svc?.priceFrom
       ? svc.priceFrom + Math.max(0, submittedFaces - 1) * perExtraFace + fee
       : svc?.priceFrom ?? null;
     const deposit = total ? Math.round(total * 0.5) : null;
-    const zoneIsQuote = zone
-      ? zones.find((z) => z.id === zone)?.fee === -1
-      : false;
 
     return (
       <div
@@ -281,18 +251,9 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
         </p>
         <FestiveGreeting />
 
-        {zoneIsQuote ? (
-          <div className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-5 space-y-2">
-            <p className="text-sm font-medium text-amber-800">
-              Outside Lagos — custom quote
-            </p>
-            <p className="text-xs text-amber-700">
-              We&apos;ll send you a full quote including travel and accommodation within 24 hours.
-            </p>
-          </div>
-        ) : (
+        {(
           <div className="mt-6 rounded-xl border border-border bg-white p-5 space-y-4 text-left shadow-sm">
-            {deposit && fee !== null && svc?.priceFrom && (
+            {deposit && svc?.priceFrom && (
               <div className="space-y-2">
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Payment Summary</p>
                 <div className="flex justify-between text-sm">
@@ -311,10 +272,8 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                   </div>
                 )}
                 <div className="flex justify-between text-sm">
-                  <span className="text-text-muted">Travel</span>
-                  <span className={fee === 0 ? "text-green-600 font-medium" : "text-text-primary"}>
-                    {fee === 0 ? "Free" : formatPrice(fee)}
-                  </span>
+                  <span className="text-text-muted">Transport (flat fee)</span>
+                  <span className="text-text-primary">{formatPrice(fee)}</span>
                 </div>
                 <div className="border-t border-dashed border-border pt-2 flex justify-between text-sm font-semibold">
                   <span>Estimated Total</span>
@@ -573,31 +532,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
 
       {/* Step 2: Event details & message */}
       <div className={cn("space-y-5", step !== 2 && "hidden")}>
-        <FormField label="Event Area" htmlFor="travelZone" error={errors.travelZone?.message} required>
-          <select
-            id="travelZone"
-            {...register("travelZone", {
-              onChange: (e) => {
-                const zone = zones.find((z) => z.id === e.target.value);
-                if (zone) {
-                  setValue("eventLocation", zone.label, { shouldValidate: true });
-                }
-              },
-            })}
-            className={cn(inputStyles, errors.travelZone && "border-red-400")}
-            aria-invalid={!!errors.travelZone}
-          >
-            <option value="">Where is your event?</option>
-            {zones.map((zone) => (
-              <option key={zone.id} value={zone.id}>
-                {zone.label}
-                {zone.fee === 0 ? " — Travel included" : zone.fee === -1 ? " — Quote on request" : ` — +${formatPrice(zone.fee)} travel`}
-              </option>
-            ))}
-          </select>
-          <input type="hidden" {...register("eventLocation")} />
-        </FormField>
-
         <FormField
           label="Number of Faces"
           htmlFor="numberOfFaces"
@@ -614,26 +548,13 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
           />
         </FormField>
 
-        {/* Travel fee indicator */}
-        {watchedZone && isQuoteOnly && (
-          <div className="rounded-xl p-4 flex items-start gap-3 border border-amber-200 bg-amber-50">
-            <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-amber-600" />
-            <div className="text-xs space-y-1">
-              <p className="font-medium text-amber-800">Outside Lagos — custom quote</p>
-              <p className="text-amber-700">
-                We&apos;ll include travel and accommodation costs in your personalised quote.
-              </p>
-            </div>
+        {/* Price summary: one flat travel fee applies to every booking */}
+        <div className="rounded-xl border border-accent-rose/20 bg-accent-rose/5 p-4 space-y-3">
+          <div className="flex items-center gap-2 text-xs text-text-muted">
+            <MapPin className="w-4 h-4 shrink-0 text-accent-rose" />
+            <span>A flat {formatPrice(FLAT_TRAVEL_FEE)} transport fee is added to every booking.</span>
           </div>
-        )}
-
-        {watchedZone && !isQuoteOnly && (
-          <div className="rounded-xl border border-accent-rose/20 bg-accent-rose/5 p-4 space-y-3">
-            <div className="flex items-center gap-2 text-xs text-text-muted">
-              <MapPin className="w-4 h-4 shrink-0 text-accent-rose" />
-              <span>{zones.find(z => z.id === watchedZone)?.areas.join(", ")}</span>
-            </div>
-            {selectedService?.priceFrom && travelFee !== null && (
+            {selectedService?.priceFrom && (
               <div className="bg-white rounded-lg border border-border p-4 space-y-2.5">
                 <div className="flex justify-between text-sm">
                   <span className="text-text-muted">
@@ -651,10 +572,8 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                   </div>
                 )}
                 <div className="flex justify-between text-sm">
-                  <span className="text-text-muted">Travel</span>
-                  <span className={travelFee === 0 ? "text-green-600 font-medium" : "text-text-primary font-medium"}>
-                    {travelFee === 0 ? "Free" : formatPrice(travelFee)}
-                  </span>
+                  <span className="text-text-muted">Transport (flat fee)</span>
+                  <span className="text-text-primary font-medium">{formatPrice(travelFee)}</span>
                 </div>
                 <div className="border-t border-dashed border-border pt-2.5 flex justify-between text-sm font-bold">
                   <span className="text-text-primary">Estimated Total</span>
@@ -668,8 +587,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
                 )}
               </div>
             )}
-          </div>
-        )}
+        </div>
 
         <FormField label="Message / Inspiration" htmlFor="message">
           <textarea
@@ -677,7 +595,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
             rows={4}
             {...register("message")}
             className={cn(inputStyles, "resize-none")}
-            placeholder="Share your vision, reference links, or inspiration..."
+            placeholder="Your event address or area, plus your vision, reference links or inspiration..."
           />
         </FormField>
 

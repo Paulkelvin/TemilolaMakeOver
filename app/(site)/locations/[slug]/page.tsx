@@ -1,3 +1,4 @@
+import { FLAT_TRAVEL_FEE } from "@/data/travel-fee";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -57,7 +58,6 @@ export default async function LocationPage({
     getTestimonialsByLocation(slug),
     getPortfolioItemsByLocation(slug),
   ]);
-  const travelFee = location.travelZone && location.travelZone.fee !== -1 ? location.travelZone.fee : null;
 
   const bookUrl = `/book#booking-form`;
   const whatsappUrl = buildWhatsAppUrl({ intent: "booking" });
@@ -143,16 +143,9 @@ export default async function LocationPage({
                 </span>
               ))}
             </div>
-            {travelFee !== null && travelFee > 0 && (
-              <p className="text-center text-sm text-text-muted mt-4">
-                Travel fee for this area: {formatPrice(travelFee)}
-              </p>
-            )}
-            {travelFee === 0 && (
-              <p className="text-center text-sm text-accent-rose font-medium mt-4">
-                No travel fee for this area
-              </p>
-            )}
+            <p className="text-center text-sm text-text-muted mt-4">
+              Flat transport fee: {formatPrice(FLAT_TRAVEL_FEE)}
+            </p>
           </Reveal>
 
           {/* Services available */}

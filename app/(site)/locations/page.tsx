@@ -1,3 +1,4 @@
+import { FLAT_TRAVEL_FEE } from "@/data/travel-fee";
 import Link from "next/link";
 import { MapPin, ArrowRight } from "lucide-react";
 import { getLocations } from "@/sanity/fetch";
@@ -52,7 +53,6 @@ export default async function LocationsPage() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {locations.map((location) => {
-              const travelFee = location.travelZone && location.travelZone.fee !== -1 ? location.travelZone.fee : null;
               return (
                 <Reveal key={location.slug}>
                   <Link
@@ -69,19 +69,9 @@ export default async function LocationsPage() {
                       {location.areas.join(", ")}
                     </p>
                     <div className="flex items-center justify-between">
-                      {travelFee === 0 ? (
-                        <span className="text-xs font-medium text-accent-rose">
-                          No travel fee
-                        </span>
-                      ) : travelFee !== null ? (
-                        <span className="text-xs text-text-muted">
-                          Travel fee: {formatPrice(travelFee)}
-                        </span>
-                      ) : (
-                        <span className="text-xs text-text-muted">
-                          Quote on request
-                        </span>
-                      )}
+                      <span className="text-xs text-text-muted">
+                        Flat transport fee: {formatPrice(FLAT_TRAVEL_FEE)}
+                      </span>
                       <span className="flex items-center gap-1 text-xs text-text-muted group-hover:text-accent-rose transition-colors">
                         View <ArrowRight className="w-3 h-3" />
                       </span>

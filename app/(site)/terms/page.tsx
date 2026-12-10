@@ -127,8 +127,7 @@ export default function TermsPage() {
               <ul className="list-disc space-y-2 pl-5">
                 <li>We come to you anywhere in Lagos and nearby areas.</li>
                 <li>
-                  There is a travel fee in every part of Lagos. The fee depends on
-                  your area.
+                  A flat transport fee of ₦30,000 is added to every booking.
                 </li>
                 <li>
                   For places outside Lagos, we talk about the travel cost with you
