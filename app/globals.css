@@ -442,3 +442,22 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .xmas-confetti { display: none; }
 }
+
+/* Gentle attention ring behind an instruction pill (transform + opacity only). */
+.prompt-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: prompt-ring 2.2s ease-out infinite;
+}
+@keyframes prompt-ring {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.16, 1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prompt-pulse::after { animation: none; opacity: 0; }
+}
