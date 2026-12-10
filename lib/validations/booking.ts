@@ -26,7 +26,7 @@ export const bookingSchema = z
     message: z.string().optional(),
     termsAccepted: z
       .boolean()
-      .refine((v) => v === true, { message: "Please tick the box to agree to the Terms" }),
+      .refine((v) => v === true, { message: "Please tick the box to agree to the terms and conditions" }),
   })
   .superRefine((val, ctx) => {
     if (!val.phoneIsWhatsApp && val.whatsappNumber?.trim()) {
