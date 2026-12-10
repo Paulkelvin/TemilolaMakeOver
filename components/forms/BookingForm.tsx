@@ -158,7 +158,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
       eventDate: data.eventDate,
-      location: data.eventLocation?.trim() || "To be confirmed",
+      location: data.eventLocation.trim(),
       travelZone: FLAT_TRAVEL_ZONE,
       travelFee: FLAT_TRAVEL_FEE,
       faces: String(data.numberOfFaces),
@@ -206,7 +206,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
       eventDate: data.eventDate,
-      location: data.eventLocation?.trim() || "To be confirmed",
+      location: data.eventLocation.trim(),
       travelZone: FLAT_TRAVEL_ZONE,
       travelFee: FLAT_TRAVEL_FEE,
       faces: String(data.numberOfFaces),
@@ -533,6 +533,26 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       {/* Step 2: Event details & message */}
       <div className={cn("space-y-5", step !== 2 && "hidden")}>
         <FormField
+          label="Event Area"
+          htmlFor="eventLocation"
+          error={errors.eventLocation?.message}
+          required
+        >
+          <input
+            id="eventLocation"
+            type="text"
+            autoComplete="off"
+            placeholder="e.g. Lekki Phase 1, Ikeja GRA, Yaba"
+            {...register("eventLocation")}
+            className={cn(inputStyles, errors.eventLocation && "border-red-400")}
+            aria-invalid={!!errors.eventLocation}
+          />
+          <p className="mt-1.5 text-xs text-text-muted">
+            Just the area for now. We&apos;ll confirm the exact address with you on WhatsApp.
+          </p>
+        </FormField>
+
+        <FormField
           label="Number of Faces"
           htmlFor="numberOfFaces"
           error={errors.numberOfFaces?.message}
@@ -595,7 +615,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
             rows={4}
             {...register("message")}
             className={cn(inputStyles, "resize-none")}
-            placeholder="Your event address or area, plus your vision, reference links or inspiration..."
+            placeholder="Share your vision, reference links, or inspiration..."
           />
         </FormField>
 
