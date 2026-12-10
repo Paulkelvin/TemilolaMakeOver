@@ -100,7 +100,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
       travelZone: "",
       eventLocation: "",
       termsAccepted: false,
-      email: "",
       phoneIsWhatsApp: true,
       whatsappNumber: "",
     },
@@ -144,7 +143,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
 
   const depositAmount = estimatedTotal ? Math.round(estimatedTotal * 0.5) : null;
 
-  const step1Fields = ["name", "phone", "email", "whatsappNumber", "service", "eventDate"] as const;
+  const step1Fields = ["name", "phone", "whatsappNumber", "service", "eventDate"] as const;
 
   async function goToStep2() {
     const valid = await trigger(step1Fields as unknown as (keyof BookingFormValues)[]);
@@ -177,7 +176,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     const payload = {
       name: data.name,
       phone: toE164(data.phone),
-      email: data.email.trim(),
       phoneIsWhatsApp: data.phoneIsWhatsApp,
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
@@ -228,7 +226,6 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
     const payload = {
       name: data.name,
       phone: toE164(data.phone),
-      email: data.email.trim(),
       phoneIsWhatsApp: data.phoneIsWhatsApp,
       whatsappNumber: !data.phoneIsWhatsApp && data.whatsappNumber?.trim() ? toE164(data.whatsappNumber) : undefined,
       service: data.service,
@@ -438,44 +435,29 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
           </FormField>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <FormField label="Email" htmlFor="email" error={errors.email?.message} required>
+        <div className="space-y-3 -mt-1">
+          <label htmlFor="phoneIsWhatsApp" className="flex items-start gap-2.5 text-sm text-text-primary cursor-pointer">
             <input
-              id="email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              {...register("email")}
-              className={cn(inputStyles, errors.email && "border-red-400")}
-              placeholder="you@example.com"
-              aria-invalid={!!errors.email}
+              id="phoneIsWhatsApp"
+              type="checkbox"
+              {...register("phoneIsWhatsApp")}
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-[var(--accent-rose)]"
             />
-            <p className="mt-1.5 text-xs text-text-muted">For your booking confirmation and receipt.</p>
-          </FormField>
-          <div className="space-y-3 sm:pt-7">
-            <label htmlFor="phoneIsWhatsApp" className="flex items-start gap-2.5 text-sm text-text-primary cursor-pointer">
+            <span>This phone number is on WhatsApp</span>
+          </label>
+          {!watchedPhoneIsWhatsApp && (
+            <FormField label="WhatsApp number (optional)" htmlFor="whatsappNumber" error={errors.whatsappNumber?.message}>
               <input
-                id="phoneIsWhatsApp"
-                type="checkbox"
-                {...register("phoneIsWhatsApp")}
-                className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-[var(--accent-rose)]"
+                id="whatsappNumber"
+                type="tel"
+                inputMode="tel"
+                {...register("whatsappNumber")}
+                className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
+                placeholder="+234 8012345678"
+                aria-invalid={!!errors.whatsappNumber}
               />
-              <span>This phone number is on WhatsApp</span>
-            </label>
-            {!watchedPhoneIsWhatsApp && (
-              <FormField label="WhatsApp number (optional)" htmlFor="whatsappNumber" error={errors.whatsappNumber?.message}>
-                <input
-                  id="whatsappNumber"
-                  type="tel"
-                  inputMode="tel"
-                  {...register("whatsappNumber")}
-                  className={cn(inputStyles, errors.whatsappNumber && "border-red-400")}
-                  placeholder="+234 8012345678"
-                  aria-invalid={!!errors.whatsappNumber}
-                />
-              </FormField>
-            )}
-          </div>
+            </FormField>
+          )}
         </div>
 
         <FormField label="Pick Your Date" htmlFor="eventDate" error={errors.eventDate?.message} required>

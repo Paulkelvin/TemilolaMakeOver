@@ -461,3 +461,39 @@ textarea {
 @media (prefers-reduced-motion: reduce) {
   .prompt-pulse::after { animation: none; opacity: 0; }
 }
+
+/* "This date is free" confirmation: springs in, the tick pops, and a green ring
+   bursts out once. Re-plays for every new date (the element is keyed by date).
+   Transform and opacity only. */
+.date-free {
+  animation: date-free-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.date-free::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  opacity: 0;
+  pointer-events: none;
+  animation: date-free-ring 0.9s ease-out 0.15s 1 both;
+}
+.date-free-icon {
+  animation: date-free-tick 0.5s cubic-bezier(0.34, 1.8, 0.64, 1) 0.25s both;
+}
+@keyframes date-free-in {
+  0% { opacity: 0; transform: translateY(10px) scale(0.82); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes date-free-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.25, 1.9); opacity: 0; }
+}
+@keyframes date-free-tick {
+  0% { transform: scale(0) rotate(-40deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .date-free, .date-free-icon { animation: none; }
+  .date-free::after { animation: none; opacity: 0; }
+}

@@ -60,7 +60,7 @@ export async function sendBookingNotification(data: BookingEmailData) {
       <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666; width: 140px;">Name</td><td style="padding: 8px 0; border-bottom: 1px solid #eee; font-weight: 600;">${esc(data.name)}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Phone</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.phone)}</td></tr>
-        <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${data.email ? esc(data.email) : "—"}</td></tr>
+        <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Email</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${data.email ? esc(data.email) : "Not given yet (asked when they pay)"}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">WhatsApp</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${data.whatsappNumber ? esc(data.whatsappNumber) + " (different number)" : data.phoneIsWhatsApp === false ? "Not on WhatsApp" : "Same as phone"}</td></tr>
         <tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Service</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.service)}</td></tr>
         ${data.eventType ? `<tr><td style="padding: 8px 0; border-bottom: 1px solid #eee; color: #666;">Event Type</td><td style="padding: 8px 0; border-bottom: 1px solid #eee;">${esc(data.eventType)}</td></tr>` : ""}

@@ -10,7 +10,7 @@ import { verifyTurnstile } from "@/lib/turnstile";
 interface BookingPayload {
   name: string;
   phone: string;
-  email: string;
+  email?: string;
   phoneIsWhatsApp?: boolean;
   whatsappNumber?: string;
   service: string;
@@ -48,9 +48,11 @@ function validate(body: unknown): body is BookingPayload {
     b.location.length <= 200 &&
     b.service.length <= 100 &&
     b.eventDate.length <= 40 &&
-    typeof b.email === "string" &&
-    b.email.trim().length <= 254 &&
-    /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()) &&
+    (b.email === undefined ||
+      b.email === "" ||
+      (typeof b.email === "string" &&
+        b.email.trim().length <= 254 &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email.trim()))) &&
     (b.phoneIsWhatsApp === undefined || typeof b.phoneIsWhatsApp === "boolean") &&
     (b.whatsappNumber === undefined || b.whatsappNumber === "" || typeof b.whatsappNumber === "string") &&
     (b.message === undefined ||
@@ -128,7 +130,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: phone.error }, { status: 400 });
     }
     body.phone = phone.e164;
-    body.email = body.email.trim().toLowerCase();
+    body.email = body.email?.trim().toLowerCase() || undefined;
     body.phoneIsWhatsApp = body.phoneIsWhatsApp !== false;
     if (body.phoneIsWhatsApp || !body.whatsappNumber?.trim()) {
       body.whatsappNumber = undefined;
@@ -165,7 +167,7 @@ export async function POST(request: Request) {
           .set({
             clientName: body.name,
             phone: body.phone,
-            email: body.email,
+            ...(body.email ? { email: body.email } : {}),
             phoneIsWhatsApp: body.phoneIsWhatsApp,
             whatsappNumber: body.whatsappNumber ?? "",
             eventTime: body.preferredTime ?? "",
@@ -221,7 +223,7 @@ export async function POST(request: Request) {
         _type: "booking",
         clientName: body.name,
         phone: body.phone,
-        email: body.email,
+        email: body.email ?? "",
         phoneIsWhatsApp: body.phoneIsWhatsApp,
         whatsappNumber: body.whatsappNumber ?? "",
         service: body.service,

@@ -80,13 +80,21 @@ export function PayDepositButton({
   return (
     <div className={cn("space-y-2", className)}>
       {needsEmail && (
-        <input
-          type="email"
-          placeholder="Your email (for the receipt)"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="w-full rounded-full border border-border bg-white px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-rose focus:ring-1 focus:ring-accent-rose/30 transition-colors"
-        />
+        <div className="text-left">
+          <label htmlFor="pay-email" className="mb-1.5 block text-xs font-medium text-text-primary">
+            Your email <span className="font-normal text-text-muted">(your receipt is sent here)</span>
+          </label>
+          <input
+            id="pay-email"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@example.com"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            className="w-full rounded-full border border-border bg-white px-4 py-2.5 text-sm text-text-primary placeholder:text-text-muted/60 focus:border-accent-rose focus:ring-1 focus:ring-accent-rose/30 transition-colors"
+          />
+        </div>
       )}
       <button
         type="button"
