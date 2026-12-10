@@ -17,7 +17,7 @@ import { FormField, inputStyles } from "./FormField";
 import { PayDepositButton } from "@/components/ui/PayDepositButton";
 import { AvailabilityCalendar } from "@/components/ui/AvailabilityCalendar";
 import { CalendarDays, CircleCheck, MapPin } from "lucide-react";
-import { formatPhoneInput, normalizePhone, toE164 } from "@/lib/validations/phone";
+import { formatPhoneInput, normalizePhone, phoneProgress, toE164 } from "@/lib/validations/phone";
 import { TurnstileWidget, readTurnstileToken } from "./TurnstileWidget";
 import { FestiveConfetti, FestiveGreeting } from "@/components/ui/Festive";
 
@@ -438,10 +438,14 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               );
             })()}
             {watchedPhone && !errors.phone && (() => {
-              const r = normalizePhone(watchedPhone);
-              return r.ok ? (
-                <p className="mt-1.5 text-xs font-medium text-accent-emerald" aria-live="polite">✓ {r.display}</p>
-              ) : null;
+              const r = phoneProgress(watchedPhone);
+              if (r.state === "valid")
+                return <p className="mt-1.5 text-xs font-medium text-accent-emerald" aria-live="polite">✓ {r.display}</p>;
+              if (r.state === "incomplete")
+                return <p className="mt-1.5 text-xs font-medium text-amber-700" aria-live="polite">{r.message}</p>;
+              if (r.state === "invalid")
+                return <p className="mt-1.5 text-xs font-medium text-red-700" aria-live="polite">{r.message}</p>;
+              return null;
             })()}
           </FormField>
         </div>

@@ -66,6 +66,9 @@ export function formatPhoneInput(raw: string): string {
   let v = raw.replace(/[^\d+]/g, "");
   v = v.replace(/(?!^)\+/g, ""); // a + only counts at the start
   if (v.startsWith("00")) v = "+" + v.slice(2);
+  // Typed the country code without the +? A Nigerian national number never
+  // starts with 2 (mobiles start 0/7/8/9), so a leading 234 is the country code.
+  if (/^234\d*/.test(v) && v.length >= 3) v = "+" + v;
   v = v.replace(/^\+?234\s*0+/, "+234");
   if (!v) return "";
 
@@ -80,4 +83,38 @@ export function formatPhoneInput(raw: string): string {
     v = v.slice(0, -1);
   }
   return v;
+}
+
+export type PhoneProgress =
+  | { state: "empty" }
+  | { state: "valid"; display: string }
+  | { state: "incomplete"; message: string }
+  | { state: "invalid"; message: string };
+
+/** Live feedback while typing: how far along the number is. */
+export function phoneProgress(raw: string): PhoneProgress {
+  const text = (raw ?? "").trim();
+  if (!text) return { state: "empty" };
+  const r = normalizePhone(text);
+  if (r.ok) return { state: "valid", display: r.display };
+
+  let v = text.replace(/[^\d+]/g, "");
+  if (v.startsWith("00")) v = "+" + v.slice(2);
+  if (/^234\d*/.test(v)) v = "+" + v;
+  const isNg = !v.startsWith("+") || /^\+234/.test(v);
+  if (isNg) {
+    const national = v.replace(/^\+?234/, "").replace(/^0+/, "");
+    const total = 10;
+    if (national.length < total) {
+      const left = total - national.length;
+      return {
+        state: "incomplete",
+        message: `Keep going: ${left} more digit${left === 1 ? "" : "s"} needed`,
+      };
+    }
+    return { state: "invalid", message: r.error };
+  }
+  const digits = v.replace(/\D/g, "");
+  if (digits.length < 8) return { state: "incomplete", message: "Keep going, the number looks incomplete" };
+  return { state: "invalid", message: r.error };
 }
