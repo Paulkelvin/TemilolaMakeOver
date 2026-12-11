@@ -72,7 +72,7 @@ export default async function PricingPage() {
           <Reveal className="mt-12 rounded-2xl border border-border bg-card p-6 md:p-8 text-center">
             <p className="text-sm text-text-muted">{siteConfig.pricingDisclaimer}</p>
             <p className="mt-3 text-xs text-text-muted">
-              Secure online payment · Pay the 50% deposit or the full amount · Confirmation sent to your email
+              Pay securely online by card, bank transfer, USSD or OPay · 50% deposit or full amount · Confirmation sent to your email
             </p>
           </Reveal>
         </Container>

@@ -145,6 +145,7 @@ export function ServiceJsonLd({
         priceCurrency: "NGN",
         price: priceFrom,
         availability: "https://schema.org/InStock",
+        acceptedPaymentMethod: ["https://schema.org/CreditCard", "https://schema.org/ByBankTransferInAdvance"],
         seller: { "@type": "LocalBusiness", name: siteConfig.brand, url: siteConfig.url },
         priceSpecification: {
           "@type": "PriceSpecification",
@@ -256,6 +257,7 @@ export function PricingJsonLd({
           priceCurrency: "NGN",
           price: s.priceFrom,
           availability: "https://schema.org/InStock",
+          acceptedPaymentMethod: ["https://schema.org/CreditCard", "https://schema.org/ByBankTransferInAdvance"],
           priceSpecification: {
             "@type": "PriceSpecification",
             priceCurrency: "NGN",
