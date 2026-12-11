@@ -135,7 +135,7 @@ export function PayDepositButton({
         </button>
       ) : null}
       <p className="text-center text-xs text-text-muted">
-        Secure online payment by Paystack · Confirmation sent to your email
+        Secure checkout by Paystack: card, bank transfer, USSD or OPay · Confirmation sent to your email
       </p>
       {status === "error" && errorMsg && (
         <p className="text-xs text-red-500 text-center">

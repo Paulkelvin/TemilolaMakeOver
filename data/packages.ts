@@ -15,7 +15,7 @@ export const pricingTableData: PricingTableRow[] = [
   { service: "Bridesmaids (per face)", priceFrom: 30000, duration: "1–1.5 hours", included: "Coordinated looks, skin prep, group timeline planning", homeService: true },
 ];
 
-export const pricingStartingFrom = 30000;
+export const pricingStartingFrom = 35000;
 
 export const pricingFactors = [
   "Number of faces and group size",
