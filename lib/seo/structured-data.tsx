@@ -141,8 +141,11 @@ export function ServiceJsonLd({
     ...(priceFrom && {
       offers: {
         "@type": "Offer",
+        url: `${siteConfig.url}/services/${slug}`,
         priceCurrency: "NGN",
         price: priceFrom,
+        availability: "https://schema.org/InStock",
+        seller: { "@type": "LocalBusiness", name: siteConfig.brand, url: siteConfig.url },
         priceSpecification: {
           "@type": "PriceSpecification",
           priceCurrency: "NGN",
@@ -218,6 +221,51 @@ export function TrainingCoursesJsonLd({
     })),
   };
 
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
+/** Price list for /pricing: one Service + Offer per package, from the live service data. */
+export function PricingJsonLd({
+  services,
+}: {
+  services: { name: string; slug: string; priceFrom?: number }[];
+}) {
+  const priced = services.filter((s) => s.priceFrom);
+  if (priced.length === 0) return null;
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${siteConfig.brand} makeup packages and prices`,
+    itemListElement: priced.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Service",
+        name: s.name,
+        url: `${siteConfig.url}/services/${s.slug}`,
+        provider: { "@type": "LocalBusiness", name: siteConfig.brand, url: siteConfig.url },
+        areaServed: { "@type": "City", name: "Lagos" },
+        offers: {
+          "@type": "Offer",
+          url: `${siteConfig.url}/services/${s.slug}`,
+          priceCurrency: "NGN",
+          price: s.priceFrom,
+          availability: "https://schema.org/InStock",
+          priceSpecification: {
+            "@type": "PriceSpecification",
+            priceCurrency: "NGN",
+            price: s.priceFrom,
+            description: "Starting from",
+          },
+        },
+      },
+    })),
+  };
   return (
     <script
       type="application/ld+json"

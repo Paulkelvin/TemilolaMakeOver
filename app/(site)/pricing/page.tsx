@@ -15,12 +15,23 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import Link from "next/link";
+import { PricingJsonLd, FAQPageJsonLd } from "@/lib/seo/structured-data";
+import { formatPrice } from "@/lib/utils";
+import { FLAT_TRAVEL_FEE } from "@/data/travel-fee";
 
-export const metadata = createPageMetadata({
-  title: seoCopy.pricing.title,
-  description: seoCopy.pricing.description,
-  path: "/pricing",
-});
+export async function generateMetadata() {
+  // Built from the live prices so the description can never go out of date.
+  const services = await getServices();
+  const prices = services.map((s) => s.priceFrom).filter((n): n is number => typeof n === "number" && n > 0);
+  const from = prices.length ? Math.min(...prices) : null;
+  return createPageMetadata({
+    title: seoCopy.pricing.title,
+    description: from
+      ? `Makeup artist prices in Lagos from ${formatPrice(from)}. See bridal, soft glam and event packages, a flat ${formatPrice(FLAT_TRAVEL_FEE)} transport fee, and pay securely online to book your date.`
+      : seoCopy.pricing.description,
+    path: "/pricing",
+  });
+}
 
 export default async function PricingPage() {
   const { getPageCopy } = await import("@/sanity/fetch");
@@ -34,6 +45,8 @@ export default async function PricingPage() {
 
   return (
     <>
+      <PricingJsonLd services={services} />
+      {faqItems.length > 0 && <FAQPageJsonLd items={faqItems} />}
       <PageHero
         label={copy.hero.label}
         title={pageCopy.heroTitle ?? copy.hero.title}
@@ -44,7 +57,7 @@ export default async function PricingPage() {
         <Container>
           <SectionHeading
             label={copy.hero.label}
-            title="Pricing Packages"
+            title="Makeup Packages & Prices"
             subtitle="Transparent starting prices for every service — your final quote depends on your event details."
             compact
           />
@@ -58,6 +71,9 @@ export default async function PricingPage() {
 
           <Reveal className="mt-12 rounded-2xl border border-border bg-card p-6 md:p-8 text-center">
             <p className="text-sm text-text-muted">{siteConfig.pricingDisclaimer}</p>
+            <p className="mt-3 text-xs text-text-muted">
+              Secure online payment · Pay the 50% deposit or the full amount · Confirmation sent to your email
+            </p>
           </Reveal>
         </Container>
       </SectionWrapper>

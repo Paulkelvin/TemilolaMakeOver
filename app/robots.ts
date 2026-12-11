@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/studio", "/payment/verify", "/command-center", "/cc-login"],
+      disallow: ["/studio", "/command-center", "/cc-login"],
     },
     sitemap: `${siteConfig.url}/sitemap.xml`,
   };

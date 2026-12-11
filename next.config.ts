@@ -82,6 +82,11 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        // Private payment-result pages: never index, and let crawlers read this header.
+        source: "/payment/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         source: "/((?!studio).*)",
         headers: [{ key: "Content-Security-Policy", value: csp }],
       },
