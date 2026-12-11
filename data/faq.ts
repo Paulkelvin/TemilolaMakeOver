@@ -152,4 +152,39 @@ export const pricingFaqItems: FAQItem[] = [
       "Group bookings are priced per face starting from ₦30,000 each, which is already our most competitive rate. For larger bridal parties (5+ faces), message me with the details and I'll work out the best package for your group.",
     category: ["pricing"],
   },
+  {
+    id: "p6",
+    question: "How do I pay my deposit online?",
+    answer:
+      "After you send your booking request, the confirmation screen shows two payment buttons: pay the 50% deposit, or pay the full amount. Payment is handled securely online through Paystack, and you'll get a confirmation email once it's received.",
+    category: ["pricing"],
+  },
+  {
+    id: "p7",
+    question: "Can I pay in full instead of the 50% deposit?",
+    answer:
+      "Yes. When you book you can choose either the 50% deposit or the full amount. Both secure your date. If you pay the deposit, the balance is due on or before your appointment.",
+    category: ["pricing"],
+  },
+  {
+    id: "p8",
+    question: "Is the makeup deposit refundable?",
+    answer:
+      "We only give refunds if you cancel 5 days or more before your appointment, or if I cancel or cannot do your makeup. If you cancel, 20% of what you paid is kept as an admin charge, plus any payment fees we cannot get back, and the rest is returned. If I cancel, you get all your money back. The full details are in our Terms.",
+    category: ["pricing"],
+  },
+  {
+    id: "p9",
+    question: "What does the ₦30,000 transport fee cover?",
+    answer:
+      "It is a flat fee added to every booking. It covers my travel to you and setting up on location with my full professional kit, so there are no surprise extras for your area.",
+    category: ["pricing"],
+  },
+  {
+    id: "p10",
+    question: "Will I get a receipt or confirmation after I pay?",
+    answer:
+      "Yes. After a successful payment you receive a confirmation email from us, and Paystack also emails you a payment receipt. Keep your payment reference in case you ever need to contact us about your booking.",
+    category: ["pricing"],
+  },
 ];

@@ -21,12 +21,12 @@ export const seoCopy = {
     description: `Browse soft glam, event, bridal, traditional, and photoshoot makeup by Temilola at Gleam by Temi — professional makeup artist in ${location}.`,
   },
   pricing: {
-    title: `Makeup Packages & Pricing`,
-    description: `Makeup services in ${location} start from ₦30,000. Compare bridal, soft glam, event, and group pricing, plus home service rates. Request your custom quote.`,
+    title: `Makeup Artist Prices in ${location} | Bridal & Soft Glam`,
+    description: `Makeup artist prices in ${location}. See bridal, soft glam and event packages, a flat ₦30,000 transport fee, and pay securely online to book your date.`,
   },
   book: {
-    title: `Book Your Makeup Session`,
-    description: `Check availability and book event or bridal makeup in ${location}. WhatsApp or booking form — fast, simple, professional.`,
+    title: `Book a Makeup Artist Online in ${location}`,
+    description: `Check availability and book your makeup artist in ${location} online. Pay a 50% deposit or the full amount securely, and get instant booking confirmation.`,
   },
   about: {
     title: `About Temilola — Gleam by Temi`,
@@ -167,7 +167,7 @@ export const pricingPageCopy = {
     label: "Pricing",
     title: "Packages That Help You Plan Ahead",
     subtitle:
-      "Services start from ₦30,000. Your custom quote reflects your location, event date, and party size.",
+      "Services start from ₦30,000, plus a flat ₦30,000 transport fee. Your quote reflects your event date and party size.",
   },
   explanation: {
     title: "How Pricing Works",
