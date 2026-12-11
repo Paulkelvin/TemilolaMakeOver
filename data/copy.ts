@@ -167,11 +167,11 @@ export const pricingPageCopy = {
     label: "Pricing",
     title: "Packages That Help You Plan Ahead",
     subtitle:
-      "Services start from ₦35,000, plus a flat ₦30,000 transport fee. Your quote reflects your event date and party size.",
+      "Single looks start from ₦35,000 and group bookings from ₦30,000 per face, plus a flat ₦30,000 transport fee. Your quote reflects your event date and party size.",
   },
   explanation: {
     title: "How Pricing Works",
-    body: "I believe in clarity upfront — services start from ₦35,000. From there, your final quote is shaped by your event date, how many faces we're glamming, and a flat ₦30,000 transport fee.",
+    body: "I believe in clarity upfront — single looks start from ₦35,000 and group bookings from ₦30,000 per face. From there, your final quote is shaped by your event date, how many faces we're glamming, and a flat ₦30,000 transport fee.",
   },
   deposit: {
     title: "Securing Your Date",

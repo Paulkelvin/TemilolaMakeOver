@@ -16,6 +16,8 @@ export const pricingTableData: PricingTableRow[] = [
 ];
 
 export const pricingStartingFrom = 35000;
+/** Group / bridesmaids booking price per face. */
+export const GROUP_PRICE_PER_FACE = 30000;
 
 export const pricingFactors = [
   "Number of faces and group size",

@@ -18,6 +18,7 @@ import Link from "next/link";
 import { PricingJsonLd, FAQPageJsonLd } from "@/lib/seo/structured-data";
 import { formatPrice } from "@/lib/utils";
 import { FLAT_TRAVEL_FEE } from "@/data/travel-fee";
+import { GROUP_PRICE_PER_FACE } from "@/data/packages";
 
 export async function generateMetadata() {
   // Built from the live prices so the description can never go out of date.
@@ -27,7 +28,7 @@ export async function generateMetadata() {
   return createPageMetadata({
     title: seoCopy.pricing.title,
     description: from
-      ? `Makeup artist prices in Lagos from ${formatPrice(from)}. See bridal, soft glam and event packages, a flat ${formatPrice(FLAT_TRAVEL_FEE)} transport fee, and pay securely online to book your date.`
+      ? `Makeup artist prices in Lagos: single looks from ${formatPrice(from)}, group bookings from ${formatPrice(GROUP_PRICE_PER_FACE)} per face, plus a flat ${formatPrice(FLAT_TRAVEL_FEE)} transport fee. Pay securely online to book your date.`
       : seoCopy.pricing.description,
     path: "/pricing",
   });
