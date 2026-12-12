@@ -1,3 +1,4 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import { client } from "@/sanity/client";
 
@@ -32,6 +33,8 @@ function editUrl(type: string, id: string) {
 }
 
 export async function GET(request: Request) {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   const { searchParams } = new URL(request.url);
   const q = searchParams.get("q")?.trim() ?? "";
   if (q.length < 2) {

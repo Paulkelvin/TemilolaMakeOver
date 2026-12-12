@@ -1,3 +1,4 @@
+import { safeEqual } from "@/lib/security/safe-compare";
 import { NextResponse } from "next/server";
 import { isSearchConsoleConfigured, getSummary as gscSummary } from "@/lib/intelligence/sources/search-console";
 import { isAnalyticsConfigured, getTrafficSummary } from "@/lib/intelligence/sources/analytics";
@@ -365,8 +366,8 @@ function isAuthorizedCronCall(request: Request): boolean {
   // so CRON_SECRET should always be set in production. Vercel sends it
   // automatically as `Authorization: Bearer <CRON_SECRET>` for scheduled
   // invocations when the env var exists.
-  if (!secret) return true;
-  return request.headers.get("authorization") === `Bearer ${secret}`;
+  if (!secret) return process.env.NODE_ENV !== "production";
+  return safeEqual(request.headers.get("authorization"), `Bearer ${secret}`);
 }
 
 // Vercel Cron Jobs invoke the scheduled path with a GET request, not POST

@@ -1,3 +1,4 @@
+import { safeEqual } from "@/lib/security/safe-compare";
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { sendPaymentConfirmation } from "@/lib/email";
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
     const signature = request.headers.get("x-paystack-signature");
 
     const hash = crypto.createHmac("sha512", secret).update(body).digest("hex");
-    if (hash !== signature) {
+    if (!safeEqual(hash, signature)) {
       return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
 

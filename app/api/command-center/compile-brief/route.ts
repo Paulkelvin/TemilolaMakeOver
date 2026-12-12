@@ -1,3 +1,4 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { computeArticleBrief, persistArticleBrief } from "@/lib/intelligence/editorial-brief";
@@ -5,6 +6,8 @@ import { computeArticleBrief, persistArticleBrief } from "@/lib/intelligence/edi
 // Session-gated by proxy.ts's normal /api/command-center middleware check —
 // no separate secret needed, same pattern as /api/command-center/run-now.
 export async function POST(req: NextRequest) {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   try {
     const { topicKey } = await req.json();
     if (!topicKey || typeof topicKey !== "string") {

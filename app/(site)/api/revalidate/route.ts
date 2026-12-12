@@ -1,3 +1,4 @@
+import { safeEqual } from "@/lib/security/safe-compare";
 import { revalidatePath } from "next/cache";
 import { type NextRequest, NextResponse } from "next/server";
 import { client } from "@/sanity/client";
@@ -53,7 +54,7 @@ const NARROW_REVALIDATE_PATHS: Record<string, string[]> = {
 export async function POST(req: NextRequest) {
   const secret = req.nextUrl.searchParams.get("secret");
 
-  if (secret !== process.env.SANITY_REVALIDATE_SECRET) {
+  if (!process.env.SANITY_REVALIDATE_SECRET || !safeEqual(secret, process.env.SANITY_REVALIDATE_SECRET)) {
     return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
   }
 

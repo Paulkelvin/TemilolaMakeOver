@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE, verifySessionToken } from "@/lib/command-center/session";
+import { safeEqual } from "@/lib/security/safe-compare";
 
 type AuthResult = { denied: NextResponse } | { role: "owner" | "staff" } | null;
 
@@ -12,7 +13,13 @@ type AuthResult = { denied: NextResponse } | { role: "owner" | "staff" } | null;
 function checkCommandCenterAuth(request: NextRequest): AuthResult {
   const ownerPw = process.env.COMMAND_CENTER_PASSWORD;
   const staffPw = process.env.COMMAND_CENTER_STAFF_PASSWORD;
-  if (!ownerPw && !staffPw) return { role: "owner" };
+  if (!ownerPw && !staffPw) {
+    // No password configured: open only on a developer machine, never in production.
+    if (process.env.NODE_ENV === "production") {
+      return { denied: new NextResponse("Command Center is not configured", { status: 503 }) };
+    }
+    return { role: "owner" };
+  }
 
   const role = verifySessionToken(request.cookies.get(SESSION_COOKIE)?.value);
   if (!role) {
@@ -42,7 +49,7 @@ function requireBasicAuth(
 
   const [, encoded] = authHeader.split(" ");
   const [, suppliedPassword] = atob(encoded ?? "").split(":");
-  if (suppliedPassword !== password) {
+  if (!safeEqual(suppliedPassword, password)) {
     return new NextResponse("Invalid credentials", {
       status: 401,
       headers: { "WWW-Authenticate": `Basic realm="${realm}"` },
@@ -79,7 +86,13 @@ export function proxy(request: NextRequest) {
   }
 
   if (pathname.startsWith("/command-center") || pathname.startsWith("/api/command-center")) {
-    if (pathname === "/api/command-center/snapshot" || pathname === "/api/command-center/weekly-review") return NextResponse.next();
+    if (pathname === "/api/command-center/snapshot" || pathname === "/api/command-center/weekly-review") {
+      // Cron endpoints authenticate with CRON_SECRET inside the route. Never let a
+      // caller-supplied role header through.
+      const cronHeaders = new Headers(request.headers);
+      cronHeaders.delete("x-cc-role");
+      return NextResponse.next({ request: { headers: cronHeaders } });
+    }
 
     const result = checkCommandCenterAuth(request);
     if (result && "denied" in result) return result.denied;
