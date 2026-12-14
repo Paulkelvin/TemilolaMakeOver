@@ -170,7 +170,18 @@ export const BLOG_POST_BY_SLUG_QUERY = `*[_type == "blogPost" && slug.current ==
   title,
   "slug": slug.current,
   excerpt,
-  body,
+  body[]{
+    ...,
+    _type == "image" => {
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height
+    },
+    _type == "videoFile" => {
+      "url": file.asset->url,
+      "posterUrl": poster.asset->url
+    }
+  },
   category,
   coverImage,
   author,

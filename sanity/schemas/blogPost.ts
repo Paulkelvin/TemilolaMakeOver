@@ -29,6 +29,65 @@ export const blogPostSchema = defineType({
           ],
         }),
         defineArrayMember({
+          type: "image",
+          name: "image",
+          title: "Photo",
+          options: { hotspot: true },
+          fields: [
+            defineField({ name: "alt", title: "Describe the photo", type: "string", validation: (r) => r.required() }),
+            defineField({ name: "caption", title: "Caption (optional)", type: "string" }),
+          ],
+        }),
+        defineArrayMember({
+          type: "object",
+          name: "videoFile",
+          title: "Uploaded Video",
+          fields: [
+            defineField({ name: "file", title: "Video file (MP4)", type: "file", options: { accept: "video/mp4" }, validation: (r) => r.required() }),
+            defineField({ name: "poster", title: "Cover frame", type: "image" }),
+            defineField({ name: "caption", title: "Caption (optional)", type: "string" }),
+          ],
+          preview: {
+            select: { title: "caption", media: "poster" },
+            prepare({ title, media }) {
+              return { title: title || "Uploaded video", media };
+            },
+          },
+        }),
+        defineArrayMember({
+          type: "object",
+          name: "dataTable",
+          title: "Table",
+          fields: [
+            defineField({
+              name: "rows",
+              title: "Rows (the first row is the heading)",
+              type: "array",
+              of: [
+                defineArrayMember({
+                  type: "object",
+                  name: "tableRow",
+                  title: "Row",
+                  fields: [defineField({ name: "cells", title: "Cells", type: "array", of: [{ type: "string" }] })],
+                  preview: {
+                    select: { cells: "cells" },
+                    prepare({ cells }) {
+                      return { title: (cells ?? []).join(" | ") };
+                    },
+                  },
+                }),
+              ],
+            }),
+            defineField({ name: "caption", title: "Caption (optional)", type: "string" }),
+          ],
+          preview: {
+            select: { title: "caption" },
+            prepare({ title }) {
+              return { title: title || "Table" };
+            },
+          },
+        }),
+        defineArrayMember({
           type: "object",
           name: "videoEmbed",
           title: "YouTube Video",

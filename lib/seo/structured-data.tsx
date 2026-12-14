@@ -63,6 +63,37 @@ export function BreadcrumbJsonLd({
   );
 }
 
+export function VideoJsonLd({
+  name,
+  description,
+  contentUrl,
+  thumbnailUrl,
+  uploadDate,
+}: {
+  name: string;
+  description: string;
+  contentUrl: string;
+  thumbnailUrl?: string;
+  uploadDate: string;
+}) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name,
+    description,
+    contentUrl,
+    uploadDate,
+    ...(thumbnailUrl && { thumbnailUrl }),
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 export function BlogPostJsonLd({
   title,
   description,

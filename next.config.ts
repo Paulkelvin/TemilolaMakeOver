@@ -38,6 +38,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline'${devEval} https://www.googletagmanager.com https://connect.facebook.net https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://cdn.sanity.io https://images.unsplash.com https://www.googletagmanager.com https://www.facebook.com",
+  "media-src 'self' https://cdn.sanity.io",
   "font-src 'self' data:",
   "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://connect.facebook.net https://www.facebook.com",
   "frame-src https://challenges.cloudflare.com https://www.youtube.com https://www.tiktok.com https://www.instagram.com",
