@@ -15,7 +15,7 @@ Add these in Reddit Profile Settings → Social Links:
 1. **Book / Check Availability:** `https://www.gleambytemi.com/links`
 2. **Makeup Training (Lagos):** `https://www.gleambytemi.com/training`
 3. **My Kit & Product Picks:** `https://www.gleambytemi.com/TemilolaShyllon`
-4. **Instagram:** `https://www.instagram.com/gleambytemi/`
+4. **Instagram:** `https://www.instagram.com/gleambytemi_/`
 
 ---
 

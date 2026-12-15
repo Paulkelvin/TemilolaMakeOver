@@ -99,7 +99,7 @@ const bioLinks = [
     _id: "bio-link-instagram",
     _type: "bioLink",
     title: "Follow on Instagram",
-    url: "https://www.instagram.com/gleambytemi/",
+    url: "https://www.instagram.com/gleambytemi_/",
     description: "@gleambytemi",
     mediaType: "image",
     layout: "wide",
