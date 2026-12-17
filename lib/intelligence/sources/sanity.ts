@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/security/pii";
 import type { FetchClient } from "../content";
 
 /**
@@ -111,13 +112,14 @@ export interface UpcomingBooking {
 
 export async function getUpcomingBookings(client: FetchClient, limit = 10): Promise<UpcomingBooking[]> {
   const today = new Date().toISOString().slice(0, 10);
-  return client.fetch<UpcomingBooking[]>(
+  const rows = await client.fetch<UpcomingBooking[]>(
     `*[_type == "booking" && defined(eventDate) && eventDate >= $today && status != "cancelled"] | order(eventDate asc)[0...${limit}]{
       "id": _id, "clientName": coalesce(clientName, "Unknown"), "service": coalesce(service, "—"),
       eventDate, "eventLocation": coalesce(eventLocation, "—"), status
     }`,
     { today }
   );
+  return rows.map((r) => ({ ...r, clientName: decryptField(r.clientName) || "Unknown" }));
 }
 
 // ─── Customers ───────────────────────────────────────────────────────────────
@@ -137,7 +139,7 @@ export async function getCustomerSummary(client: FetchClient): Promise<CustomerS
 
   const perCustomer = new Map<string, { count: number; spend: number }>();
   for (const b of bookings) {
-    const identity = b.email?.trim().toLowerCase() || b.phone?.trim();
+    const identity = decryptField(b.email).trim().toLowerCase() || decryptField(b.phone).trim();
     if (!identity) continue;
     const existing = perCustomer.get(identity) ?? { count: 0, spend: 0 };
     existing.count += 1;

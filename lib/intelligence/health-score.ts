@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/security/pii";
 import { client } from "@/sanity/client";
 import { fetchAllTaxonomyNodes, computeCoverage, computeCompleteness, type FetchClient } from "./content";
 import { getLatestSnapshot } from "./sources/snapshots";
@@ -150,7 +151,7 @@ export async function computeCustomerHealth(fetchClient: FetchClient = client): 
   // content to keep in sync.
   const bookingsPerCustomer = new Map<string, number>();
   for (const b of bookings) {
-    const identity = b.email?.trim().toLowerCase() || b.phone?.trim();
+    const identity = decryptField(b.email).trim().toLowerCase() || decryptField(b.phone).trim();
     if (!identity) continue;
     bookingsPerCustomer.set(identity, (bookingsPerCustomer.get(identity) ?? 0) + 1);
   }

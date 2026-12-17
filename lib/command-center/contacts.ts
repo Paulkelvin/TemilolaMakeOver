@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/security/pii";
 import { client } from "@/sanity/client";
 import { normalizePhone } from "@/lib/validations/phone";
 
@@ -46,12 +47,21 @@ const phoneKey = (p?: string) => {
  * they share an email address or a phone number.
  */
 export async function getContacts(): Promise<Contact[]> {
-  const [bookings, subscribers] = await Promise.all([
+  const [rawBookings, rawSubscribers] = await Promise.all([
     client.fetch<RawBooking[]>(
       `*[_type == "booking" && status != "cancelled"] | order(submittedAt asc){ clientName, phone, email, phoneIsWhatsApp, whatsappNumber, service, eventDate, status, amountPaid, submittedAt }`
     ),
     client.fetch<RawSubscriber[]>(`*[_type == "subscriber"] | order(subscribedAt asc){ email, subscribedAt, unsubscribed }`),
   ]);
+  // Personal details are stored encrypted; open them here, on the server only.
+  const bookings = rawBookings.map((b) => ({
+    ...b,
+    clientName: decryptField(b.clientName),
+    phone: decryptField(b.phone),
+    email: decryptField(b.email),
+    whatsappNumber: decryptField(b.whatsappNumber),
+  }));
+  const subscribers = rawSubscribers.map((s) => ({ ...s, email: decryptField(s.email) }));
 
   // Union-find over the identifiers (email or phone) each record carries.
   const parent = new Map<string, string>();

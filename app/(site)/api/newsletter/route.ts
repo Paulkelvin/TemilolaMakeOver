@@ -1,5 +1,5 @@
+import { blindIndex, encryptField } from "@/lib/security/pii";
 import { NextResponse } from "next/server";
-import { createHash } from "crypto";
 import { writeClient } from "@/sanity/write-client";
 import { isRateLimited, getClientIp } from "@/lib/rate-limit";
 import { alertOwner } from "@/lib/alerts";
@@ -39,9 +39,9 @@ export async function POST(request: Request) {
     // twice never creates a duplicate and never overwrites the first signup date.
     try {
       await writeClient.createIfNotExists({
-        _id: `subscriber-${createHash("sha256").update(normalised).digest("hex").slice(0, 32)}`,
+        _id: `subscriber-${blindIndex(normalised)}`,
         _type: "subscriber",
-        email: normalised,
+        email: encryptField(normalised),
         subscribedAt,
         source: "Blog newsletter box",
         unsubscribed: false,

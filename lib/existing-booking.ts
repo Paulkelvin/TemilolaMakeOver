@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/security/pii";
 import { writeClient } from "@/sanity/write-client";
 import { normalizePhone } from "@/lib/validations/phone";
 
@@ -23,9 +24,10 @@ export async function findExistingBooking(
   );
 
   const matches = candidates.filter((c) => {
-    if (!c.phone) return false;
-    const n = normalizePhone(c.phone);
-    return n.ok ? n.e164 === phoneE164 : c.phone.replace(/\s/g, "") === phoneE164;
+    const phone = decryptField(c.phone);
+    if (!phone) return false;
+    const n = normalizePhone(phone);
+    return n.ok ? n.e164 === phoneE164 : phone.replace(/\s/g, "") === phoneE164;
   });
 
   // Prefer a paid booking so we never offer to charge twice, then the newest.

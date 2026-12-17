@@ -1,3 +1,4 @@
+import { encryptField, decryptField } from "@/lib/security/pii";
 import { client } from "@/sanity/client";
 import { writeClient } from "@/sanity/write-client";
 
@@ -36,15 +37,21 @@ export interface Notification {
   _createdAt: string;
 }
 
+// Booking and payment notifications carry client names and emails, and the dataset is
+// publicly readable, so their text is encrypted before it is saved.
+const PII_KINDS = new Set<NotificationKind>(["booking_received", "payment_confirmed"]);
+
 export async function createNotification(input: NotificationInput): Promise<void> {
+  const protect = PII_KINDS.has(input.kind);
+  const seal = (v: string) => (protect ? encryptField(v) : v);
   await writeClient.create({
     _type: "notification",
     kind: input.kind,
     severity: input.severity ?? "info",
-    title: input.title,
-    body: input.body ?? "",
+    title: seal(input.title),
+    body: seal(input.body ?? ""),
     read: false,
-    metadata: input.metadata ? JSON.stringify(input.metadata) : undefined,
+    metadata: input.metadata ? seal(JSON.stringify(input.metadata)) : undefined,
   });
 }
 
@@ -54,10 +61,15 @@ export async function getNotifications(limit = 30, feedFilter?: Set<Notification
       _id, kind, severity, title, body, read, metadata, _createdAt
     }`
   );
-  const all = raw.map((n) => ({
-    ...n,
-    metadata: n.metadata ? JSON.parse(n.metadata) : null,
-  }));
+  const all = raw.map((n) => {
+    const metadata = decryptField(n.metadata);
+    return {
+      ...n,
+      title: decryptField(n.title),
+      body: n.body ? decryptField(n.body) : n.body,
+      metadata: metadata ? JSON.parse(metadata) : null,
+    };
+  });
   if (!feedFilter) return all.slice(0, limit);
   return all.filter((n) => feedFilter.has(n.kind)).slice(0, limit);
 }
