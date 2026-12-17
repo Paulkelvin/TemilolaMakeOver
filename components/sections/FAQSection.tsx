@@ -26,7 +26,7 @@ export async function FAQSection({ limit = 8 }: FAQSectionProps) {
           <div className="mt-8 text-center">
             <Link
               href="/faq"
-              className="text-sm font-medium text-accent-rose hover:underline"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline"
             >
               View all FAQs →
             </Link>

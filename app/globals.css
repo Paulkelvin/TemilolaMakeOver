@@ -8,7 +8,7 @@
   --bg-cream: #fff8f2;
   --bg-blush: #fbe8de;
   --bg-ivory: #faf3ec;
-  --rose: #c9553c; /* coral */
+  --rose: #b04530; /* coral, darkened so white text and coral text both pass WCAG AA (4.5:1) */
   --champagne: #c8a45d;
   --espresso: #241a17;
   --taupe: #6f5a50;
@@ -20,7 +20,7 @@
   --text-primary: var(--espresso);
   --text-muted: var(--taupe);
   --accent-rose: var(--rose);
-  --accent-rose-dark: #a8402b;
+  --accent-rose-dark: #9a3926;
   --accent-gold: var(--champagne);
   --accent-emerald: #2f6b57;
   --luxury-dark: var(--dark-luxury);

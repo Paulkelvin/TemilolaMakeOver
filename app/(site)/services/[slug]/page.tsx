@@ -209,16 +209,16 @@ export default async function ServiceDetailPage({
               Related Beauty Tips
             </h3>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              <Link href="/blog/how-much-does-bridal-makeup-cost-in-lagos" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/how-much-does-bridal-makeup-cost-in-lagos" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 Bridal Makeup Cost Guide
               </Link>
-              <Link href="/blog/what-is-soft-glam-makeup" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/what-is-soft-glam-makeup" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 What Is Soft Glam?
               </Link>
-              <Link href="/blog/how-early-should-you-book-your-bridal-makeup-artist" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/how-early-should-you-book-your-bridal-makeup-artist" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 When to Book Your Artist
               </Link>
-              <Link href="/blog/how-to-choose-a-makeup-artist-in-lagos" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/how-to-choose-a-makeup-artist-in-lagos" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 How to Choose the Right Artist
               </Link>
             </div>

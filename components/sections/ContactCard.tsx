@@ -25,7 +25,7 @@ export function ContactCard() {
           <Phone className="w-4 h-4 text-accent-rose shrink-0 mt-0.5" />
           <a
             href={`tel:${siteConfig.phoneRaw}`}
-            className="text-text-primary hover:text-accent-rose transition-colors"
+            className="inline-flex min-h-11 items-center text-text-primary hover:text-accent-rose transition-colors"
             data-analytics={analyticsEvents.phoneClick}
           >
             {siteConfig.phone}
@@ -35,7 +35,7 @@ export function ContactCard() {
           <Mail className="w-4 h-4 text-accent-rose shrink-0 mt-0.5" />
           <a
             href={`mailto:${siteConfig.email}`}
-            className="text-text-primary hover:text-accent-rose transition-colors"
+            className="inline-flex min-h-11 items-center text-text-primary hover:text-accent-rose transition-colors"
           >
             {siteConfig.email}
           </a>
