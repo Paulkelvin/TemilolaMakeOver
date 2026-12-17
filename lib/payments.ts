@@ -1,3 +1,4 @@
+import { decryptField } from "@/lib/security/pii";
 import { writeClient } from "@/sanity/write-client";
 
 type CustomField = { variable_name: string; value: string };
@@ -51,7 +52,7 @@ export async function recordPayment(p: PaystackPayment): Promise<RecordResult> {
         `*[_type == "booking" && status == "pending" && service == $service && eventDate == $eventDate] | order(submittedAt desc){ _id, clientName }`,
         { service, eventDate }
       );
-      bookingId = candidates.find((c) => c.clientName?.trim().toLowerCase() === name)?._id ?? null;
+      bookingId = candidates.find((c) => decryptField(c.clientName).trim().toLowerCase() === name)?._id ?? null;
     }
   }
 

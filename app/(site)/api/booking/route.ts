@@ -1,3 +1,4 @@
+import { encryptField } from "@/lib/security/pii";
 import { FLAT_TRAVEL_FEE, FLAT_TRAVEL_ZONE } from "@/data/travel-fee";
 import { NextResponse } from "next/server";
 import { sendBookingNotification, sendBookingConfirmation } from "@/lib/email";
@@ -163,17 +164,17 @@ export async function POST(request: Request) {
         await writeClient
           .patch(existing._id)
           .set({
-            clientName: body.name,
-            phone: body.phone,
-            ...(body.email ? { email: body.email } : {}),
+            clientName: encryptField(body.name),
+            phone: encryptField(body.phone),
+            ...(body.email ? { email: encryptField(body.email) } : {}),
             phoneIsWhatsApp: body.phoneIsWhatsApp,
-            whatsappNumber: body.whatsappNumber ?? "",
+            whatsappNumber: encryptField(body.whatsappNumber),
             eventTime: body.preferredTime ?? "",
             eventLocation: body.location?.trim() || "To be confirmed",
             travelZone: FLAT_TRAVEL_ZONE,
             travelFee: FLAT_TRAVEL_FEE,
             numberOfFaces: Number(body.faces) || 1,
-            message: body.message ?? "",
+            message: encryptField(body.message),
           })
           .commit();
         return NextResponse.json({
@@ -220,11 +221,11 @@ export async function POST(request: Request) {
     try {
       const doc = await writeClient.create({
         _type: "booking",
-        clientName: body.name,
-        phone: body.phone,
-        email: body.email ?? "",
+        clientName: encryptField(body.name),
+        phone: encryptField(body.phone),
+        email: encryptField(body.email),
         phoneIsWhatsApp: body.phoneIsWhatsApp,
-        whatsappNumber: body.whatsappNumber ?? "",
+        whatsappNumber: encryptField(body.whatsappNumber),
         service: body.service,
         eventType: body.eventType ?? "",
         eventDate: body.eventDate,
@@ -233,7 +234,7 @@ export async function POST(request: Request) {
         travelZone: FLAT_TRAVEL_ZONE,
         travelFee: FLAT_TRAVEL_FEE,
         numberOfFaces: Number(body.faces) || 1,
-        message: body.message ?? "",
+        message: encryptField(body.message),
         status: "pending",
         submittedAt: new Date().toISOString(),
       });

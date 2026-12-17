@@ -1,3 +1,4 @@
+import { encryptField } from "@/lib/security/pii";
 import { NextResponse } from "next/server";
 import { initializeTransaction, generateReference } from "@/lib/paystack";
 import { siteConfig } from "@/lib/site-config";
@@ -87,7 +88,7 @@ export async function POST(request: Request) {
     // stop the payment.
     await writeClient
       .patch(sanityBookingId)
-      .set({ email: String(email).trim().toLowerCase() })
+      .set({ email: encryptField(String(email).trim().toLowerCase()) })
       .commit()
       .catch((err: unknown) => console.error("[Paystack init] could not save email on booking", err));
 
