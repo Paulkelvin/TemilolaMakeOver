@@ -94,7 +94,7 @@ export function BlogListClient({ posts, postsPerPage = POSTS_PER_PAGE }: BlogLis
               key={cat}
               onClick={() => handleCategoryChange(cat)}
               className={cn(
-                "px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors",
+                "px-4 py-2 min-h-11 rounded-full text-xs font-semibold uppercase tracking-wider transition-colors",
                 activeCategory === cat
                   ? "bg-accent-rose text-white"
                   : "bg-bg-blush text-text-muted hover:bg-border"

@@ -7,6 +7,7 @@ import { AvailabilityCalendar } from "./AvailabilityCalendar";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { Portal } from "./Portal";
+import { useFocusTrap } from "@/lib/hooks/useFocusTrap";
 
 interface AvailabilityModalProps {
   blockedDates: string[];
@@ -22,6 +23,7 @@ export function AvailabilityModal({
   const [selectedDate, setSelectedDate] = useState<string>();
   const [selectedTime, setSelectedTime] = useState("");
   const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
   useEffect(() => {
@@ -42,6 +44,8 @@ export function AvailabilityModal({
     if (open) window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
+
+  useFocusTrap(open, panelRef);
 
   const handleOverlayClick = useCallback(
     (e: React.MouseEvent) => {
@@ -68,7 +72,14 @@ export function AvailabilityModal({
       onClick={handleOverlayClick}
       className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/40 modal-overlay-enter"
     >
-      <div className="relative w-full max-w-md bg-card rounded-t-2xl sm:rounded-2xl border border-border shadow-xl modal-panel-enter flex flex-col max-h-[92dvh] sm:max-h-[88dvh]">
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="availability-title"
+        tabIndex={-1}
+        className="relative w-full max-w-md bg-card rounded-t-2xl sm:rounded-2xl border border-border shadow-xl modal-panel-enter flex flex-col max-h-[92dvh] sm:max-h-[88dvh] outline-none"
+      >
         {/* Fixed header */}
         <div className="shrink-0 px-5 pt-5 pb-3">
           <button
@@ -78,7 +89,7 @@ export function AvailabilityModal({
           >
             <X className="w-5 h-5" />
           </button>
-          <h3 className="font-display text-xl text-text-primary mb-0.5 text-center">
+          <h3 id="availability-title" className="font-display text-xl text-text-primary mb-0.5 text-center">
             Check Availability
           </h3>
           {/* The one instruction people must follow, so it is the loudest thing under the

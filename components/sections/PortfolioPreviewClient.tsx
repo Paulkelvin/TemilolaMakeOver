@@ -7,6 +7,7 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { PortfolioItem } from "@/data/portfolio";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
+import { useFocusTrap } from "@/lib/hooks/useFocusTrap";
 
 interface Props {
   items: PortfolioItem[];
@@ -20,6 +21,8 @@ export function PortfolioPreviewClient({ items, footnote, ctaLabel }: Props) {
   const previewItems = items.slice(0, VISIBLE_COUNT);
   const remainingCount = Math.max(0, items.length - VISIBLE_COUNT);
   const [galleryOpen, setGalleryOpen] = useState(false);
+  const galleryRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(galleryOpen, galleryRef);
   const [activeIndex, setActiveIndex] = useState(0);
   const pointerTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -171,7 +174,12 @@ export function PortfolioPreviewClient({ items, footnote, ctaLabel }: Props) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-[200] flex items-center justify-center"
+            ref={galleryRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Portfolio gallery"
+            tabIndex={-1}
+            className="fixed inset-0 z-[200] flex items-center justify-center outline-none"
             onClick={(e) => closeGallery(e)}
             onTouchEnd={(e) => { e.stopPropagation(); }}
           >

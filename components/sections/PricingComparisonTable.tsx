@@ -90,7 +90,7 @@ export function PricingComparisonTable({ data }: PricingComparisonTableProps) {
             <div className="flex items-center justify-between text-xs text-text-muted">
               <span>{row.duration}</span>
               {row.homeService && (
-                <span className="flex items-center gap-1 text-accent-gold">
+                <span className="flex items-center gap-1 text-accent-emerald">
                   <Check className="w-3.5 h-3.5" /> Home service
                 </span>
               )}

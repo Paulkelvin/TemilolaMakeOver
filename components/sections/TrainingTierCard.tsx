@@ -52,7 +52,7 @@ export function TrainingTierCard({ tier, featured }: TrainingTierCardProps) {
         </p>
 
         <div className="mt-5">
-          <span className="block text-xs font-medium uppercase tracking-wide text-text-muted/70">
+          <span className="block text-xs font-medium uppercase tracking-wide text-text-muted">
             From
           </span>
           <span className="font-display text-4xl md:text-5xl font-semibold leading-tight text-accent-rose">

@@ -189,7 +189,7 @@ export default async function BlogPostPage({
             <div className="mt-12 pt-8 border-t border-border">
               <Link
                 href="/blog"
-                className="text-sm font-medium text-accent-rose hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline"
               >
                 &larr; Back to all articles
               </Link>

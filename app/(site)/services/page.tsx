@@ -60,23 +60,23 @@ export default async function ServicesPage() {
               Read our popular guides to help you decide:
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link href="/blog/soft-glam-vs-bold-glam-choosing-your-event-look" className="text-sm font-medium text-accent-rose hover:underline">
+              <Link href="/blog/soft-glam-vs-bold-glam-choosing-your-event-look" className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline">
                 Soft Glam vs Bold Glam →
               </Link>
               <span className="text-border">·</span>
-              <Link href="/blog/what-is-soft-glam-makeup" className="text-sm font-medium text-accent-rose hover:underline">
+              <Link href="/blog/what-is-soft-glam-makeup" className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline">
                 What Is Soft Glam? →
               </Link>
               <span className="text-border">·</span>
-              <Link href="/blog/preparing-your-skin-before-makeup-application" className="text-sm font-medium text-accent-rose hover:underline">
+              <Link href="/blog/preparing-your-skin-before-makeup-application" className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline">
                 How to Prep Your Skin →
               </Link>
               <span className="text-border">·</span>
-              <Link href="/blog/complete-skin-prep-routine-for-flawless-makeup" className="text-sm font-medium text-accent-rose hover:underline">
+              <Link href="/blog/complete-skin-prep-routine-for-flawless-makeup" className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline">
                 Full Skin Prep Routine →
               </Link>
               <span className="text-border">·</span>
-              <Link href="/blog/owambe-makeup-guide-lagos" className="text-sm font-medium text-accent-rose hover:underline">
+              <Link href="/blog/owambe-makeup-guide-lagos" className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline">
                 Owambe Makeup Guide →
               </Link>
             </div>
