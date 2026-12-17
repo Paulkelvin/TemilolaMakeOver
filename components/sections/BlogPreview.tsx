@@ -78,7 +78,7 @@ export async function BlogPreview() {
         <div className="mt-6 text-center">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 text-sm font-medium text-accent-rose hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent-rose hover:underline"
           >
             View all articles →
           </Link>

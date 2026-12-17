@@ -79,13 +79,13 @@ export default async function BookPage({
               Helpful reads while you wait
             </h3>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-2">
-              <Link href="/blog/how-much-does-bridal-makeup-cost-in-lagos" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/how-much-does-bridal-makeup-cost-in-lagos" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 Bridal Makeup Cost Guide
               </Link>
-              <Link href="/blog/what-is-soft-glam-makeup" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/what-is-soft-glam-makeup" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 What Is Soft Glam?
               </Link>
-              <Link href="/blog/how-early-should-you-book-your-bridal-makeup-artist" className="text-sm text-accent-rose font-medium hover:underline">
+              <Link href="/blog/how-early-should-you-book-your-bridal-makeup-artist" className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline">
                 When to Book Your Artist
               </Link>
             </div>

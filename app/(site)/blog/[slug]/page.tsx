@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { PortableText } from "@portabletext/react";
 import { getBlogPostBySlug, getBlogPosts } from "@/sanity/fetch";
 import { createPageMetadata } from "@/lib/metadata";
-import { BlogPostJsonLd, BreadcrumbJsonLd } from "@/lib/seo/structured-data";
+import { BlogPostJsonLd, BreadcrumbJsonLd, VideoJsonLd } from "@/lib/seo/structured-data";
 import { estimateReadingTime } from "@/lib/reading-time";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionWrapper } from "@/components/ui/BackgroundDecor";
@@ -15,6 +15,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { RelatedPosts } from "@/components/sections/RelatedPosts";
 import { Clock } from "lucide-react";
 import { VideoEmbed } from "@/components/ui/VideoEmbed";
+import { ArticleImage, ArticleTable, ArticleVideo } from "@/components/ui/ArticleMedia";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -80,6 +81,18 @@ export default async function BlogPostPage({
         author={post.author}
         coverImageUrl={post.coverImageUrl}
       />
+      {(post.body ?? [])
+        .filter((b) => b._type === "videoFile" && b.url)
+        .map((b) => (
+          <VideoJsonLd
+            key={b._key}
+            name={post.title}
+            description={post.excerpt}
+            contentUrl={b.url}
+            thumbnailUrl={b.posterUrl ?? post.coverImageUrl}
+            uploadDate={post.publishedAt}
+          />
+        ))}
       <BreadcrumbJsonLd
         items={[
           { name: "Home", href: "/" },
@@ -135,6 +148,9 @@ export default async function BlogPostPage({
                   value={post.body}
                   components={{
                     types: {
+                      image: ({ value }) => <ArticleImage {...value} />,
+                      videoFile: ({ value }) => <ArticleVideo {...value} />,
+                      dataTable: ({ value }) => <ArticleTable {...value} />,
                       videoEmbed: ({ value }) => (
                         <VideoEmbed url={value.url} caption={value.caption} />
                       ),
@@ -173,7 +189,7 @@ export default async function BlogPostPage({
             <div className="mt-12 pt-8 border-t border-border">
               <Link
                 href="/blog"
-                className="text-sm font-medium text-accent-rose hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-accent-rose hover:underline"
               >
                 &larr; Back to all articles
               </Link>

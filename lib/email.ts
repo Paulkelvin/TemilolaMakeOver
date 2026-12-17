@@ -135,7 +135,7 @@ export async function sendPaymentConfirmation(data: PaymentConfirmationData) {
 
       <p style="font-size: 13px; color: #999; margin-top: 32px; border-top: 1px solid #eee; padding-top: 16px;">
         Gleam by Temi — Lagos, Nigeria<br>
-        <a href="https://www.instagram.com/gleambytemi/" style="color: #c0687b;">@gleambytemi</a>
+        <a href="https://www.instagram.com/gleambytemi_/" style="color: #c0687b;">@gleambytemi_</a>
       </p>
     </div>
   `;
@@ -229,7 +229,7 @@ export async function sendQuestionConfirmation(data: QuestionEmailData) {
 
       <p style="font-size: 13px; color: #999; margin-top: 32px; border-top: 1px solid #eee; padding-top: 16px;">
         Gleam by Temi — Lagos, Nigeria<br>
-        <a href="https://www.instagram.com/gleambytemi/" style="color: #c0687b;">@gleambytemi</a>
+        <a href="https://www.instagram.com/gleambytemi_/" style="color: #c0687b;">@gleambytemi_</a>
       </p>
     </div>
   `;
@@ -269,7 +269,7 @@ export async function sendBookingConfirmation(data: BookingEmailData) {
 
       <p style="font-size: 13px; color: #999; margin-top: 32px; border-top: 1px solid #eee; padding-top: 16px;">
         Gleam by Temi — Lagos, Nigeria<br>
-        <a href="https://www.instagram.com/gleambytemi/" style="color: #c0687b;">@gleambytemi</a>
+        <a href="https://www.instagram.com/gleambytemi_/" style="color: #c0687b;">@gleambytemi_</a>
       </p>
     </div>
   `;

@@ -47,7 +47,7 @@ export async function Footer() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm text-white/70 hover:text-white transition-colors"
+                    className="inline-flex min-h-11 items-center text-sm text-white/70 hover:text-white transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -65,14 +65,14 @@ export async function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/services/${s.slug}`}
-                    className="hover:text-white transition-colors"
+                    className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                   >
                     {s.name}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/training" className="hover:text-white transition-colors">
+                <Link href="/training" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
                   Makeup Training
                 </Link>
               </li>
@@ -87,10 +87,10 @@ export async function Footer() {
               {locations.map((l) => (
                 <li key={l.slug}>
                   <details className="group">
-                    <summary className="flex items-center justify-between gap-2 py-1 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                    <summary className="flex items-center justify-between gap-2 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                       <Link
                         href={`/locations/${l.slug}`}
-                        className="hover:text-white transition-colors"
+                        className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                       >
                         {l.name}
                       </Link>
@@ -119,7 +119,7 @@ export async function Footer() {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                   data-analytics={analyticsEvents.whatsappClick}
                 >
                   WhatsApp Booking
@@ -130,7 +130,7 @@ export async function Footer() {
                   href={siteConfig.googleReview}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                 >
                   Leave a Google review
                 </a>
@@ -138,7 +138,7 @@ export async function Footer() {
               <li className="flex items-center gap-1.5">
                 <a
                   href={`tel:${siteConfig.phoneRaw}`}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                   data-analytics={analyticsEvents.phoneClick}
                 >
                   {siteConfig.phone}
@@ -148,7 +148,7 @@ export async function Footer() {
               <li className="flex items-center gap-1.5">
                 <a
                   href={`mailto:${siteConfig.email}`}
-                  className="hover:text-white transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-white transition-colors"
                 >
                   {siteConfig.email}
                 </a>
@@ -198,7 +198,7 @@ export async function Footer() {
 
         {/* Trust badges */}
         <div className="border-t border-white/10 pt-8 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-white/40 flex items-center gap-1.5">
+          <p className="text-xs text-white/60 flex items-center gap-1.5">
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden>
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
             </svg>
@@ -226,21 +226,21 @@ export async function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40">
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/60">
           <p>
             © {year} {siteConfig.brand}. All rights reserved.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">
-            <Link href="/blog" className="hover:text-white/70 transition-colors">
+            <Link href="/blog" className="inline-flex min-h-11 items-center hover:text-white/70 transition-colors">
               Beauty Tips
             </Link>
-            <Link href="/faq" className="hover:text-white/70 transition-colors">
+            <Link href="/faq" className="inline-flex min-h-11 items-center hover:text-white/70 transition-colors">
               FAQ
             </Link>
-            <Link href="/privacy-policy" className="hover:text-white/70 transition-colors">
+            <Link href="/privacy-policy" className="inline-flex min-h-11 items-center hover:text-white/70 transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-white/70 transition-colors">
+            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-white/70 transition-colors">
               Terms of Service
             </Link>
             <span>Makeup artist in {siteConfig.location}</span>

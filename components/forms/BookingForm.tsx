@@ -415,7 +415,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               id="phoneIsWhatsApp"
               type="checkbox"
               {...register("phoneIsWhatsApp")}
-              className="mt-0.5 h-4 w-4 shrink-0 rounded border-border accent-[var(--accent-rose)]"
+              className="mt-0.5 h-5 w-5 shrink-0 rounded border-border accent-[var(--accent-rose)]"
             />
             <span>This phone number is on WhatsApp</span>
           </label>
@@ -441,7 +441,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               <button
                 type="button"
                 onClick={() => setShowOtherWhatsApp(true)}
-                className="ml-[26px] text-xs font-medium text-accent-rose hover:underline"
+                className="ml-[26px] inline-flex min-h-11 items-center text-xs font-medium text-accent-rose hover:underline"
               >
                 Use a different WhatsApp number
               </button>
@@ -629,7 +629,7 @@ export function BookingForm({ className, preselectedService, preselectedDate, pr
               type="checkbox"
               {...register("termsAccepted")}
               aria-invalid={errors.termsAccepted ? "true" : "false"}
-              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-[#c9553c]"
+              className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-border accent-[#b04530]"
             />
             <span>
               I agree to the{" "}

@@ -152,7 +152,7 @@ export default async function PricingPage() {
           <Reveal className="mt-8 text-center">
             <Link
               href="/faq"
-              className="text-sm text-accent-rose font-medium hover:underline"
+              className="inline-flex min-h-11 items-center text-sm text-accent-rose font-medium hover:underline"
             >
               View all FAQs →
             </Link>

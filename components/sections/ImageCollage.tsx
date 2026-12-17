@@ -36,9 +36,11 @@ export function ImageCollage({
   return (
     <motion.div
       className={cn("relative", className)}
-      initial={reduced ? false : { opacity: 0, scale: 0.96 }}
+      // Start at 0.01, not 0: the browser ignores fully transparent images when it
+      // measures when the page looks loaded, which delayed the hero photo by the whole fade.
+      initial={reduced ? false : { opacity: 0.01, scale: 0.97 }}
       animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="absolute -inset-6 rounded-[2rem] bg-[radial-gradient(ellipse_at_center,rgba(232,128,106,0.20),rgba(200,164,93,0.08)_55%,transparent_75%)]" />
 

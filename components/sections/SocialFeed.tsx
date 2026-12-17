@@ -9,6 +9,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Container } from "@/components/ui/Container";
 import { siteConfig } from "@/lib/site-config";
 import { Portal } from "@/components/ui/Portal";
+import { useFocusTrap } from "@/lib/hooks/useFocusTrap";
 import type { SocialPost } from "@/sanity/fetch";
 
 function embedUrl(post: SocialPost): string | null {
@@ -39,6 +40,7 @@ function PlatformIcon({ platform, className }: { platform: SocialPost["platform"
 export function SocialFeed({ posts }: { posts: SocialPost[] }) {
   const [active, setActive] = useState<SocialPost | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const [loaded, setLoaded] = useState(false);
 
   // Open the connections to TikTok / Instagram before anyone taps, so the
@@ -52,6 +54,8 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
     }
     if (posts.some((p) => p.platform === "instagram")) preconnect("https://www.instagram.com");
   }, [posts]);
+
+  useFocusTrap(Boolean(active), dialogRef);
 
   useEffect(() => {
     if (!active) return;
@@ -140,11 +144,13 @@ export function SocialFeed({ posts }: { posts: SocialPost[] }) {
       {active && activeEmbed && (
         <Portal>
           <div
+            ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-label={`${platformName[active.platform]} video: ${active.caption}`}
             onClick={(e) => e.target === e.currentTarget && setActive(null)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 px-4 py-[max(1rem,env(safe-area-inset-top))] modal-overlay-enter"
+            className="fixed inset-0 z-[100] flex items-center justify-center outline-none bg-black/80 px-4 py-[max(1rem,env(safe-area-inset-top))] modal-overlay-enter"
           >
             {/* Pinned to the screen corner so it can never slide under the header */}
             <button

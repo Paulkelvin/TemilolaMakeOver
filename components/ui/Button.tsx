@@ -40,7 +40,7 @@ const variants: Record<ButtonVariant, string> = {
     "bg-transparent border border-border text-text-primary hover:border-accent-rose hover:text-accent-rose hover:-translate-y-0.5",
   ghost: "bg-transparent text-text-primary hover:text-accent-rose",
   whatsapp:
-    "bg-[#25D366] text-white hover:bg-[#1fb855] shadow-md hover:shadow-lg hover:-translate-y-0.5",
+    "bg-[#0e7f40] text-white hover:bg-[#0b6b35] shadow-md hover:shadow-lg hover:-translate-y-0.5",
   dark: "bg-luxury-dark text-white hover:bg-text-primary hover:-translate-y-0.5",
 };
 

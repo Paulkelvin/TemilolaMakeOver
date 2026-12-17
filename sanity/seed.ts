@@ -68,7 +68,7 @@ const siteConfig = {
   phoneRaw: "+2347058596531",
   whatsapp: "2347058596531",
   email: "shyllontemilola@gmail.com",
-  instagram: "https://www.instagram.com/gleambytemi/",
+  instagram: "https://www.instagram.com/gleambytemi_/",
   instagramHandle: "@gleambytemi",
   tiktok: "https://www.tiktok.com/@gleambytemi",
   tiktokHandle: "@gleambytemi",
