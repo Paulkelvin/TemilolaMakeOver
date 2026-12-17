@@ -1,3 +1,4 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { approveTopicSuggestion, rejectTopicSuggestion } from "@/lib/intelligence/topic-suggestions";
@@ -5,6 +6,8 @@ import { approveTopicSuggestion, rejectTopicSuggestion } from "@/lib/intelligenc
 // Session-gated by proxy.ts's normal /api/command-center middleware check —
 // no separate secret needed, same pattern as /api/command-center/compile-brief.
 export async function POST(req: NextRequest) {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   try {
     const { suggestionId, action } = await req.json();
     if (!suggestionId || typeof suggestionId !== "string") {

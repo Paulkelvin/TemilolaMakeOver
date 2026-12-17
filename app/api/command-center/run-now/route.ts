@@ -1,3 +1,4 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import { runSnapshot } from "@/app/api/command-center/snapshot/route";
 
@@ -15,6 +16,8 @@ export const maxDuration = 300;
 // just CRON_SECRET), this route is gated by the normal /api/command-center
 // session cookie check in proxy.ts, so no separate secret is needed here.
 export async function POST() {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   try {
     const result = await runSnapshot({ force: true });
     return NextResponse.json(result);

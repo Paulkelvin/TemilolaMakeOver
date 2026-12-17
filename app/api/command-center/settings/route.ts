@@ -1,7 +1,10 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import { writeClient } from "@/sanity/write-client";
 
 export async function PUT(request: Request) {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   const role = request.headers.get("x-cc-role");
   if (role !== "owner") {
     return NextResponse.json({ error: "Owner access required" }, { status: 403 });

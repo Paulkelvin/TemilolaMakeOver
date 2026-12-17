@@ -1,9 +1,12 @@
+import { requireCcSession } from "@/lib/command-center/guard";
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { toggleRoadmapAction, setRoadmapObjectiveStatus } from "@/lib/intelligence/editorial-roadmap";
 
 // Session-gated by proxy.ts's normal /api/command-center middleware check.
 export async function POST(req: NextRequest) {
+  const __denied = await requireCcSession();
+  if (__denied) return __denied;
   try {
     const body = await req.json();
     const { objectiveId, action } = body;

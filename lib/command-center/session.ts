@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "crypto";
+import { safeEqual } from "@/lib/security/safe-compare";
 
 export const SESSION_COOKIE = "cc_session";
 export const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -46,7 +47,7 @@ export function verifySessionToken(token: string | undefined | null): CommandCen
 export function verifyPassword(password: string): CommandCenterRole | null {
   const ownerPw = process.env.COMMAND_CENTER_PASSWORD;
   const staffPw = process.env.COMMAND_CENTER_STAFF_PASSWORD;
-  if (ownerPw && password === ownerPw) return "owner";
-  if (staffPw && password === staffPw) return "staff";
+  if (ownerPw && safeEqual(password, ownerPw)) return "owner";
+  if (staffPw && safeEqual(password, staffPw)) return "staff";
   return null;
 }

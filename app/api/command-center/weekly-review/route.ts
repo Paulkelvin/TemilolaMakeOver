@@ -1,3 +1,4 @@
+import { safeEqual } from "@/lib/security/safe-compare";
 import { NextResponse } from "next/server";
 import { generateWeeklyReview, saveWeeklyReview } from "@/lib/intelligence/weekly-review";
 import { createNotification } from "@/lib/intelligence/notifications";
@@ -6,11 +7,8 @@ export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const secret = process.env.CRON_SECRET;
-  if (secret) {
-    const auth = request.headers.get("authorization");
-    if (auth !== `Bearer ${secret}`) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
+  if (!secret ? process.env.NODE_ENV === "production" : !safeEqual(request.headers.get("authorization"), `Bearer ${secret}`)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
   try {
